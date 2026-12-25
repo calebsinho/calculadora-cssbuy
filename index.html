@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="alternate" hreflang="es" href="https://calebsinho.github.io/calculadora-cssbuy/">
 <link rel="alternate" hreflang="en" href="https://calebsinho.github.io/calculadora-cssbuy/en/">
+<link rel="alternate" hreflang="pt" href="https://calebsinho.github.io/calculadora-cssbuy/pt/">
 <meta property="og:locale" content="es_AR">
 <meta property="og:url" content="https://calebsinho.github.io/calculadora-cssbuy/">
 <meta property="og:title" content="¿Cuánto te sale traerlo de China?">
@@ -85,7 +86,7 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
 .pasos{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:14px}.pasos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;column-gap:14px}.pasos li::before{content:counter(p);grid-row:1/3;width:44px;height:44px;border-radius:14px;background:var(--band);color:#111;font-weight:800;font-size:20px;display:grid;place-items:center}.pasos b{font-size:18px}.pasos p{margin:2px 0 0;grid-column:2}.pasos a,.faq a{color:inherit;font-weight:700}
 .faq{display:grid;gap:8px}.faq details{background:var(--soft);border-radius:14px;padding:4px 16px}.faq summary{font-weight:700;padding:12px 0;min-height:44px}.faq p{margin:0 0 12px}
 body.rapido nav,body.rapido .solo-c,body:not(.rapido) .solo-r{display:none!important}
-.modo{margin-top:12px;gap:8px 10px}.pais{display:flex;align-items:center;gap:8px;color:#111;font-size:16px;font-weight:500;flex:0 1 auto}.pais span{white-space:nowrap}.pais select{width:auto;min-width:0;background:#fff;color:#111;border:0;font-weight:700}body:not(.otro) .solo-otro,body.otro .solo-ar,body.otro #tr-te,body.usa .no-usa{display:none!important}#ask{margin-top:12px;display:grid;gap:10px}#ask label{font-size:clamp(26px,6.500vw,40px);font-weight:800;line-height:1.1;color:#111}
+.modo{margin-top:12px;gap:8px 10px}.pais{display:flex;align-items:center;gap:8px;color:#111;font-size:16px;font-weight:500;flex:0 1 auto}.pais span{white-space:nowrap}.pais select{width:auto;min-width:0;background:#fff;color:#111;border:0;font-weight:700}body.limpio .tg,body.limpio .par,body.limpio .ref,body:not(.otro) .solo-otro,body.otro .solo-ar,body.otro #tr-te,body.usa .no-usa{display:none!important}#ask{margin-top:12px;display:grid;gap:10px}#ask label{font-size:clamp(26px,6.500vw,40px);font-weight:800;line-height:1.1;color:#111}
 #ask textarea{font:500 19px/1.4 Rubik,system-ui,sans-serif;width:100%;border:3px solid #111;border-radius:18px;padding:14px 16px;background:#fff;color:#111;resize:none;field-sizing:content;min-height:86px;max-height:240px}#ask textarea::placeholder{color:#5f6168}
 #ask .row{flex-wrap:nowrap}#askGo{flex:1;background:#111;color:#fff;font-size:19px;font-weight:700;min-height:54px;border-radius:16px}#askMic{display:flex;align-items:center;gap:8px;min-height:54px;border-radius:16px;background:#fff;font-weight:700}#askMic svg{width:24px;height:24px}#askMic.on{background:#c62828;color:#fff;animation:late 1s infinite}#askTxt{font-weight:500}#askTxt:empty{display:none}
 .ejs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.ejs button{text-align:left;padding:14px 16px}
@@ -106,7 +107,7 @@ body.rapido nav,body.rapido .solo-c,body:not(.rapido) .solo-r{display:none!impor
     <a class="tg reg tk" href="https://www.tiktok.com/@.repsfinder" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path fill="currentColor" d="M9.500 7.500v9l7-4.500z"/></svg><span><b>Seguime en TikTok</b><small>@.repsfinder</small></span></a>
     </div>
     <div class="top"><h1>Calculadora de pedidos CSSBuy</h1><div class="row solo-c" id="swatches" role="group" aria-label="Color de la calculadora"></div></div>
-    <div class="modo row"><div class="seg" role="group" aria-label="Modo"><button data-mo="rapido">Rápido</button><button data-mo="completo">Completo</button></div><div class="seg" role="group" aria-label="Idioma"><button data-lg="es" lang="es" title="Español">ES</button><button data-lg="en" lang="en" title="English">EN</button></div><label class="pais"><span>Envío a</span><select id="pais"></select></label></div>
+    <div class="modo row"><div class="seg" role="group" aria-label="Modo"><button data-mo="rapido">Rápido</button><button data-mo="completo">Completo</button></div><div class="seg" role="group" aria-label="Idioma"><button data-lg="es" lang="es" title="Español">ES</button><button data-lg="en" lang="en" title="English">EN</button><button data-lg="pt" lang="pt" title="Português">PT</button></div><label class="pais"><span>Envío a</span><select id="pais"></select></label></div>
     <form id="ask" class="solo-r" autocomplete="off"><label for="askIn">¿Qué querés traer de China?</label>
       <textarea id="askIn" rows="2" enterkeyhint="go" aria-describedby="askTxt"></textarea>
       <div class="row"><button type="submit" id="askGo">Calcular</button><button type="button" id="askMic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictar</span></button></div>
@@ -173,13 +174,13 @@ body.rapido nav,body.rapido .solo-c,body:not(.rapido) .solo-r{display:none!impor
 <section id="rapido" class="gap" aria-label="Pedido rápido">
   <div id="rqIni"><h2>Escribilo como se lo dirías a un amigo</h2><p style="margin-bottom:12px">Te digo cuánto te sale todo puesto en tu casa, con envío, impuestos y comisiones. Tocá un ejemplo:</p><div class="ejs"><button data-ej="2 remeras a 60 yuanes y unas zapatillas de 150">2 remeras a 60 yuanes y unas zapatillas de 150</button><button data-ej="campera 25 dólares, jean 90 yuanes">campera 25 dólares, jean 90 yuanes</button><button data-ej="3 camisetas de fútbol a 45 yuanes">3 camisetas de fútbol a 45 yuanes</button></div><button data-ay style="margin-top:14px">¿Nunca compraste? Mirá cómo se hace</button></div>
   <div id="rqBox"><h2>Tu caja</h2><div id="rqList"></div></div>
-  <div id="rqRes"><h2>En qué se va la plata</h2><div class="bar" id="rqBar"></div><div id="rqPar" style="margin-top:8px"></div><p class="note solo-ar" id="rqTasa" style="margin-top:10px"></p><div class="solo-otro" style="margin-top:14px"><h3>¿Tu país te cobra impuestos por importar?</h3><p style="margin-bottom:10px">No están sumados. Si te corresponden, poné los porcentajes:</p><div class="two"><label>IVA (%)<input id="q-iva" type="number" inputmode="decimal" min="0" step="any" data-s="iva" placeholder="0"></label><label>Derechos (%)<input id="q-der" type="number" inputmode="decimal" min="0" step="any" data-s="der" placeholder="0"></label></div></div></div>
+  <div id="rqRes"><h2>En qué se va la plata</h2><div class="bar" id="rqBar"></div><div id="rqPar" style="margin-top:8px"></div><p class="dolT" style="margin-top:12px;font-weight:500" hidden></p><p class="warn tarV" style="margin-top:10px" hidden></p><p class="note solo-ar" id="rqTasa" style="margin-top:10px"></p><div class="solo-otro" style="margin-top:14px"><h3>¿Tu país te cobra impuestos por importar?</h3><p style="margin-bottom:10px">No están sumados. Si te corresponden, poné los porcentajes:</p><div class="two"><label>IVA (%)<input id="q-iva" type="number" inputmode="decimal" min="0" step="any" data-s="iva" placeholder="0"></label><label>Derechos (%)<input id="q-der" type="number" inputmode="decimal" min="0" step="any" data-s="der" placeholder="0"></label></div></div></div>
   <div id="rqAho"><h2>Cómo sacarle más jugo</h2><div class="gap" id="rqTips" style="gap:10px"></div></div>
 </section>
 <section id="productos" class="gap" role="tabpanel" aria-labelledby="tab-productos">
   <form id="cv" class="cv" autocomplete="off"><h2>Pasá tu link a CSSBuy</h2>
     <label for="cvIn">Link de Weidian, 1688 o Taobao</label>
-    <input id="cvIn" type="text" inputmode="url" placeholder="Pegá el link acá" aria-describedby="cvTxt">
+    <textarea id="cvIn" rows="1" inputmode="url" spellcheck="false" placeholder="Pegá uno o varios links acá" aria-describedby="cvTxt" style="font:inherit;width:100%;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px;min-height:44px;max-height:180px;resize:none;field-sizing:content"></textarea>
     <p id="cvTxt" role="status" hidden></p>
     <div class="row" id="cvOk" hidden><a class="go" id="cvGo" target="_blank" rel="noopener noreferrer sponsored">Abrir en CSSBuy</a><button type="button" id="cvCp">Copiar link</button></div>
     <div class="row" id="cvAd" hidden><select id="cvT" aria-label="Qué producto es" style="flex:1 1 140px;width:auto"></select><button type="button" id="cvAdd" style="flex:1 1 140px;background:var(--bg)">Sumar a mi caja</button></div></form>
@@ -191,7 +192,7 @@ body.rapido nav,body.rapido .solo-c,body:not(.rapido) .solo-r{display:none!impor
     <h3 style="margin-top:18px">¿Cuántas me entran con esa plata?</h3><div class="grid"><label>Producto<select id="enT"></select></label><label>Precio c/u en yuanes (¥)<input id="enP" type="number" inputmode="decimal" min="0" step="any" placeholder="ej: 60"></label><label>Peso c/u (g)<input id="enW" type="number" inputmode="decimal" min="0" step="any"></label></div><p id="enTxt" role="status" style="margin-top:10px;font-weight:500"></p></div>
   <div><h3>¿Quiénes compran?</h3><div class="row" id="persons"></div></div>
   <div><h3>¿Cómo pagás?</h3><div class="row pays"></div></div>
-  <div><h3>Cotizaciones</h3><div class="row" style="margin-bottom:12px"><p id="cotTxt" class="note" role="status" style="flex:1 1 220px"></p><button id="cotBt">Actualizar precios</button></div><div class="grid">
+  <div><h3>Cotizaciones</h3><div class="row" style="margin-bottom:12px"><p id="cotTxt" class="note" role="status" style="flex:1 1 220px"></p><button id="cotBt">Actualizar precios</button></div><p class="dolT" style="margin-bottom:12px;font-weight:500" hidden></p><div class="grid">
     <div class="cot"><label>1 USD en yuanes (¥)<input id="s-rate" type="number" inputmode="decimal" min="0" step="0.001" data-s="rate"></label>
     <a class="go" href="https://www.cssbuy.com/shop/cate/wallet" target="_blank" rel="noopener noreferrer">Ver yuanes en CSSBuy</a></div>
     <div class="cot no-usa"><label><span id="dolLbl"></span><input id="s-dolar" type="number" inputmode="decimal" min="0" step="1" data-s="dolar" placeholder="Cotización de hoy"></label>
@@ -206,7 +207,7 @@ body.rapido nav,body.rapido .solo-c,body:not(.rapido) .solo-r{display:none!impor
   <div><h2>Envío con <span id="lnName"></span></h2><div class="bar"><i id="kgBar"></i></div><p id="kgTxt" style="margin-top:8px;font-weight:500"></p></div>
   <div class="grid">
     <label>Peso de la caja (g)<input id="s-packG" type="number" inputmode="decimal" min="0" step="1" data-s="packG"></label></div>
-  <div><h2>Comparar líneas de envío</h2><div id="lnCmp"></div>
+  <div><h2>Comparar líneas de envío</h2><p class="warn tarV" style="margin-bottom:10px" hidden></p><div id="lnCmp"></div>
     <details style="margin-top:12px" open><summary>Modificar líneas y tarifas</summary><div class="grid ed" id="ed-lines"></div><button class="main" data-nk="lines">+ Agregar línea</button></details>
     <p class="note solo-otro" style="margin-top:8px">Tarifas del cotizador de CSSBuy del 25/12/2026, pasadas a dólares. Solo están las líneas más baratas. Algunas suman impuestos sobre el valor declarado. Confirmá precio y condiciones en <a href="https://m.cssbuy.com/estimates" target="_blank" rel="noopener noreferrer" style="color:inherit">el cotizador de CSSBuy</a> antes de pagar.</p><p class="note solo-ar" style="margin-top:8px">Tarifas de CSSBuy a Argentina revisadas el 25/12/2026 en JadeShip. Confirmalas en CSSBuy antes de pagar. Cada línea tiene sus propias restricciones de productos. La comparación es solo del flete, sin tiempos de entrega.</p></div>
   <div><h3>Caja o embalaje</h3><div class="row" id="packs"></div></div>
@@ -248,6 +249,9 @@ input[type=range]{padding:0;border:0;accent-color:var(--ink);background:none}
   <div><h2>Cuánto paga cada uno</h2><div class="grid" id="split"></div>
     <div class="row" style="margin-top:14px"><button class="main" id="copy">Copiar para WhatsApp</button></div></div>
   <div><h2>¿Conviene o lo compro acá?</h2><p class="note solo-ar">Poné cuánto sale cada uno en Argentina.</p><p class="note solo-otro">Poné cuánto sale cada uno en tu país.</p><div id="local"></div><p id="localTot" style="margin-top:10px;font-weight:700"></p></div>
+  <div id="agBox"><h2>Comparar con otro agente</h2><p style="margin-bottom:12px">Cada agente cobra distinto y lo cambia seguido, así que los datos los ponés vos. Podés cotizar el envío en <a href="https://www.jadeship.com/shipping-calculator" target="_blank" rel="noopener noreferrer" style="color:inherit">JadeShip</a></p>
+    <div class="grid"><label>Nombre del agente<input id="ag-n" data-g="ag.name" type="text"></label><label>Servicio (%)<input id="ag-s" data-g="ag.serv" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label><label>Comisión de pago (%)<input id="ag-p" data-g="ag.pago" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label><label>Envío total (US$)<input id="ag-e" data-g="ag.env" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label></div>
+    <p id="agR" role="status" style="margin-top:12px;font-weight:500"></p></div>
   <div id="revBox" hidden><h2>¿Y si lo revendés?</h2><label for="s-margen">Ganancia sobre el costo: <span id="mgTxt"></span></label><input id="s-margen" type="range" min="0" max="150" step="5" data-s="margen"><div id="sales"></div><p id="saleTot" style="margin-top:10px;font-weight:700"></p></div>
 </section>
 
@@ -292,8 +296,14 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
   <h3 style="margin-top:18px">Compartir este pedido</h3><div class="row"><button data-sh="wa">WhatsApp</button><button data-sh="tg">Telegram</button><button data-sh="cp">Copiar link</button><button data-sh="im">Imagen para historias</button></div>
   <p class="note" style="margin-top:8px">El link lleva los productos, precios, pesos y links. No lleva nombres de personas, notas ni ventas.</p>
   <div id="imBox" hidden style="margin-top:14px"><img id="imPv" alt="Imagen del pedido para compartir" style="width:min(100%,260px);border-radius:16px;display:block"><div class="row" style="margin-top:10px"><button class="main" id="imSh">Compartir</button><a class="go" id="imDl" download="mi-pedido.png">Descargar</a><button id="imX">Cerrar</button></div></div></div>
+  <details id="taBox"><summary>Encontrá tu talle</summary><p style="margin:4px 0 12px">Medí una prenda tuya que te quede bien, estirada sobre la mesa, y copiá la tabla de talles del vendedor.</p>
+    <div class="grid"><label>¿Qué vas a pedir?<select id="taQ"><option value="top">Remera, buzo o campera</option><option value="pan">Pantalón o short</option><option value="zap">Zapatillas</option></select></label>
+    <label><span id="taAl"></span><input id="taA" type="number" inputmode="decimal" min="0" step="any"></label><label id="taLb">Largo total (cm)<input id="taL" type="number" inputmode="decimal" min="0" step="any"></label></div>
+    <label id="taTb" style="margin-top:12px">Tabla del vendedor, un talle por renglón<textarea id="taT" rows="5" spellcheck="false" style="font:16px/1.5 Rubik,system-ui,sans-serif;width:100%;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px"></textarea></label>
+    <div id="taR" role="status" style="margin-top:12px"></div></details>
+  <details id="ckBox"><summary id="ckS"></summary><div id="ckL" style="display:grid;gap:4px"></div><p id="ckT" style="margin-top:10px;font-weight:700"></p></details>
   <div id="insBox" hidden><h2>Tenela en el celu</h2><p id="insTxt" style="margin-bottom:12px">Se instala en segundos, no ocupa casi nada y abre aunque no tengas internet.</p><button class="main" id="insBt">Instalar la app</button></div>
-  <div id="ayuda"><h2>Tu primera compra, paso a paso</h2><ol class="pasos"><li><b>Registrate en CSSBuy</b><p>Es un agente: compra por vos en Weidian, 1688 y Taobao. <a href="https://cssb.uy/2Ot4" target="_blank" rel="noopener noreferrer sponsored">Registrarme</a></p></li><li><b>Pegá el link del producto y pagalo</b><p>Elegís talle y color, y pagás el producto y el envío dentro de China.</p></li><li><b>Mirá las fotos del depósito</b><p>CSSBuy recibe tu compra y le saca fotos. Si algo está mal, reclamá ahí: después de despachar es mucho más difícil.</p></li><li><b>Juntá todo y elegí el envío</b><p class="solo-ar">Guarda tus cosas gratis 90 días. Cuando tenés todo, pagás un solo envío a tu nombre, con tu CUIL y tu dirección bien escritos.</p><p class="solo-otro">Guarda tus cosas gratis 90 días. Cuando tenés todo, pagás un solo envío a tu nombre, con tu dirección bien escrita.</p></li><li><b>Pagá los impuestos y recibilo</b><p class="solo-otro">Si tu país cobra impuestos por la importación, el correo o la aduana te avisan cuánto y cómo pagar. Después te lo entregan.</p><p class="solo-ar">Correo Argentino te avisa cuando llega. Pagás en su página y te lo llevan a tu casa.</p></li></ol>
+  <div id="ayuda"><h2>Tu primera compra, paso a paso</h2><ol class="pasos"><li><b>Registrate en CSSBuy</b><p>Es un agente: compra por vos en Weidian, 1688 y Taobao. <a class="ref" href="https://cssb.uy/2Ot4" target="_blank" rel="noopener noreferrer sponsored">Registrarme</a></p></li><li><b>Pegá el link del producto y pagalo</b><p>Elegís talle y color, y pagás el producto y el envío dentro de China.</p></li><li><b>Mirá las fotos del depósito</b><p>CSSBuy recibe tu compra y le saca fotos. Si algo está mal, reclamá ahí: después de despachar es mucho más difícil.</p></li><li><b>Juntá todo y elegí el envío</b><p class="solo-ar">Guarda tus cosas gratis 90 días. Cuando tenés todo, pagás un solo envío a tu nombre, con tu CUIL y tu dirección bien escritos.</p><p class="solo-otro">Guarda tus cosas gratis 90 días. Cuando tenés todo, pagás un solo envío a tu nombre, con tu dirección bien escrita.</p></li><li><b>Pagá los impuestos y recibilo</b><p class="solo-otro">Si tu país cobra impuestos por la importación, el correo o la aduana te avisan cuánto y cómo pagar. Después te lo entregan.</p><p class="solo-ar">Correo Argentino te avisa cuando llega. Pagás en su página y te lo llevan a tu casa.</p></li></ol>
   <h2 style="margin-top:28px">Preguntas frecuentes</h2><div class="faq"><details><summary>¿Cuánto tarda en llegar?</summary><p class="solo-otro">Primero el vendedor manda todo al depósito de CSSBuy, que suele llevar unos días. El tiempo desde China depende de la línea: lo ves en el modo Completo, en Envío.</p><p class="solo-ar">Primero el vendedor manda todo al depósito de CSSBuy, que suele llevar unos días. Desde que sale de China, CSSBuy estima de 20 a 60 días por China Post SAL, de 12 a 30 por EMS y de 10 a 30 por E-EMS.</p></details><details><summary>¿Cuánto se paga de aduana?</summary><p class="solo-otro">Depende de tu país, del producto y del valor. <b>No está sumado en el total</b> hasta que cargues los porcentajes. Buscalos en la página oficial de la aduana de tu país.</p><p class="solo-ar">Si es para uso personal, los primeros US$ 400 de cada envío no pagan derechos de importación ni tasa de estadística, hasta 5 envíos por año y por persona. El IVA se paga igual. Si te pasás de US$ 400, pagás esos impuestos solo por lo que sobra. El tope es US$ 3.000 por envío y hasta 3 unidades iguales.</p><p class="solo-ar">Además, el Correo cobra siempre una tasa de servicio y almacenaje. La página de ARCA no dice cuánto es, así que <b>no está sumada en el total</b>: si la sabés, cargala en Impuestos. <a href="https://www.arca.gob.ar/envios-internacionales/ingreso-envios-postales/monto-a-abonar.asp" target="_blank" rel="noopener noreferrer">Ver en ARCA</a></p></details><details class="solo-ar"><summary>¿Qué hago cuando llega a la Argentina?</summary><p>Correo Argentino te avisa. Con el número de seguimiento entrás a <a href="https://epago.correoargentino.com.ar/" target="_blank" rel="noopener noreferrer">epago.correoargentino.com.ar</a>, revisás los datos y pagás la tasa y los impuestos. No pagues desde links que te lleguen por mensaje: entrá vos a la página.</p></details><details><summary>¿Me lo pueden parar en la aduana?</summary><p class="solo-otro">Sí, y podés perder la plata. El riesgo es mayor con copias de marcas, que la aduana de muchos países retiene, y con lo que parece para vender.</p><p class="solo-ar">Sí, y podés perder la plata. El riesgo es mayor con copias de marcas: en Argentina están prohibidas y las pueden retener aunque sea una sola. También frenan lo que parece para vender.</p></details><details><summary>¿Conviene el seguro?</summary><p>CSSBuy ofrece uno opcional que cuesta el 3% de lo que asegurás y se compra antes de despachar. Cubre pérdida, roturas y algunas retenciones. No cubre productos prohibidos ni datos mal declarados. Para reclamar te piden un video entero, sin cortes, de cuando abrís el paquete. <a href="https://www.cssbuy.com/shop/helpCenter?id=118" target="_blank" rel="noopener noreferrer">Ver condiciones</a></p></details><details><summary>¿Qué talle pido?</summary><p>Los talles chinos suelen ser más chicos y cambian según el vendedor. Medí una prenda tuya que te quede bien y comparala con la tabla en centímetros de la publicación. No te guíes solo por la letra.</p></details><details class="solo-ar"><summary>¿Puedo traer para vender?</summary><p>Con este régimen no: es solo para uso personal. Para vender hay que importar por el régimen general, con un despachante de aduana.</p></details><details><summary>¿Esta es la página de CSSBuy?</summary><p>No. Es una calculadora independiente y los totales son estimados. Antes de pagar, confirmá los precios en CSSBuy.</p></details></div><p class="note" style="margin-top:10px">Datos de aduana y de CSSBuy revisados el 25/12/2026. Pueden cambiar.</p></div>
   <details class="solo-c"><summary>Más opciones</summary><label class="row" style="display:flex;flex-wrap:nowrap;color:var(--ink);font-size:16px;margin-top:12px"><input type="checkbox" id="vende" style="width:22px;min-height:22px;height:22px;flex:none">Mostrar herramientas para vender (Ventas y reventa)</label></details>
   <div class="solo-c"><h2>Copia de seguridad</h2><p id="bkInfo" style="margin-bottom:10px;font-weight:500"></p>
@@ -885,6 +895,648 @@ Borrar =>Delete
 Precio sin cargar=>No price
 + Anotar envío usado=>+ Log a used shipment
 Prueba repartir todos los productos en hasta 5 envíos y suma flete, impuestos, forma de pago y recargos de cada uno. Los gastos fijos se cuentan una vez por envío y el cupón en dólares, una sola vez. Cada envío extra suma un pago más y usa una franquicia.=>Tries splitting all products into up to 5 shipments and adds up freight, taxes, payment method and surcharges for each one. Fixed costs count once per shipment, and a dollar coupon only once. Each extra shipment adds one more payment and uses one allowance.
+Pegá uno o varios links acá=>Paste one or more links here
+Encontrá tu talle=>Find your size
+Medí una prenda tuya que te quede bien, estirada sobre la mesa, y copiá la tabla de talles del vendedor.=>Measure something of yours that fits well, laid flat on a table, and copy the seller's size chart.
+¿Qué vas a pedir?=>What are you ordering?
+Remera, buzo o campera=>T-shirt, hoodie or jacket
+Pantalón o short=>Trousers or shorts
+Pecho, de axila a axila (cm)=>Chest, armpit to armpit (cm)
+Cintura, de lado a lado (cm)=>Waist, side to side (cm)
+Largo total (cm)=>Total length (cm)
+Largo de tu pie (cm)=>Length of your foot (cm)
+Tabla del vendedor, un talle por renglón=>Seller's chart, one size per line
+Antes de pagar, revisá esto=>Before you pay, check this
+Antes de pagar, revisá esto ({} de {})=>Before you pay, check this ($1 of $2)
+Comparé el talle con la tabla en centímetros=>I compared the size with the chart in centimetres
+El color y la cantidad son los que quiero=>Colour and quantity are what I want
+Miré las fotos del depósito y no hay fallas=>I checked the warehouse photos and there are no defects
+Mi nombre y CUIL están como en el DNI=>My name and CUIL match my ID
+Mi nombre está como en mi documento=>My name matches my ID
+La dirección, el código postal y el teléfono están bien=>Address, postcode and phone number are right
+La línea de envío acepta todo lo que llevo=>The shipping line accepts everything in my box
+Los datos de la declaración son los verdaderos=>The declaration details are true
+La red del USDT es la que pide la pantalla de pago=>The USDT network matches the payment screen
+Todo listo. Ya podés pagar tranquilo.=>All set. You're good to pay.
+Comparar con otro agente=>Compare with another agent
+Cada agente cobra distinto y lo cambia seguido, así que los datos los ponés vos. Podés cotizar el envío en=>Every agent charges differently and changes it often, so you enter the numbers. You can get a shipping quote on
+Nombre del agente=>Agent name
+Servicio (%)=>Service fee (%)
+Comisión de pago (%)=>Payment fee (%)
+Envío total (US$)=>Total shipping (US$)
+Tarifas de hace {} días: confirmalas en CSSBuy antes de pagar.=>These rates are $1 days old: confirm them on CSSBuy before paying.
+</script>
+<script type="text/plain" id="tradPt">
+Entre no Reps Finds
+Ofertas e achados todos os dias no Telegram
+Cadastre-se na CSSBuy
+Com meu link de convite
+Me siga no TikTok
+Calculadora de pedidos CSSBuy
+Cor da calculadora
+Modo
+Idioma
+Enviar para
+Rápido
+Completo
+O que você quer trazer da China?
+Calcular
+Ditar
+Ouvindo
+Total do pedido
+Moeda
+Dólares
+Pesos
+Impostos
+Impostos: $1
+Desfazer
+Caixa com os produtos do pedido
+vazia
+$1 produto
+$1 produtos
+Produtos
+Histórico
+Frete
+Resultado
+Dividir
+Rastreio
+Vendas
+Pedido rápido
+Escreva como se contasse a um amigo
+Eu digo quanto sai tudo na sua casa, com frete, impostos e taxas. Toque em um exemplo:
+2 camisetas a 60 yuans e um tênis de 150
+jaqueta 25 dólares, calça jeans 90 yuans
+3 camisas de futebol a 45 yuans
+Nunca comprou? Veja como se faz
+Sua caixa
+Para onde vai o dinheiro
+Como pagar menos
+Passe seu link para a CSSBuy
+Link do Weidian, 1688 ou Taobao
+Cole o link aqui
+Abrir na CSSBuy
+Copiar link
+Qual é o produto
+Adicionar à minha caixa
+Toque para adicionar
+Cada botão usa um peso estimado. Quando você anota pesos reais em Rastreio, o botão passa a usar sua média.
+Lista de desejos
+Lista de desejos ($1)
++ Adicionar desejo
+Orçamento máximo
+Quanto você quer gastar (
+ex.: 1000
+Quantos cabem nesse valor?
+Produto
+Preço de cada em yuans (¥)
+ex.: 60
+Peso de cada (g)
+Quem está comprando?
+Como você paga?
+Cotações
+Atualizar cotações
+1 USD em yuans (¥)
+Ver yuans na CSSBuy
+Cotação de hoje
+
+Pagamentos ou recargas que você faz
+Taxas da Binance
+Onde você compra o USDT?
+
+
+Você envia para um endereço?
+
+
+
+
+Câmbio:
+. Seu banco ou carteira pode cobrar outro valor.
+Histórico de pedidos
+Frete com
+Peso da caixa (g)
+Comparar linhas de frete
+Editar linhas e tarifas
++ Adicionar linha
+
+Tarifas da calculadora da CSSBuy de 25/12/2026, convertidas em dólares. Só estão as linhas mais baratas. Algumas somam impostos sobre o valor declarado. Confirme preço e condições em
+a calculadora da CSSBuy
+antes de pagar.
+Caixa ou embalagem
+Sem caixa
+Tamanho do pacote (peso volumétrico)
+Comprimento (cm)
+Largura (cm)
+Altura (cm)
+Só conta nas linhas que cobram por tamanho. Se a CSSBuy disser "Volumetric Ratio 8000", coloque 8000 em "Divisor por tamanho" dessa linha. Se disser "Actual Weight", deixe vazio.
+Cupom de frete
+Sem cupom
+Tipo
+Valor fixo (USD)
+Porcentagem (%)
+Valor
+Impostos e taxas:
+Mude o nome ou o valor de qualquer um, desmarque para não contar ou adicione os seus. O serviço da CSSBuy é 6% do produto mais o frete interno, segundo a página de custos (revisada em 25/12/2026).
++ Adicionar imposto
+Voltar aos valores originais
+Qual pagamento compensa mais?
+Editar formas de pagamento
++ Adicionar forma de pagamento
+
+Cada forma de pagamento guarda seu próprio câmbio, acréscimo e taxa. As taxas vêm da tela de pagamento da CSSBuy vista da Argentina em 25/12/2026: no seu país podem mudar, e a do cartão não aparecia.
+Impostos de importação do seu país
+Não estão preenchidos, porque mudam conforme o país, o produto e o valor. Se você tiver que pagar, coloque acima as porcentagens de imposto. As linhas chamadas "Tariffless" ou "DDP" costumam vir com impostos incluídos: confirme na CSSBuy.
+Alfândega argentina
+
+
+
+
+
+
+Para onde vai o dinheiro?
+Quanto cada um paga
+Copiar para WhatsApp
+Vale a pena ou compro aqui?
+
+Coloque quanto cada um custa no seu país.
+E se você revender?
+Lucro sobre o custo:
+Em quantos envios vale a pena?
+
+
+Sem limite
+
++ Adicionar envio
+Passar todos para
+Controle de vendas
+Anotar uma venda
+Toque no produto que você vendeu. Ele preenche o custo e o preço sugerido; depois você muda o que quiser.
+Este pedido
+Nome do pedido
+Nome, ex.: pedido de janeiro
+Salvar pedido
+Salvar alterações
+Começar um novo
+Ver histórico
+Ver histórico ($1)
+Compartilhar este pedido
+Imagem para stories
+O link leva os produtos, preços, pesos e links. Não leva nomes de pessoas, notas nem vendas.
+Imagem do pedido para compartilhar
+Compartilhar
+Baixar
+Fechar
+Tenha no celular
+Instala em segundos, quase não ocupa espaço e abre mesmo sem internet.
+Instalar o app
+No iPhone: abra no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início".
+Pronto, já está instalada.
+Sua primeira compra, passo a passo
+É um agente: compra por você no Weidian, 1688 e Taobao.
+Cadastrar
+Cole o link do produto e pague
+Escolha tamanho e cor, e pague o produto e o frete dentro da China.
+Olhe as fotos do depósito
+A CSSBuy recebe sua compra e tira fotos. Se algo estiver errado, reclame nessa hora: depois do envio é muito mais difícil.
+Junte tudo e escolha o frete
+
+Guarda suas coisas de graça por 90 dias. Quando tiver tudo, você paga um único envio em seu nome, com seu endereço escrito corretamente.
+Pague os impostos e receba
+
+Se o seu país cobra impostos de importação, o correio ou a alfândega avisam quanto e como pagar. Depois é entregue.
+Perguntas frequentes
+Quanto tempo demora?
+
+Primeiro o vendedor manda tudo ao depósito da CSSBuy, o que costuma levar alguns dias. O tempo desde a China depende da linha: veja no modo Completo, em Frete.
+Quanto se paga de alfândega?
+
+
+
+
+
+Depende do seu país, do produto e do valor.
+Não está somado no total
+até você colocar as porcentagens. Procure no site oficial da alfândega do seu país.
+
+
+
+Podem reter na alfândega?
+
+Sim, e você pode perder o dinheiro. O risco é maior com cópias de marcas, que a alfândega de muitos países retém, e com o que parece ser para venda.
+Vale a pena o seguro?
+A CSSBuy oferece um opcional que custa 3% do valor segurado e é comprado antes do envio. Cobre perda, danos e algumas retenções. Não cobre produtos proibidos nem dados mal declarados. Para reclamar, pedem um vídeo inteiro, sem cortes, de você abrindo o pacote.
+Ver condições
+Que tamanho eu peço?
+Os tamanhos chineses costumam ser menores e mudam conforme o vendedor. Meça uma roupa sua que sirva bem e compare com a tabela em centímetros do anúncio. Não se guie só pela letra.
+
+
+Esta é a página da CSSBuy?
+Não. É uma calculadora independente e os totais são estimados. Antes de pagar, confirme os preços na CSSBuy.
+Dados de alfândega e da CSSBuy revisados em 25/12/2026. Podem mudar.
+Mais opções
+Mostrar ferramentas para vender (Vendas e revenda)
+Cópia de segurança
+Copiar todos os meus dados
+Restaurar
+Código da cópia
+Para restaurar, cole aqui o texto da sua cópia
+Guarde esse texto nas suas notas. Inclui pedidos, vendas, compradores e desejos, então não compartilhe. Ao restaurar, substitui o que você tem agora.
+Azul-claro
+Amarelo
+Coral
+Menta
+Rosa
+Cinza
+Camiseta
+Manga longa
+Jaqueta
+Calça jeans
+Bermuda
+Tênis
+Relógio
+Boné
+Bolsa
+Outro
+tênis
+bolsas
+relógios
+produtos com bateria
+perfumes
+Serviço da CSSBuy
+Acréscimo do cartão
+Taxa de pagamento
+Taxa fixa
+Imposto (ICMS / IVA)
+Imposto de importação
+Taxa de estatística
+
+Taxa do correio ou despacho
+% dos produtos
+% do que você paga
+US$ por pagamento
+% (alfândega)
+US$ por envio
+$1 fixos
+1 dólar ($1)
+Taxa (%)
+Fixo por pagamento (US$)
+Carteira ou rede (US$)
+Carteira ou rede (%)
+Acréscimo (%)
+Primeira faixa (US$)
+Peso da primeira faixa (kg)
+Kg adicional (US$)
+Cobrado a cada (kg)
+Divisor por tamanho
+Cripto
+Cartão
+Sem nome
+A comprar
+Comprado
+No depósito
+Enviado
+Chegou
+Pessoa 1
+Pessoa 2
+Pessoa 3
+Pessoa 4
+Pessoa 5
++ Pessoa
+
+Falta o câmbio
+Falta o câmbio
+São $1% de tudo o que você paga.
+
+
+
+1 dólar em $1
+ (a mais barata)
+Para comparar, coloque produtos e o câmbio de cada forma em "Editar formas de pagamento".
+Cobram por tamanho: $1 em vez dos $2 que pesa.
+$1 de $2 pagos. Frete: $3. 
+ (com $1 de cupom)
+Você está bem no limite; a próxima faixa soma 
+Cabem mais $1 sem pagar outra faixa; a próxima soma 
+Adicione produtos com peso para calcular o frete.
+
+
+
+
+
+Falta o preço
+Falta o preço.
+na sua casa
+na sua casa, $1 cada um
+Peso real: $1 cada
+ + taxas 
+Produto $1 + frete $2 + alfândega 
+Produtos e frete interno
+Frete internacional
+Outro imposto
+$1% do total
+Adicione um produto para ver o detalhe.
+Sem produtos
+Você cobra $1 e ganha 
+ é cobrada pelo peso real: o tamanho não muda o preço.
+Peso por tamanho: $1. 
+É maior que o real, então cobram este.
+É menor que o real, então cobram o peso real.
+Usando o peso real: 
+Pesou exatamente o estimado.
+Pesou $1 a mais que o estimado ($2). O frete já usa o real.
+Pesou $1 a menos que o estimado ($2). O frete já usa o real.
+$1 salvo por $2, sem frete nem impostos. Não soma no pedido.
+$1 salvos por $2, sem frete nem impostos. Não somam no pedido.
+Guarde aqui o que você gosta sem somar no pedido.
+ (a mais barata que serve)
+Consulte na CSSBuy o que aceita.
+Não aceita marcas. 
+Aceita marcas. 
+Não leva $1.
+Não serve para sua caixa: você tem $1.
+Coloque a tarifa de outra linha para comparar.
+Adicione produtos com peso para comparar.
+O que cada linha aceita foi revisado em 25/12/2026 e pode mudar. Confirme com a CSSBuy antes de pagar o frete.
+Você não pode mandar $1 por 
+ não aceita produtos de marca
+Também não aceita produtos de marca.
+Mudar para 
+Nenhuma das suas linhas leva isso. Tire da caixa ou pergunte à CSSBuy por outra linha.
+ leva até $1 kg por pacote
+Divida em mais de um envio ou use outra linha.
+Você não pode mandar isso por 
+Coloque a data e eu conto os 90 dias grátis da CSSBuy.
+Coloque o câmbio para comparar com seu orçamento.
+Você já gastou $1. Restam 
+Você passa por $1. Se tirar $2, economiza uns 
+Você vai ter que tirar mais de um produto.
+Você passa por 
+Trazer sai $1 cada.
+Coloque o câmbio para comparar.
+Vale a pena trazer: $1 contra $2. Você economiza 
+Vale a pena comprar aqui: trazer sai $1 a mais.
+No total você economiza $1 trazendo.
+No total você gasta $1 a mais trazendo.
+
+Chegaram $1 de $2 produtos
+Ainda não há produtos para rastrear
+Você ganha 
+Você perde 
+Lucro total
+Já recebeu
+Te devem
+Nome
+Em uso
+Usar
+Apagar
+Apagar?
+$1 aqui
+Preço local de 
+Adicione produtos para comparar.
+Peso real no depósito, cada um (g)
+Chegou ao depósito em
+Link do vendedor
+Abrir link
+Código de rastreio
+Nota
+Data do envio
+O que você trouxe
+Descrição
+Apagar envio
+Produto desejado
+Mudar moeda, agora 
+Preço ($1)
+Peso (g)
+Tamanho, cor, vendedor
+Passar para o pedido
++ Outra coisa
+Produto vendido
+Vendido por, cada ($1)
+Custou, cada ($1)
+Quantidade
+Comprador
+Data
+Pago
+Te deve
+Contar 
+Nome do imposto
+Como se calcula
+Apagar imposto
+Tirar 
+Nome do produto
+Ver produto
+Moeda do preço
+Preço em
+Yuans ¥
+Dólares US$
+Um a menos
+Um a mais
+Preço de cada ($1)
+Frete interno ($1)
+Para quem é
+Guardar para depois
+Duplicar
+Tirar
+A caixa está vazia. Toque em uma peça acima para começar.
+Buscando as cotações de agora…
+
+ por dólar na CSSBuy
+, hoje às 
+Este pedido usa as cotações de quando foi salvo.
+Você colocou $1 à mão, então não muda sozinho.
+
+
+o câmbio e o yuan
+o yuan
+
+o câmbio
+Não consegui buscar as cotações agora: ficam as que já estavam.
+
+A CSSBuy não respondeu, fica a anterior.
+O câmbio não respondeu, fica o anterior.
+Cotações atualizadas.
+Não consegui buscar as cotações. Tente de novo.
+Produto do $1 encontrado.
+É um link curto. Abra no navegador, espere carregar o produto e copie o link longo de cima.
+Não encontrei um produto nesse link. Tem que ser de um produto do Weidian, 1688 ou Taobao, não da loja.
+Link copiado.
+Segure o link para copiar.
+Frete ($1)
+Impostos de alfândega
+Taxas e pagamento com 
+
+Seu país cobra impostos para importar?
+Não estão somados. Se for o caso, coloque as porcentagens:
+ICMS / IVA (%)
+Imposto de importação (%)
+Complete os preços e pesos marcados em vermelho, e eu digo como pagar menos.
+Economize $1
+ mandando por 
+ Demora $1.
+Mudar frete
+ pagando com 
+Mudar pagamento
+
+
+
+mais $1 sem pagar mais frete
+Cabem
+. Por exemplo:
+Se trouxer dois em vez de um, cada um cai de $1 para
+, porque dividem o frete.
+Quero dois
+Com o que você colocou, já é a forma mais barata.
+Não consegui usar o microfone. Veja a permissão do navegador.
+Restam $1 dias grátis de depósito.
+Resta 1 dia grátis de depósito.
+Hoje é o último dia grátis de depósito.
+Passou há $1 dos 90 grátis: consulte na CSSBuy.
+Coloque o preço e o peso de um, e eu digo quantos cabem.
+Coloque acima quanto você quer gastar.
+Falta o câmbio do dólar.
+Não dá: só um já sai $1 com frete e impostos.
+Não dá: o que já está na caixa mais um sai $1 com frete e impostos.
+Cabe $1 (
+Cabem $1 (
+mais de 200
+ além do que já está na caixa
+. Total com frete e impostos: 
+$1 cada um.
+
+Já está na caixa com o link. Coloque o preço.
+Compartilharam $1 com você: 
+um pedido
+ e mais.
+O que você tem agora fica salvo no Histórico.
+Abrir pedido
+Não, obrigado
+Esse link de pedido está incompleto. Peça para mandarem de novo.
+Este navegador não deixou salvar o que você tinha, então não mudei.
+Pedido aberto. O total usa as cotações de hoje.
+Adicione ao menos um produto.
+
+Copie o link:
+Meu pedido da China
+e mais $1
+Tudo na sua casa
+Calcule o seu grátis
+Não consegui criar a imagem.
+Você já está em $1.
+Pedido novo com o mesmo que 
+Você abriu 
+Você está em $1, com alterações sem salvar.
+Você está em $1, salvo no histórico.
+Ao começar um novo, este vai para o histórico. Só ficam salvos neste navegador.
+$1 pedido salvo por $2 no total. Toque para ver tudo.
+$1 pedidos salvos por $2 no total. Toque em um para ver tudo.
+ · aberto agora
+Detalhe
+Frete: $1. Pagamento: 
+, com o dólar a 
+. Os valores são do dia em que você salvou.
+Esconder
+Ver tudo
+Abrir e editar
+Repetir pedido
+Ainda não há pedidos. Monte um em Produtos e toque em "Salvar pedido".
+Atenção: $1 não leva 
+$1 na caixa. Coloque o preço abaixo.
+Produto retirado. Você pode desfazer acima.
+Apagado. Você pode desfazer acima.
+Já está no pedido.
+Foi para sua lista de desejos, mais abaixo.
+Venda anotada. Revise o preço e o comprador.
+Venda apagada. Você pode desfazer acima.
+Imposto apagado. Você pode desfazer acima.
+Valores originais. Os que você adicionou continuam.
+Você passou para o modo Completo. Acima pode voltar ao Rápido.
+Coloque primeiro o câmbio do dólar.
+Este navegador não deixou salvar.
+Pedido salvo. Está no Histórico.
+Alterações salvas.
+Você já está em um pedido novo.
+Este navegador não deixou salvar o pedido, então não apaguei.
+ ficou no Histórico. Você começa um novo.
+Você começa um pedido novo.
+Pedido CSSBuy
+Copiado. Cole no WhatsApp.
+Não foi possível copiar neste navegador.
+Última cópia: 
+, há $1 dias. É bom fazer outra.
+Você ainda não fez nenhuma cópia neste navegador.
+Cópia feita. Cole nas suas notas.
+Copie à mão o texto que ficou selecionado.
+Esse texto não é uma cópia completa.
+Cole primeiro o texto da sua cópia.
+Substituir tudo? Toque de novo
+Dados restaurados.
+Carregou, mas este navegador não salva.
+Não foi possível restaurar essa cópia.
+Pronto: frete e moeda de $1.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$1 cada
+Apagar 
+Sem preço
+
+
+Cole um ou vários links aqui
+Encontre seu tamanho
+Meça uma roupa sua que sirva bem, esticada sobre a mesa, e copie a tabela de tamanhos do vendedor.
+O que você vai pedir?
+Camiseta, moletom ou jaqueta
+Calça ou bermuda
+Peito, de axila a axila (cm)
+Cintura, de lado a lado (cm)
+Comprimento total (cm)
+Comprimento do seu pé (cm)
+Tabela do vendedor, um tamanho por linha
+Antes de pagar, confira isto
+Antes de pagar, confira isto ($1 de $2)
+Comparei o tamanho com a tabela em centímetros
+A cor e a quantidade são as que eu quero
+Olhei as fotos do depósito e não há defeitos
+
+Meu nome está como no meu documento
+O endereço, o CEP e o telefone estão certos
+A linha de frete aceita tudo o que eu levo
+Os dados da declaração são os verdadeiros
+A rede do USDT é a que a tela de pagamento pede
+Tudo pronto. Pode pagar tranquilo.
+Comparar com outro agente
+Cada agente cobra diferente e muda sempre, então os dados são você quem coloca. Você pode cotar o frete em
+Nome do agente
+Serviço (%)
+Taxa de pagamento (%)
+Frete total (US$)
+Tarifas de $1 dias atrás: confirme na CSSBuy antes de pagar.
 </script>
 <script type="text/plain" id="regs">
 us|Estados Unidos|United States|USD|CSS-Ali-Express-S~2~405~.5~70~6000~22~10-25~111010;HW-US-F~.5~120~.1~18~8000~5~11-16~111010;SC-EMS~.5~275~.5~61~0~20~10-15~111000;SYD-HK-FEDEX~.5~387~.5~70~5000~10~7-15~111110;HK-UPS-M~.5~400~.5~70~5000~10~8-15~111010
@@ -919,26 +1571,28 @@ const $=i=>document.getElementById(i), KEY='cssbuy-calc-v1', OKEY='cssbuy-calc-p
 // Idioma: la página está escrita en castellano y se traduce al mostrarla. Los textos están en #trad (castellano=>inglés).
 const Q0=new URLSearchParams(location.search),LK='cssbuy-calc-idioma',ls=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)):localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const ROBOT=/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent);
-let LANG=(q=>q==='en'||q==='es'?q:ls(LK)||(ROBOT||ls(KEY)||/^es/i.test(navigator.language)?'es':'en'))(Q0.get('lang'));if(LANG!=='en')LANG='es';if(!ROBOT)ls(LK,LANG);
-const t2=(es,en)=>LANG==='en'?en:es,LOC=()=>t2('es-AR','en-US');
+const IDI=['es','en','pt'],LIMPIO=Q0.has('limpio');
+let LANG=(q=>IDI.includes(q)?q:ls(LK)||(ROBOT||ls(KEY)||/^es/i.test(navigator.language)?'es':/^pt/i.test(navigator.language)?'pt':'en'))(Q0.get('lang'));if(!IDI.includes(LANG))LANG='es';if(!ROBOT)ls(LK,LANG);
+const t2=(es,en,pt)=>LANG==='en'?en:LANG==='pt'?pt??es:es,LOC=()=>t2('es-AR','en-US','pt-BR');
 const EXA=new Map,FRA=[],CACHE=new Map;
-$('trad').textContent.split('\n').forEach(l=>{const i=l.indexOf('=>');if(i<0)return;const a=l.slice(0,i),b=l.slice(i+2);if(!a.includes('{'))EXA.set(a.trim(),b.trim());if(a.includes('{')||a.length>13||a!==a.trim())FRA.push([a,b])});
-FRA.sort((a,b)=>b[0].length-a[0].length);FRA.forEach(f=>f[0]=new RegExp(f[0].replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{US\}/g,'([^\\p{Ll}\\d]{0,5}\\d[\\d.,]*\\d|[^\\p{Ll}\\d]{0,5}\\d)').replace(/\{\}/g,'(.+?)'),'gu'));
-const tr=s=>{s=String(s??'');if(LANG!=='en'||!/\p{L}/u.test(s))return s;let r=CACHE.get(s);if(r!=null)return r;const k=s.replace(/\s+/g,' ').trim(),e=EXA.get(k);
+const armaTr=()=>{EXA.clear();CACHE.clear();FRA.length=0;const PT=LANG==='pt'?$('tradPt').textContent.split('\n'):null;
+  $('trad').textContent.split('\n').forEach((l,q)=>{const i=l.indexOf('=>');if(i<0)return;const a=l.slice(0,i),b=PT?PT[q]:l.slice(i+2);if(!b)return;if(!a.includes('{'))EXA.set(a.trim(),b.trim());if(a.includes('{')||a.length>13||a!==a.trim())FRA.push([a,b])});
+  FRA.sort((a,b)=>b[0].length-a[0].length);FRA.forEach(f=>f[0]=new RegExp(f[0].replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{US\}/g,'([^\\p{Ll}\\d]{0,5}\\d[\\d.,]*\\d|[^\\p{Ll}\\d]{0,5}\\d)').replace(/\{\}/g,'(.+?)'),'gu'))};if(LANG!=='es')armaTr();
+const tr=s=>{s=String(s??'');if(LANG==='es'||!/\p{L}/u.test(s))return s;let r=CACHE.get(s);if(r!=null)return r;const k=s.replace(/\s+/g,' ').trim(),e=EXA.get(k);
   if(e!=null)r=s.match(/^\s*/)[0]+e+(k?s.match(/\s*$/)[0]:'');else{r=s;for(const[x,b]of FRA){x.lastIndex=0;r=r.replace(x,(...a)=>b.replace(/\$(\d)/g,(_,n)=>EXA.get(a[n])??a[n]))}}
   if(CACHE.size>4000)CACHE.clear();CACHE.set(s,r);return r};
 const ATR=['placeholder','aria-label','title','alt'],ORI=new Map,uno=x=>{const p=x.parentNode?.nodeName;if(p==='SCRIPT'||p==='STYLE'||p==='TEXTAREA')return;const a=x.data,b=tr(a);if(a!==b){ORI.set(x,[a,b]);x.data=b}},atr=e=>{for(const k of ATR){const a=e.getAttribute(k);if(a){const b=tr(a);if(a!==b){ORI.set(e,{...ORI.get(e),[k]:[a,b]});e.setAttribute(k,b)}}}};
 const pasaT=r=>{if(r.nodeType===3)return uno(r);if(r.nodeType!==1)return;atr(r);r.querySelectorAll(ATR.map(a=>`[${a}]`).join()).forEach(atr);const w=document.createTreeWalker(r,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(uno)};
 const OBS=new MutationObserver(M=>{for(const m of M){if(m.type==='characterData')uno(m.target);else if(m.type==='attributes')atr(m.target);else m.addedNodes.forEach(pasaT)}for(const x of ORI.keys())if(!x.isConnected)ORI.delete(x)});
-const TIT=document.title,ponLang=()=>{document.documentElement.lang=LANG;document.title=t2(TIT,'CSSBuy calculator: what your order from China really costs');document.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lg===LANG));OBS.disconnect();
-  if(LANG==='en'){pasaT(document.body);OBS.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATR})}
-  else{ORI.forEach((v,x)=>{if(x.nodeType===3){if(x.data===v[1])x.data=v[0]}else for(const k in v)if(x.getAttribute(k)===v[k][1])x.setAttribute(k,v[k][0])});ORI.clear()}};
+const TIT=document.title,ponLang=()=>{document.documentElement.lang=LANG;document.title=t2(TIT,'CSSBuy calculator: what your order from China really costs','Calculadora CSSBuy: quanto custa trazer seu pedido da China');document.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lg===LANG));OBS.disconnect();
+  ORI.forEach((v,x)=>{if(x.nodeType===3){if(x.data===v[1])x.data=v[0]}else for(const k in v)if(x.getAttribute(k)===v[k][1])x.setAttribute(k,v[k][0])});ORI.clear();
+  if(LANG!=='es'){armaTr();pasaT(document.body);OBS.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATR})}};
 // País: moneda y líneas de envío del cotizador de CSSBuy (25/12/2026). Tarifas en yuanes, pasadas a US$ con su cambio de ese día.
 const MO={ARS:['$ ',0],USD:['US$ ',2],CAD:['CA$ ',2],GBP:['£',2],EUR:['€',2],PLN:['PLN ',2],SEK:['SEK ',2],DKK:['DKK ',2],CHF:['CHF ',2],NOK:['NOK ',2],AUD:['A$ ',2],NZD:['NZ$ ',2],MXN:['MX$ ',2],BRL:['R$ ',2],CLP:['CLP ',0],COP:['COP ',0],PEN:['S/ ',2],UYU:['UYU ',0]};
 const REG={ar:{es:'Argentina',en:'Argentina',cur:'ARS'}},LIN={};
 $('regs').textContent.trim().split('\n').forEach(l=>{const[c,es,en,cur,z]=l.split('|');REG[c]={es,en,cur,L:z.split(';').map((q,i)=>{const[name,fw,ff,cw,cf,vol,max,dias,f]=q.split('~'),id=c+i;LIN[id]={max:+max,dias,no:[['zapas',1],['bolso',2],['reloj',3],['pila',4],['perfume',5]].filter(x=>f[x[1]]==='0').map(x=>x[0]),marca:+f[0]};return[id,{name,firstKg:+(ff/6.667).toFixed(2),addKg:+(cf/cw/6.667).toFixed(2),addUnit:+cw,firstW:+fw,vol:+vol||''}]})}});
 
-const DEF={region:'ar',regs:{},s:{rate:6.668,dolar:1750,serv:6,firstKg:26.24,addKg:10.95,addUnit:1,packG:0,couponType:'usd',couponVal:'',useFranq:true,franq:400,iva:21,der:20,te:3,gestion:'',declarado:'',pago:'cripto',anual:5,tope:'',linea:'sal',firstW:1,vol:'',bl:'',bw:'',bh:'',maxKg:'',pagos:1,percep:'',comis:1.5,comisF:.6,red:0,redP:.1,margen:40},persons:[{id:1,name:'Persona 1'}],items:[],nextId:2,off:{},names:{},extra:[],lines:{sal:{name:'China Post SAL',firstKg:26.24,addKg:10.95,addUnit:1,firstW:1},ems:{name:'EMS (HZ)',firstKg:25.49,addKg:16.5,addUnit:.5,firstW:.5},eems:{name:'E-EMS (BJ)',firstKg:32.99,addKg:26.99,addUnit:.1,firstW:.5}},ventas:[],envios:[],deseos:[],reales:{},v:2,pay:{cripto:{name:'Cripto',dolar:1750,percep:'',comis:1.5,comisF:.6,red:0,redP:.1},wise:{name:'Wise',dolar:'',percep:'',comis:.3,comisF:''},pix:{name:'PIX',dolar:'',percep:'',comis:1.5,comisF:.05},alipay:{name:'Alipay',dolar:'',percep:'',comis:4,comisF:''},tarjeta:{name:'Tarjeta',dolar:1655,percep:30,comis:'',comisF:''}},ui:{cur:'usd',tab:'productos',band:0}};
+const DEF={region:'ar',regs:{},s:{rate:6.668,dolar:1750,serv:6,firstKg:26.24,addKg:10.95,addUnit:1,packG:0,couponType:'usd',couponVal:'',useFranq:true,franq:400,iva:21,der:20,te:3,gestion:'',declarado:'',pago:'cripto',anual:5,tope:'',linea:'sal',firstW:1,vol:'',bl:'',bw:'',bh:'',maxKg:'',pagos:1,percep:'',comis:1.5,comisF:.6,red:0,redP:.1,margen:40},persons:[{id:1,name:'Persona 1'}],items:[],nextId:2,off:{},names:{},extra:[],lines:{sal:{name:'China Post SAL',firstKg:26.24,addKg:10.95,addUnit:1,firstW:1},ems:{name:'EMS (HZ)',firstKg:25.49,addKg:16.5,addUnit:.5,firstW:.5},eems:{name:'E-EMS (BJ)',firstKg:32.99,addKg:26.99,addUnit:.1,firstW:.5}},ventas:[],envios:[],deseos:[],reales:{},ag:{name:'',serv:'',pago:'',env:''},chk:{},v:2,pay:{cripto:{name:'Cripto',dolar:1750,percep:'',comis:1.5,comisF:.6,red:0,redP:.1},wise:{name:'Wise',dolar:'',percep:'',comis:.3,comisF:''},pix:{name:'PIX',dolar:'',percep:'',comis:1.5,comisF:.05},alipay:{name:'Alipay',dolar:'',percep:'',comis:4,comisF:''},tarjeta:{name:'Tarjeta',dolar:1655,percep:30,comis:'',comisF:''}},ui:{cur:'usd',tab:'productos',band:0}};
 const BANDS=[['Celeste','#9fdcff'],['Amarillo','#ffe066'],['Coral','#ffb199'],['Menta','#a9ecc4'],['Rosa','#ffc2dd'],['Gris','#d5d5da']];
 const PC=['#ffb27a','#8fd3ff','#ffe27a','#b4e89c','#f9b3da','#cbbdff'];
 const K='stroke="#2a2233" stroke-linejoin="round" stroke-linecap="round"', P=`fill="currentColor" ${K} stroke-width="2"`, B=`fill="#fff" ${K} stroke-width="1.800"`, L=`fill="none" ${K} stroke-width="1.700"`, S='fill="#2a2233" opacity=".16"', H='fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"';
@@ -959,7 +1613,7 @@ const GUESS=[['zapas',/zapa|sneaker|shoe|trainer|skate|jordan|dunk/i],['campera'
 const AC={sal:{no:['reloj','pila','perfume'],marca:1},ems:{no:['zapas','bolso','reloj','pila','perfume'],marca:0},eems:{no:['reloj','pila','perfume'],marca:1},...LIN}, ACN={zapas:'zapatillas',bolso:'bolsos',reloj:'relojes',pila:'productos con batería',perfume:'perfumes'};
 let acH;const cat=it=>/perfume|colonia|cologne/i.test(it.name)?'perfume':/bater[ií]a|\bpilas?\b|power ?bank|auricular|airpods|parlante|batter(y|ies)|headphone|earbud|speaker/i.test(it.name)?'pila':typ(it);
 const noLleva=k=>AC[k]?[...new Set(st.items.filter(i=>n(i.qty)>0).map(cat))].filter(c=>AC[k].no.includes(c)):[];
-const lista=(a,y)=>a.map(c=>tr(ACN[c])).join(', ').replace(/, ([^,]*)$/,y?t2(' y ',' and ')+'$1':t2(' ni ',' or ')+'$1'), pesa=(k,g)=>AC[k]?.max&&g>AC[k].max*1000;
+const lista=(a,y)=>a.map(c=>tr(ACN[c])).join(', ').replace(/, ([^,]*)$/,y?t2(' y ',' and ',' e ')+'$1':t2(' ni ',' or ',' nem ')+'$1'), pesa=(k,g)=>AC[k]?.max&&g>AC[k].max*1000;
 const TX=[['serv','Servicio de CSSBuy','% de los productos'],['percep','Recargo de tarjeta','% de lo que pagás'],['comis','Comisión de pago','% de lo que pagás'],['comisF','Comisión fija','US$ por pago'],['red','Cargos de Binance','US$ por pago'],['iva','IVA','% (aduana)'],['der','Derechos de importación','% (aduana)'],['te','Tasa de estadística','% (aduana)'],['gestion','Tasa del Correo y gestión','US$ por envío']];
 const UN=[['pct','% de lo que pagás'],['prod','% de los productos'],['usd','US$ fijos'],['ars','$ fijos',1]];
 const KD={pay:['pago',['dolar','percep','comis','comisF','red','redP'],[['dolar','Dólar ($)'],['comis','Comisión (%)'],['comisF','Fijo por pago (US$)'],['red','Billetera o red (US$)'],['redP','Billetera o red (%)'],['percep','Recargo (%)']],'cripto'],lines:['linea',['firstKg','addKg','addUnit','firstW','vol'],[['firstKg','Primer tramo (US$)'],['firstW','Peso del primer tramo (kg)'],['addKg','Kg adicional (US$)'],['addUnit','Se cobra cada (kg)'],['vol','Divisor por tamaño']],'sal']};
@@ -1008,17 +1662,27 @@ const nueva=r=>{if(r==='ar')return clone(deReg(DEF));const d=REG[r].cur==='USD'?
   const L=REG[r].L,c=x=>fleteOf(x[1],1500),A=L.filter(x=>LIN[x[0]].marca&&!LIN[x[0]].no.includes('zapas')),b=(A.length?A:L).reduce((a,x)=>c(x)<c(a)?x:a);
   return{lines:clone(Object.fromEntries(L)),pay,man:{},s:{linea:b[0],...clone(b[1]),pago:'cripto',...pay.cripto,name:undefined,iva:'',der:'',te:'',gestion:'',franq:'',useFranq:false}}};
 const aReg=r=>{const o=st.region,x=clone(st.regs?.[r]||nueva(r));st.regs={...st.regs,[o]:clone(deReg(st))};delete st.regs[r];delete x.s.name;Object.assign(st.s,x.s);st.lines=x.lines;st.pay=x.pay;st.man=x.man||{};st.region=r;st.s.tope='';st.items.forEach(i=>delete i.local);if(st.ui.tab==='dividir')st.ui.tab='productos';if(cur()==='USD')st.ui.cur='usd'};
-const ponReg=r=>{if(!REG[r]||r===st.region)return;change(()=>{aReg(r);ponCot()});traeCot();toast(`Listo: envío y moneda de ${t2(REG[r].es,REG[r].en)}.`)};
+const nomReg=k=>t2(REG[k].es,REG[k].en,LANG==='pt'?new Intl.DisplayNames(['pt-BR'],{type:'region'}).of(k==='uk'?'GB':k.toUpperCase()):'');
+const ponReg=r=>{if(!REG[r]||r===st.region)return;change(()=>{aReg(r);ponCot()});traeCot();toast(`Listo: envío y moneda de ${nomReg(r)}.`)};
 const HUSO={London:'uk',Berlin:'de',Paris:'fr',Madrid:'es',Rome:'it',Amsterdam:'nl',Brussels:'be',Warsaw:'pl',Lisbon:'pt',Dublin:'ie',Vienna:'at',Stockholm:'se',Copenhagen:'dk',Zurich:'ch',Oslo:'no',Auckland:'nz',Mexico_City:'mx',Monterrey:'mx',Sao_Paulo:'br',Santiago:'cl',Bogota:'co',Lima:'pe',Montevideo:'uy',Toronto:'ca',Vancouver:'ca',Edmonton:'ca',Winnipeg:'ca',Halifax:'ca'};
-const regIni=()=>{const q=Q0.get('pais')||Q0.get('country');if(REG[q])return q;if(ROBOT)return'ar';let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}return/Argentina|Buenos_Aires/.test(z)?'ar':/^Australia\//.test(z)?'au':HUSO[z.split('/').pop()]||(LANG==='en'?'us':'ar')};
+const regIni=()=>{const q=Q0.get('pais')||Q0.get('country');if(REG[q])return q;if(ROBOT)return'ar';let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}return/Argentina|Buenos_Aires/.test(z)?'ar':/^Australia\//.test(z)?'au':HUSO[z.split('/').pop()]||t2('ar','us','br')};
 const ponPais=()=>{document.body.classList.toggle('otro',otra());document.body.classList.toggle('usa',cur()==='USD');$('tab-dividir').hidden=otra();
-  const e=$('pais'),h=Object.entries(REG).map(([k,r])=>[k,t2(r.es,r.en)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,x])=>`<option value="${k}">${x}</option>`).join('');if(e.dataset.l!==LANG){e.innerHTML=h;e.dataset.l=LANG}e.value=st.region;
+  const e=$('pais'),h=Object.entries(REG).map(([k,r])=>[k,nomReg(k)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,x])=>`<option value="${k}">${x}</option>`).join('');if(e.dataset.l!==LANG){e.innerHTML=h;e.dataset.l=LANG}e.value=st.region;
   $('curArs').textContent=otra()?cur():'Pesos';document.querySelectorAll('[data-mon]').forEach(x=>x.textContent=SM())};
 // Pedido escrito en inglés: se pasa a las palabras que entiende leeTexto
 const VOC=[['manga','remera manga larga','Long sleeve','long[ -]?sleeves?(?:\\s+(?:t-?shirts?|tees?|shirts?))?'],['remera','remera','T-shirt','t-?shirts?|tees?|jerseys?|shirts?|tops?'],['campera','campera','Jacket','hoodies?|jackets?|sweatshirts?|coats?|puffers?|sweaters?|windbreakers?'],['jean','jean','Jeans','jeans?|pants|trousers|sweatpants|joggers?|leggings'],['short','short','Shorts','shorts?|swimsuits?'],['zapas','zapatillas','Shoes','shoes?|sneakers?|trainers?|boots?|sandals?|slides|crocs|cleats'],['reloj','reloj','Watch','watch(?:es)?'],['gorra','gorra','Cap','caps?|hats?|beanies?'],['bolso','bolso','Bag','bags?|backpacks?|purses?|handbags?|totes?'],
   ['','medias','Socks','socks?'],['','cinto','Belt','belts?'],['','anteojos','Sunglasses','sunglasses|glasses'],['','billetera','Wallet','wallets?'],['','llavero','Keychain','keychains?|keyrings?'],['','auriculares','Headphones','headphones?|earbuds?|earphones?|airpods'],['','collar','Necklace','necklaces?|chains?|bracelets?|rings?'],['','funda','Case','(?:phone )?cases?'],['','perfume','Perfume','perfumes?|colognes?|fragrances?'],['','boxers','Boxers','boxers?|underwear']];
 const VRE=new RegExp('(?<![\\w-])(?:'+VOC.map(v=>v[3]).join('|')+')(?![\\w-])','gi'),NO_ADJ=/^(an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|the|some|of|for|at|to|and|plus|pairs?|remove|delete|take|out|i|want|need|buy|get|with|my|no|more|couple|each|x|from|yuan|dollars?|usd|cny|rmb|all|budget|have|also|then)$/i;
 const NEN={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+const VPT=[['remera manga larga','camisetas?\\s+(?:de\\s+)?mangas?\\s+(?:longas?|compridas?)'],['remera','camisas?|camisetas?|blusas?'],['campera','jaquetas?|moletons|moletom|casacos?|agasalhos?|corta[- ]?ventos?|hoodies?'],['jean','calcas?(?:\\s+jeans)?|jeans'],['short','bermudas?|shorts?'],['zapatillas','tenis|sapatos?|botas?|chinelos?|chuteiras?'],['reloj','relogios?'],['gorra','bones?|bone|gorros?|toucas?'],['bolso','bolsas?|mochilas?'],['medias','meias?'],['cinto','cintos?'],['anteojos','oculos'],['billetera','carteiras?'],['llavero','chaveiros?'],['auriculares','fones?(?:\\s+de\\s+ouvido)?'],['collar','colar(?:es)?|correntes?|pulseiras?|aneis|anel'],['funda','capinhas?'],['perfume','perfumes?']];
+const RPT=new RegExp('(?<![a-z0-9])(?:'+VPT.map(v=>v[1]).join('|')+')(?![a-z0-9])','g');
+const dePt=txt=>{const nom=[],U=[];let s=txt.normalize('NFC').replace(/https?:\/\/\S+/gi,u=>{U.push(u);return` \u0001${U.length-1}\u0001 `});let z=sinT(s),o='',p=0;
+  for(const w of z.matchAll(RPT)){const v=VPT.find(v=>new RegExp('^(?:'+v[1]+')$').test(w[0]));nom.push([v[0],s.slice(w.index,w.index+w[0].length)]);o+=s.slice(p,w.index)+v[0];p=w.index+w[0].length}s=o+s.slice(p);
+  const R=(a,b)=>s=s.replace(new RegExp('(?<![\\p{L}\\d])(?:'+a+')(?![\\p{L}\\d])','giu'),b);
+  R('yuans','yuanes');R('d[óo]lar(?:es)?','dolares');R('rea(?:l|is)','pesos');s=s.replace(/R\$\s?(\d+(?:[.,]\d+)?)/g,'$1 pesos');R('um par de|uns|umas|uma|um','1');R('dois pares de|duas|dois','2');R('tr[êe]s','3');R('quatro','4');R('seis','6');R('sete','7');R('oito','8');R('nove','9');R('dez','10');R('d[úu]zia(?: de)?','12');R('pares de','');
+  R('tirar?|tire|remover?|remova|apagar?','saca');R('tudo|todos|todas','todo');R('(?:meu )?or[çc]amento(?: [ée])?(?: de)?|tenho|posso gastar|gastar at[ée]|at[ée]','presupuesto');R('cada um(?:a)?|cada','cada uno');R('no total','en total');R('tamanho','talle');R('quero|comprar|preciso de','');
+  return{s:s.replace(/\u0001(\d+)\u0001/g,(_,i)=>U[i]).trim(),nom}};
+const nomPt=(it,nom)=>{const s=it.name;if(!s)return s;const l=s.toLowerCase(),x=nom.filter(v=>l.startsWith(v[0])).sort((a,b)=>b[0].length-a[0].length)[0];if(!x)return s;const r=x[1]+s.slice(x[0].length).replace(/ y /g,' e ');return r[0].toUpperCase()+r.slice(1)};
 const deEn=txt=>{const nom=[],D=n(st.s.dolar);let s=' '+txt.replace(/[‘’]/g,"'").replace(/(\d),(?=\d{3}(?!\d))/g,'$1')+' ';const U=[];s=s.replace(/https?:\/\/\S+/gi,u=>{U.push(u);return` \u0001${U.length-1}\u0001 `});
   s=s.replace(/(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?(?=\s+(?:each|weight|heavy)))(?![a-z])/gi,(_,x)=>Math.round(x*453.6)+' g');
   if({EUR:1,GBP:1}[cur()]&&D)s=s.replace(/[€£]\s?(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s?(?:[€£]|euros?|eur|pounds?|gbp|quid)(?![a-z])/gi,(_,a,b)=>+((a||b)/D).toFixed(2)+' dolares');
@@ -1082,7 +1746,7 @@ function compute(){
   const inPesos=p=>{const d=n(p.dolar),b=sumV+net+srv,c=(b+b*(st.off.comis?0:n(p.comis))/100+(st.off.comisF?0:n(p.comisF)*pagos))*(1+(st.off.red?0:n(p.redP)/100))-b+(st.off.red?0:n(p.red)*pagos),q=(b+c)*(st.off.percep?0:n(p.percep))/100;return d&&b?(b+der+te+iva+gest+c+q)*d+xs.reduce((a,o)=>a+(o.x.type==='ars'?(o.x.off?0:n(o.x.val)):o.v*d),0):0};
   const cmp=Object.keys(st.pay).map(k=>[k,inPesos(vals('pay',k))]).filter(x=>x[1]&&!(otra()&&x[0]==='tarjeta'&&!n(vals('pay','tarjeta').comis)&&!n(vals('pay','tarjeta').percep))).sort((a,b)=>a[1]-b[1]);
   $('payCmp').innerHTML=cmp.map((x,i)=>`<div class="sale"><span>${esc(kname('pay',x[0]))}${i||cmp.length<2?'':' (la más barata)'}</span><b>${ars(x[1])}${i?`<br><small>+${ars(x[1]-cmp[0][1])}</small>`:''}</b></div>`).join('')+(cmp.length<2?'<p class="note" style="margin-top:8px">Para comparar, cargá productos y el dólar de cada forma de pago en «Modificar formas de pago».</p>':'');
-  later();extra(rows,grand,g0,dolar);
+  later();extra(rows,grand,g0,dolar);otroAg();
   // envío
   const cap=(fw+ext*unit)*1000, left=cap-g;
   $('kgBar').style.width=(kg>0?Math.min(100,g/cap*100):0)+'%';
@@ -1202,7 +1866,7 @@ function split(){
   $('spWarn').textContent=w.join(' ');
 }
 // Conversor de links a CSSBuy con código de invitación
-const COD='4b87fd84ddc14263', TI={micro:'Weidian',1688:'1688',taobao:'Taobao'};
+const COD=LIMPIO?'':'4b87fd84ddc14263', TI={micro:'Weidian',1688:'1688',taobao:'Taobao'};
 function leeLink(t){
   t=t.trim();for(let i=0;i<3;i++)try{const d=decodeURIComponent(t);if(d===t)break;t=d}catch(e){break}
   const R=[['micro',/weidian\.com\S*?[?&]item_?id=(\d{5,})/i],['1688',/1688\.com\/offer\/(\d{5,})/i],['1688',/1688\.com\S*?[?&]offerid=(\d{5,})/i],['taobao',/(?:taobao|tmall)\.com\S*?[?&]id=(\d{5,})/i],['micro',/item-micro-(\d{5,})/i],['1688',/item-1688-(\d{5,})/i],['taobao',/cssbuy\.com\/item-(\d{5,})/i]];
@@ -1210,12 +1874,19 @@ function leeLink(t){
   const p=t.match(/[?&](?:type|source|platform|shop_type|channel)=(?:ali_?)?(weidian|micro|1688|taobao)\b/i),d=t.match(/[?&](?:id|item_?id|goodsid)=(\d{5,})/i);
   return p&&d?[p[1].toLowerCase().replace('weidian','micro'),d[1]]:null;
 }
-const cssLink=([k,id])=>k==='taobao'?`https://www.cssbuy.com/item-${id}.html?promotionCode=${COD}`:`https://www.cssbuy.com/shop/goodsDetail?type=${k}&id=${id}&promotionCode=${COD}`;
-$('cvIn').oninput=()=>{const t=$('cvIn').value.trim(),x=t&&leeLink(t),e=$('cvTxt');$('cvOk').hidden=$('cvAd').hidden=!x;e.hidden=!t;e.className=t&&!x?'nope':'';
-  if(x){$('cvGo').href=cssLink(x);e.textContent=`Producto de ${TI[x[0]]} encontrado.`}
+const cssLink=([k,id])=>k==='taobao'?`https://www.cssbuy.com/item-${id}.html${COD&&'?promotionCode='+COD}`:`https://www.cssbuy.com/shop/goodsDetail?type=${k}&id=${id}${COD&&'&promotionCode='+COD}`;
+
+let cvL=[];
+$('cvIn').oninput=()=>{const t=$('cvIn').value.trim(),us=t.match(/https?:\/\/\S+/g)||[],L=us.length>1?us.map(leeLink):[t&&leeLink(t)],vis=new Set;cvL=L.filter(x=>x&&!vis.has(x.join())&&vis.add(x.join()));const x=cvL[0],N=cvL.length,mal=L.filter(q=>!q).length,e=$('cvTxt');
+  $('cvOk').hidden=$('cvAd').hidden=!x;$('cvGo').hidden=N>1;e.hidden=!t;e.className=t&&!x?'nope':'';
+  $('cvAdd').textContent=N>1?t2(`Sumar los ${N} a mi caja`,`Add all ${N} to my box`,`Adicionar os ${N} à minha caixa`):'Sumar a mi caja';$('cvCp').textContent=N>1?t2(`Copiar los ${N} links`,`Copy all ${N} links`,`Copiar os ${N} links`):'Copiar link';
+  if(x)$('cvGo').href=cssLink(x);
+  if(N>1)e.textContent=t2(`Encontré ${N} productos.`,`Found ${N} products.`,`Encontrei ${N} produtos.`)+(mal?' '+t2(`${mal} ${mal===1?'link no sirve':'links no sirven'}.`,`${mal} ${mal===1?'link doesn\'t':'links don\'t'} work.`,`${mal} ${mal===1?'link não serve':'links não servem'}.`):'');
+  else if(x)e.textContent=`Producto de ${TI[x[0]]} encontrado.`;
   else if(t)e.textContent=/youshop10|qr\.1688|tb\.cn|m\.1688\.com\/[a-z]|v\.weidian/i.test(t)?'Es un link corto. Abrilo en el navegador, esperá que cargue el producto y copiá el link largo de arriba.':'No encontré un producto en ese link. Tiene que ser de un producto de Weidian, 1688 o Taobao, no de la tienda.'};
 $('cv').onsubmit=e=>{e.preventDefault();if(!$('cvOk').hidden)$('cvGo').click()};
-$('cvCp').onclick=async()=>{try{await navigator.clipboard.writeText($('cvGo').href);toast('Link copiado.')}catch(e){$('cvIn').value=$('cvGo').href;$('cvIn').select();toast('Mantené apretado el link para copiarlo.')}};
+$('cvIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('cv').requestSubmit()}};
+$('cvCp').onclick=async()=>{const l=cvL.map(cssLink).join('\n');try{await navigator.clipboard.writeText(l);toast('Link copiado.')}catch(e){$('cvIn').value=l;$('cvIn').select();toast('Mantené apretado el link para copiarlo.')}};
 let boxSig='';const nuevos=new Set;
 function drawBox(rows){
   const all=rows.flatMap(r=>Array(Math.min(12,Math.floor(r.qty))).fill(r.it)).slice(0,12);
@@ -1244,7 +1915,7 @@ function render(){
     ${st.persons.length>1?`<div class="row" role="group" aria-label="Para quién es">${st.persons.map(p=>`<button class="pp" style="--c:${pcol(p.id)}" data-who="${p.id}" data-id="${it.id}" aria-pressed="${p.id===it.person}">${esc(p.name||'Sin nombre')}</button>`).join('')}</div>`:''}
     <div class="row" style="justify-content:space-between"><div class="res" id="res-${it.id}"></div><div class="row"><button data-later="${it.id}">Guardar para después</button><button data-dup="${it.id}">Duplicar</button><button data-del="${it.id}">Quitar</button></div></div></div>`).join('')||'<p class="item">La caja está vacía. Tocá una prenda de arriba para empezar.</p>';
   historial();
-  lists();compute();
+  lists();document.querySelectorAll('#agBox [data-g]').forEach(e=>e.value=get(e.dataset.g)??'');listaChk();compute();
 }
 const vuela=(b,t)=>{
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!b.animate)return;
@@ -1257,15 +1928,18 @@ const vuela=(b,t)=>{
 };
 // Precios automáticos: USDT/ARS de Binance y yuanes por dólar de CSSBuy
 const CK='cssbuy-calc-cot';let cotE='';
+const trend=()=>{const h=!otra()&&cot.h,p=cot.usdt,x=h&&p?(p/h-1)*100:null,d=x==null?'':Math.abs(x)<.4?t2('El dólar cripto está parecido al promedio de los últimos 7 días.','The crypto dollar is close to its 7-day average.','O dólar cripto está perto da média dos últimos 7 dias.'):t2(`Hoy el dólar cripto está ${Math.abs(x).toLocaleString(LOC(),{maximumFractionDigits:1})}% más ${x>0?'caro':'barato'} que el promedio de los últimos 7 días.`,`Today the crypto dollar is ${Math.abs(x).toLocaleString(LOC(),{maximumFractionDigits:1})}% ${x>0?'higher':'lower'} than its 7-day average.`,`Hoje o dólar cripto está ${Math.abs(x).toLocaleString(LOC(),{maximumFractionDigits:1})}% mais ${x>0?'caro':'barato'} que a média dos últimos 7 dias.`);document.querySelectorAll('.dolT').forEach(e=>{e.hidden=!d||st.s.pago!=='cripto';e.textContent=d});
+  const v=Math.floor((Date.now()-Date.parse('2026-12-25'))/864e5);document.querySelectorAll('.tarV').forEach(e=>{e.hidden=v<45;e.textContent=v<45?'':`Tarifas de hace ${v} días: confirmalas en CSSBuy antes de pagar.`})};
 const usdDe=o=>{if(!o||typeof o!=='object')return 0;if(o.USD&&+o.USD.rate)return+o.USD.rate;for(const k in o){const v=usdDe(o[k]);if(v)return v}return 0};
 const pide=async(u,g,a,b)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const v=+g(await(await fetch(u,{signal:c.signal,credentials:'omit',cache:'no-store'})).json());return v>a&&v<b?v:0}catch(e){return 0}finally{clearTimeout(t)}};
 const ponCot=todo=>{if(pedido()&&!todo&&n(st.s.dolar))return false;let z=false;const P=(k,p,v,id)=>{if(!v||!todo&&(st.man?.[k]||document.activeElement===$(id)))return;if(n(get(p))!==v){put(p,v);z=true}};
   P('rate','s.rate',cot.cny,'s-rate');if(!otra())P('dolar',path('pay','cripto','dolar'),cot.usdt,'s-dolar');else if(cur()!=='USD')for(const k in st.pay)P('dolar',path('pay',k,'dolar'),(cot.fx||{})[cur()],'s-dolar');return z};
-const cotInfo=()=>{const h=cot.t?new Date(cot.t):0,q=h?`${h.toDateString()===new Date().toDateString()?t2('hoy','today'):t2('el ','on ')+h.toLocaleDateString(LOC())} ${t2('a las','at')} ${h.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit',hour12:false})}`:'',M=['dolar','rate'].filter(k=>st.man?.[k]).map(k=>k==='rate'?'el yuan':otra()?'el tipo de cambio':'el USDT');
-  $('cotTxt').textContent=(cotE==='...'?'Buscando los precios de ahora…':[otra()?(cur()!=='USD'&&cot.fx?.[cur()]?`US$ 1 = ${ars(cot.fx[cur()])}`:''):cot.usdt?`USDT a $ ${cot.usdt.toLocaleString(LOC(),{minimumFractionDigits:2})} en Binance`:'',cot.cny?`¥ ${cot.cny.toLocaleString(LOC(),{maximumFractionDigits:3})} por dólar en CSSBuy`:''].filter(Boolean).join(t2(' y ',' · '))+(q?`, ${q}.`:'')+(cotE?' '+cotE:''))+(pedido()?' Este pedido usa los precios con los que lo guardaste.':M.length?` Pusiste ${M.join(' y ')} a mano, así que no se cambia solo.`:'')};
+const cotInfo=()=>{trend();const h=cot.t?new Date(cot.t):0,q=h?`${h.toDateString()===new Date().toDateString()?t2('hoy','today','hoje'):t2('el ','on ','em ')+h.toLocaleDateString(LOC())} ${t2('a las','at','às')} ${h.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit',hour12:false})}`:'',M=['dolar','rate'].filter(k=>st.man?.[k]).map(k=>k==='rate'?'el yuan':otra()?'el tipo de cambio':'el USDT');
+  $('cotTxt').textContent=(cotE==='...'?'Buscando los precios de ahora…':[otra()?(cur()!=='USD'&&cot.fx?.[cur()]?`US$ 1 = ${ars(cot.fx[cur()])}`:''):cot.usdt?`USDT a $ ${cot.usdt.toLocaleString(LOC(),{minimumFractionDigits:2})} en Binance`:'',cot.cny?`¥ ${cot.cny.toLocaleString(LOC(),{maximumFractionDigits:3})} por dólar en CSSBuy`:''].filter(Boolean).join(t2(' y ',' · ',' · '))+(q?`, ${q}.`:'')+(cotE?' '+cotE:''))+(pedido()?' Este pedido usa los precios con los que lo guardaste.':M.length?` Pusiste ${M.join(' y ')} a mano, así que no se cambia solo.`:'')};
 const traeCot=async todo=>{if(cotE==='...')return;cotE='...';$('cotBt').disabled=true;cotInfo();const M0=cur(),AR0=!otra();
   const[a,b]=await Promise.all([otra()?cur()==='USD'?1:pide('https://open.er-api.com/v6/latest/USD',j=>j.rates[M0],.1,1e6):pide('https://data-api.binance.vision/api/v3/ticker/price?symbol=USDTARS',j=>j.price,100,1e6),pide('https://www.cssbuy.com/api/v2/sysconfig/sync/getPayConfig',usdDe,3,15)]);
-  cot={usdt:AR0&&a||cot.usdt,fx:!AR0&&a?{...cot.fx,[M0]:a}:cot.fx,cny:b||cot.cny,t:a||b?Date.now():cot.t};if(a||b)write(CK,cot);
+  cot={h:cot.h,usdt:AR0&&a||cot.usdt,fx:!AR0&&a?{...cot.fx,[M0]:a}:cot.fx,cny:b||cot.cny,t:a||b?Date.now():cot.t};if(a||b)write(CK,cot);
+  if(AR0&&a){const h=await pide('https://data-api.binance.vision/api/v3/klines?symbol=USDTARS&interval=1d&limit=8',j=>{const c=j.slice(0,-1).map(k=>+k[4]);return c.reduce((x,y)=>x+y,0)/c.length},100,1e6);cot={...cot,h:h||0};write(CK,cot)}
   cotE=a&&b?'':!a&&!b?'No pude traer los precios ahora: quedan los que ya estaban.':!a?AR0?'El de Binance no respondió, queda el anterior.':'El tipo de cambio no respondió, queda el anterior.':'El de CSSBuy no respondió, queda el anterior.';$('cotBt').disabled=false;if(cur()!==M0){cotE='';return traeCot(todo)}
   if(todo&&(a||b))change(()=>{st.man={};ponCot(1)});else{if(ponCot())save();render()}
   if(todo)toast(a||b?'Precios actualizados.':'No pude traer los precios. Probá de nuevo.')};
@@ -1327,7 +2001,7 @@ function leeTexto(txt,dolar){
 const MK='cssbuy-calc-modo';let modo=read(MK)==='completo'?'completo':'rapido',rqT;
 const ponModo=k=>{modo=k;write(MK,k);render()};
 const con=(p,f)=>{const o=st.s;st.s={...o,...p};try{return f()}finally{st.s=o}};
-const LLD={sal:'20-60',ems:'12-30',eems:'10-30'},LLEGA=k=>{const d=(LLD[k]||AC[k]?.dias||'').split('-');return d[1]?t2(`${d[0]} a ${d[1]} días`,`${d[0]} to ${d[1]} days`):''};
+const LLD={sal:'20-60',ems:'12-30',eems:'10-30'},LLEGA=k=>{const d=(LLD[k]||AC[k]?.dias||'').split('-');return d[1]?t2(`${d[0]} a ${d[1]} días`,`${d[0]} to ${d[1]} days`,`${d[0]} a ${d[1]} dias`):''};
 function rapido(){
   document.body.classList.toggle('rapido',modo==='rapido');document.querySelectorAll('[data-mo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mo===modo));
   $('rapido').hidden=modo!=='rapido';if(modo!=='rapido')return;
@@ -1358,23 +2032,24 @@ function consejos(){
   $('rqTips').innerHTML=H.join('')||'<p>Con lo que tenés cargado, ya es la forma más barata.</p>';
 }
 const sube=(a,b)=>{const e=$('tot');if(matchMedia('(prefers-reduced-motion:reduce)').matches||a===b)return;const t0=performance.now(),k=++sube.k,f=t=>{if(k!==sube.k)return;const x=Math.min(1,(t-t0)/900),y=1-(1-x)**3;e.textContent=m(a+(b-a)*y);if(x<1)requestAnimationFrame(f);else e.textContent=m(calc.grand)};requestAnimationFrame(f)};sube.k=0;
-const dice=i=>{if(LANG==='en')return n(i.qty)+' × '+lab(i);const q=n(i.qty),t=typ(i),l=lab(i).toLowerCase();return i.name||t==='otro'?q+' '+l:t==='zapas'?q+(q===1?' par':' pares')+' de zapatillas':q+' '+(q===1?l:t==='reloj'?'relojes':t==='jean'||t==='short'||/[aeo]$/.test(l)?t==='manga'?'remeras manga larga':l+'s':l)};
+const dice=i=>{if(LANG!=='es')return n(i.qty)+' × '+lab(i);const q=n(i.qty),t=typ(i),l=lab(i).toLowerCase();return i.name||t==='otro'?q+' '+l:t==='zapas'?q+(q===1?' par':' pares')+' de zapatillas':q+' '+(q===1?l:t==='reloj'?'relojes':t==='jean'||t==='short'||/[aeo]$/.test(l)?t==='manga'?'remeras manga larga':l+'s':l)};
 const preguntar=txt=>{
-  const E0=LANG==='en'&&deEn(txt),R=leeTexto(E0?E0.s:txt,n(st.s.dolar)),A=$('askTxt'),antes=calc?calc.grand:0;if(E0){R.items.forEach(i=>i.name=nomEn(i,E0.nom))}
-  if(!R.items.length&&!R.quita.length&&!R.vaciar&&!R.tope){A.textContent=t2('No lo entendí. Probá así: «2 remeras a 60 yuanes y un jean de 90».','I didn\'t get that. Try: "2 t-shirts at 60 yuan and jeans for 90".');return false}
+{const U=txt.trim().split(/\s+/);if(U.length>1&&U.every(u=>/^https?:\/\//i.test(u))){const V=new Set,L=U.map(leeLink).filter(x=>x&&!V.has(x.join())&&V.add(x.join()));if(L.length){sumaL(L,'otro');$('askTxt').textContent=t2(`Sumé ${L.length} productos. Poné el precio y el peso de cada uno.`,`Added ${L.length} products. Enter the price and weight of each.`,`Adicionei ${L.length} produtos. Coloque o preço e o peso de cada um.`);return true}}}
+  const E0=LANG==='en'?deEn(txt):LANG==='pt'&&dePt(txt),R=leeTexto(E0?E0.s:txt,n(st.s.dolar)),A=$('askTxt'),antes=calc?calc.grand:0;if(E0){R.items.forEach(i=>i.name=(LANG==='pt'?nomPt:nomEn)(i,E0.nom))}
+  if(!R.items.length&&!R.quita.length&&!R.vaciar&&!R.tope){A.textContent=t2('No lo entendí. Probá así: «2 remeras a 60 yuanes y un jean de 90».','I didn\'t get that. Try: "2 t-shirts at 60 yuan and jeans for 90".','Não entendi. Tente assim: "2 camisetas a 60 yuans e uma calça de 90".');return false}
   const ids=[];
   change(()=>{if(R.vaciar)st.items=[];R.quita.forEach(q=>{let i=st.items.map(typ).lastIndexOf(q);if(i>=0)st.items.splice(i,1)});if(R.tope)st.s.tope=R.tope;
     R.items.forEach(i=>{const l=i.link&&leeLink(i.link),id=st.nextId++;ids.push(id);nuevos.add(id);st.items.push({id,type:i.type,name:i.name,qty:i.qty,price:i.price,weight:i.weight||est(i.type)||'',ship:'',cur:i.cur,person:st.persons[0].id,link:l?cssLink(l):i.link})})});
   const N=st.items.filter(i=>ids.includes(i.id)),sp=N.filter(i=>!n(i.price)).length,sw=N.filter(i=>!W(i)).length;
-  const vt=s=>st.items.length&&n(st.s.dolar)?calc.grand*n(st.s.dolar)<=R.tope?` ${t2('Te sobran','You have')} ${ars(R.tope-calc.grand*n(st.s.dolar))}${t2('',' left')}.`:` ${t2('Te pasás por','You are over by')} ${ars(calc.grand*n(st.s.dolar)-R.tope)}.`:'';
-  A.textContent=[N.length?`${t2('Anoté','Added')} ${N.map(i=>`${dice(i)}${n(i.price)?` ${t2('a','at')} ${i.cur==='usd'?usd(n(i.price)):'¥ '+n(i.price).toLocaleString(LOC())}`:''}`).join(', ')}.`:'',sp?t2(`Falta ${sp===1?'un precio':sp+' precios'}: completalo abajo.`,`${sp===1?'One price is':sp+' prices are'} missing: fill it in below.`):'',sw?t2('Falta el peso de algo.','Some weight is missing.'):N.length?t2('El peso es estimado.','Weights are estimated.'):'',R.quita.length||R.vaciar?t2('Lo saqué de la caja.','Removed from the box.'):'',R.tope?`${t2('Presupuesto','Budget')}: ${ars(R.tope)}.${vt()}`:'',R.no.length?t2(`No entendí «${R.no.join('», «').slice(0,80)}».`,"I didn't understand part of it."):''].filter(Boolean).join(' ');
+  const vt=s=>st.items.length&&n(st.s.dolar)?calc.grand*n(st.s.dolar)<=R.tope?` ${t2('Te sobran','You have','Sobram')} ${ars(R.tope-calc.grand*n(st.s.dolar))}${t2('',' left','')}.`:` ${t2('Te pasás por','You are over by','Você passa por')} ${ars(calc.grand*n(st.s.dolar)-R.tope)}.`:'';
+  A.textContent=[N.length?`${t2('Anoté','Added','Anotei')} ${N.map(i=>`${dice(i)}${n(i.price)?` ${t2('a','at','a')} ${i.cur==='usd'?usd(n(i.price)):'¥ '+n(i.price).toLocaleString(LOC())}`:''}`).join(', ')}.`:'',sp?t2(`Falta ${sp===1?'un precio':sp+' precios'}: completalo abajo.`,`${sp===1?'One price is':sp+' prices are'} missing: fill it in below.`,`${sp===1?'Falta um preço':`Faltam ${sp} preços`}: complete abaixo.`):'',sw?t2('Falta el peso de algo.','Some weight is missing.','Falta o peso de algo.'):N.length?t2('El peso es estimado.','Weights are estimated.','O peso é estimado.'):'',R.quita.length||R.vaciar?t2('Lo saqué de la caja.','Removed from the box.','Tirei da caixa.'):'',R.tope?`${t2('Presupuesto','Budget','Orçamento')}: ${ars(R.tope)}.${vt()}`:'',R.no.length?t2(`No entendí «${R.no.join('», «').slice(0,80)}».`,"I didn't understand part of it.",'Não entendi uma parte.'):''].filter(Boolean).join(' ');
   sube(antes,calc.grand);$('tot').scrollIntoView({block:'center',behavior:'smooth'});return true};
 $('ask').onsubmit=e=>{e.preventDefault();const t=$('askIn').value.trim();if(!t)return $('askIn').focus();if(preguntar(t)){$('askIn').value='';$('askIn').blur()}};
 $('askIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('ask').requestSubmit()}};
 {const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('askMic');let r=null;if(SR){b.hidden=false;b.onclick=()=>{if(r)return r.stop();let ok=false;r=new SR;r.lang=LOC();r.interimResults=true;b.classList.add('on');b.lastElementChild.textContent='Escuchando';
   r.onresult=e=>{ok=true;$('askIn').value=[...e.results].map(x=>x[0].transcript).join(' ')};r.onerror=e=>{if(e.error!=='aborted'&&e.error!=='no-speech')toast('No pude usar el micrófono. Fijate el permiso del navegador.')};
   r.onend=()=>{r=null;b.classList.remove('on');b.lastElementChild.textContent='Dictar';if(ok)$('ask').requestSubmit()};try{r.start()}catch(x){r.onend()}}}}
-const ejemplos=()=>$('askIn').placeholder=EJ()[0],EJ=()=>LANG==='en'?['2 t-shirts at 60 yuan and jeans for 90','sneakers 150 yuan, black hoodie 25 dollars','my budget is 200 dollars','a backpack for 80 and two caps at 15','or paste a Weidian or 1688 link']:['2 remeras a 60 yuanes y un jean de 90','zapatillas 150 yuanes, buzo 25 dólares',otra()?'tengo 200 dólares':'tengo 200 mil pesos','una mochila de 80 y dos gorras a 15','o pegá un link de Weidian o 1688'];ejemplos();
+const ejemplos=()=>$('askIn').placeholder=EJ()[0],EJ=()=>LANG==='pt'?['2 camisetas a 60 yuans e uma calça de 90','tênis 150 yuans, moletom 25 dólares','meu orçamento é 200 dólares','uma mochila de 80 e dois bonés a 15','ou cole um link do Weidian ou 1688']:LANG==='en'?['2 t-shirts at 60 yuan and jeans for 90','sneakers 150 yuan, black hoodie 25 dollars','my budget is 200 dollars','a backpack for 80 and two caps at 15','or paste a Weidian or 1688 link']:['2 remeras a 60 yuanes y un jean de 90','zapatillas 150 yuanes, buzo 25 dólares',otra()?'tengo 200 dólares':'tengo 200 mil pesos','una mochila de 80 y dos gorras a 15','o pegá un link de Weidian o 1688'];ejemplos();
 {const a=$('askIn');let i=0,j=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(document.hidden||modo!=='rapido'||a.value||document.activeElement===a)return;const E=EJ();j++;if(j>E[i].length+28){j=0;i=(i+1)%E.length}a.placeholder=E[i].slice(0,Math.max(1,j))},60)}
 // Contador de visitas (GoatCounter): poner acá el código de la cuenta para prenderlo. Vacío = no se cuenta nada.
 const CONTADOR='calebgalera';
@@ -1406,10 +2081,11 @@ function entra(){
   e.textContent=!q?`No te alcanza: con ${ya?'lo que ya tenés en la caja más uno':'uno solo'} son ${ars(T0(1))} con envío e impuestos.`:`Te ${q===1?'entra':'entran'} ${q===200?'más de 200':q} (${nom})${ya?' además de lo que ya tenés en la caja':''}. Total con envío e impuestos: ${ars(T0(q))}${ya?'':`, ${ars(T0(q)/q)} cada uno`}.${q>3&&!otra()?' Ojo: más de 3 iguales supera el máximo de ARCA para uso personal.':''}`;
 }
 $('enT').onchange=()=>{$('enW').value=est($('enT').value);entra()};$('enP').oninput=$('enW').oninput=entra;
-$('cvAdd').onclick=()=>{const t=$('cvT').value,l=$('cvGo').href;vuela($('cvAdd'),t);let id;change(()=>{id=fresh=st.nextId++;const u=st.items[st.items.length-1];st.items.push({id,type:t,name:'',qty:1,price:'',weight:est(t),ship:'',cur:u&&u.cur||'cny',person:u?u.person:st.persons[0].id,link:l})});$('cvIn').value='';$('cvIn').oninput();const e=$('i-'+id+'-price');if(e){e.focus({preventScroll:true});$('it-'+id).scrollIntoView({block:'center',behavior:'smooth'})}toast('Ya está en la caja con su link. Poné el precio.')};
+const sumaL=(L,t)=>{let id0;change(()=>{for(const l of L){const id=st.nextId++;id0??=id;nuevos.add(id);const u=st.items[st.items.length-1];st.items.push({id,type:t,name:'',qty:1,price:'',weight:est(t),ship:'',cur:u&&u.cur||'cny',person:u?u.person:st.persons[0].id,link:cssLink(l)})}});return id0};
+$('cvAdd').onclick=()=>{const L=cvL,t=$('cvT').value;if(!L.length)return;vuela($('cvAdd'),t);const id=sumaL(L,t);$('cvIn').value='';$('cvIn').oninput();const e=$('i-'+id+'-price');if(e){e.focus({preventScroll:true});$('it-'+id).scrollIntoView({block:'center',behavior:'smooth'})}toast(L.length>1?t2(`${L.length} productos en la caja. Poné el precio de cada uno.`,`${L.length} products in the box. Enter each price.`,`${L.length} produtos na caixa. Coloque o preço de cada um.`):'Ya está en la caja con su link. Poné el precio.')};
 // Compartir: el pedido viaja adentro del link, no se guarda en ningún servidor
 const linkPed=()=>{const d=[($('ordName').value.trim()||pedido()?.name||'').slice(0,60),st.items.filter(i=>n(i.qty)>0).map(i=>[typ(i),String(i.name||'').slice(0,80),n(i.qty),n(i.price),n(i.real)||n(i.weight),n(i.ship),i.cur==='usd'?1:0,/^https?:\/\//i.test(i.link||'')?i.link:''])];
-  return SITIO+(LANG==='en'?'?lang=en':'')+'#p='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+  const qs=[LANG!=='es'&&'lang='+LANG,LIMPIO&&'limpio=1'].filter(Boolean).join('&');return SITIO+(qs?'?'+qs:'')+'#p='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const leePed=h=>{try{const t=h.match(/^#p=([\w-]{4,60000})$/)[1],d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
   const I=d[1].slice(0,100).filter(Array.isArray).map(a=>({type:T_ok(a[0]),name:String(a[1]||'').slice(0,80),qty:Math.max(1,Math.min(999,Math.floor(n(a[2])))),price:n(a[3])||'',weight:n(a[4])||'',ship:n(a[5])||'',cur:a[6]===1?'usd':'cny',link:/^https?:\/\//i.test(a[7])?String(a[7]).slice(0,600):''}));return I.length?{name:String(d[0]||'').slice(0,60),items:I}:null}catch(e){return null}};
 let rec=null;
@@ -1419,7 +2095,7 @@ const verRec=()=>{if(!location.hash.startsWith('#p='))return;rec=leePed(location
 const abreRec=si=>{$('shBox').hidden=true;if(!si||!rec)return;const R=rec;rec=null;if(resguardar()===false)return toast('Este navegador no dejó guardar lo que tenías, así que no lo cambié.');
   change(()=>{nuevoPed();const p=st.persons[0].id;st.items=R.items.map(i=>({...i,id:st.nextId++,person:p}));st.ui.tab='productos'});lastO=st.oid;$('ordName').value=R.name;toast('Pedido abierto. El total usa los precios de hoy.')};
 const compartir=async k=>{if(!st.items.some(i=>n(i.qty)>0))return toast('Agregá al menos un producto.');if(k==='im')return imagen();
-  const l=linkPed(),q=calc.rows.reduce((a,r)=>a+r.qty,0),t=t2(`Mirá mi pedido de China: ${q} ${q===1?'producto':'productos'} por ${usd(calc.grand)} con envío e impuestos.`,`Check out my order from China: ${q} ${q===1?'item':'items'} for ${usd(calc.grand)}, shipping included.`);
+  const l=linkPed(),q=calc.rows.reduce((a,r)=>a+r.qty,0),t=t2(`Mirá mi pedido de China: ${q} ${q===1?'producto':'productos'} por ${usd(calc.grand)} con envío e impuestos.`,`Check out my order from China: ${q} ${q===1?'item':'items'} for ${usd(calc.grand)}, shipping included.`,`Olha meu pedido da China: ${q} ${q===1?'produto':'produtos'} por ${usd(calc.grand)}, com frete.`);
   if(k==='cp'){try{await navigator.clipboard.writeText(l);toast('Link copiado.')}catch(e){prompt(tr('Copiá el link:'),l)}return}
   window.open(k==='wa'?'https://wa.me/?text='+encodeURIComponent(t+' '+l):'https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(t),'_blank','noopener')};
 let imF=null;
@@ -1432,7 +2108,7 @@ async function imagen(){
   await new Promise((ok,no)=>{const i=new Image;i.onload=()=>{x.drawImage(i,90,290,900,740);ok()};i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(g))}).catch(()=>{});
   const R=calc.rows.filter(r=>r.qty>0),m=R.length>5?4:R.length;let y=1080;x.fillStyle='#ffffffd9';x.beginPath();x.roundRect(60,y,W-120,(m+(R.length>m?1:0))*76+40,36);x.fill();y+=70;x.fillStyle='#111';
   R.slice(0,m).forEach(r=>{x.textAlign='right';x.font=F(700,38);const v=usd(r.total);x.fillText(v,W-100,y);const w=x.measureText(v).width;x.textAlign='left';x.font=F(500,38);x.fillText(cut(lab(r.it)+(r.qty>1?' x'+r.qty:''),W-240-w),100,y);y+=76});
-  if(R.length>m){x.textAlign='left';x.font=F(500,38);x.fillText(t2(`y ${R.length-m} más`,`and ${R.length-m} more`),100,y);y+=76}
+  if(R.length>m){x.textAlign='left';x.font=F(500,38);x.fillText(t2(`y ${R.length-m} más`,`and ${R.length-m} more`,`e mais ${R.length-m}`),100,y);y+=76}
   ct(tr('Todo puesto en casa'),y+70,F(500,42));ct(usd(calc.grand),y+180,F(800,112));if(calc.dolar&&cur()!=='USD')ct(ars(calc.grand*calc.dolar),y+246,F(600,50));
   ct(tr('Calculá el tuyo gratis'),H-128,F(700,42));ct(SITIO.replace('https://','').replace(/\/$/,''),H-72,F(500,34));
   const b=await new Promise(o=>c.toBlob(o,'image/png'));if(!b)return toast('No pude armar la imagen.');
@@ -1445,17 +2121,26 @@ const pedido=()=>orders.find(o=>o.id===st.oid);
 const foto=()=>({total:calc.grand,dolar:calc.dolar,reg:st.region,g:calc.g,linea:kname('lines',st.s.linea),pago:kname('pay',st.s.pago),parts:calc.parts.map(p=>[p[0],p[1]]),
   items:calc.rows.map(r=>({n:lab(r.it),t:typ(r.it),q:r.qty,p:n(r.it.price),c:r.it.cur==='usd'?'usd':'cny',w:r.w,v:r.total,l:r.it.link||'',e:n(r.it.estado),who:st.persons.length>1?st.persons.find(p=>p.id===r.it.person)?.name||'':''}))});
 const fotoDe=o=>{const c=st;st={...norm(o.data),ui:c.ui};try{compute();return foto()}finally{st=c;compute()}};
-const guardar=(name,id=st.oid)=>{const{ui,ventas,envios,deseos,reales,regs,...data}=clone(st),i=orders.findIndex(o=>o.id===id),a=[...orders],o={id,name:name||orders[i]?.name||t2('Pedido ','Order ')+(orders.length+1),data:{...data,oid:id},res:foto()};if(i<0)a.push(o);else a[i]=o;if(!write(OKEY,a))return false;orders=a;return o.name};
+const guardar=(name,id=st.oid)=>{const{ui,ventas,envios,deseos,reales,regs,...data}=clone(st),i=orders.findIndex(o=>o.id===id),a=[...orders],o={id,name:name||orders[i]?.name||t2('Pedido ','Order ','Pedido ')+(orders.length+1),data:{...data,oid:id},res:foto()};if(i<0)a.push(o);else a[i]=o;if(!write(OKEY,a))return false;orders=a;return o.name};
 const marca=d=>JSON.stringify([d.items,d.persons,d.extra,d.off,Object.keys(d.s).sort().map(k=>[k,String(d.s[k])])]);
 const cambio=()=>{const o=pedido();return!!o&&marca(st)!==marca(norm(o.data))};
 // Antes de pasar a otro pedido: nada se pierde ni se pisa. false = no se pudo guardar
-const resguardar=()=>{if(!st.items.length)return'';const o=pedido();return!o?guardar($('ordName').value.trim()):cambio()?guardar(o.name+t2(' (con cambios)',' (with changes)'),Date.now()):o.name};
-const nuevoPed=()=>{st.items=[];st.s.couponVal='';st.s.declarado='';st.oid=Date.now()+1;ponCot()};
+const resguardar=()=>{if(!st.items.length)return'';const o=pedido();return!o?guardar($('ordName').value.trim()):cambio()?guardar(o.name+t2(' (con cambios)',' (with changes)',' (com alterações)'),Date.now()):o.name};
+const nuevoPed=()=>{st.items=[];st.s.couponVal='';st.s.declarado='';st.oid=Date.now()+1;st.chk={};ponCot()};
 const abrir=(o,copia)=>{if(!o)return;
   if(!copia&&o.id===st.oid){st.ui.tab='productos';save();render();return toast('Ya estás en «'+o.name+'».')}
   if(resguardar()===false)return toast('Este navegador no dejó guardar lo que tenías, así que no lo cambié.');
   change(()=>{const c=st,x=norm(o.data);if(copia)x.items=x.items.map(({dep,track,real,...i})=>({...i,estado:0}));if(copia)setTimeout(()=>{if(ponCot()){save();render()}});st={...x,oid:copia?Date.now()+1:o.id,ui:{...c.ui,tab:'productos'},ventas:c.ventas,envios:c.envios,deseos:c.deseos,reales:c.reales,...(x.region===c.region?{pay:{...c.pay,...x.pay},lines:{...c.lines,...x.lines},regs:c.regs}:{regs:{...c.regs,[c.region]:clone(deReg(c)),[x.region]:undefined}}),nextId:Math.max(c.nextId,x.nextId)}});
   scrollTo({top:0});toast(copia?`Pedido nuevo con lo mismo que «${o.name}».`:'Abriste «'+o.name+'».')};
+
+// Otro agente: mismos productos e impuestos, con el servicio, la comisión y el envío que cargue la persona
+const otroAg=()=>{const a=st.ag||{},e=$('agR'),env=n(a.env),s=st.s;if(!calc.v||!env){e.textContent=!calc.v?t2('Agregá productos para comparar.','Add products to compare.','Adicione produtos para comparar.'):t2(`Tu caja pesa ${gr(calc.w)}. Poné cuánto te cobra el envío y comparo.`,`Your box weighs ${gr(calc.w)}. Enter their shipping price and I'll compare.`,`Sua caixa pesa ${gr(calc.w)}. Coloque o preço do frete e eu comparo.`);return}
+  const v=calc.v,fob=n(s.declarado)||v,exc=s.useFranq?Math.max(0,fob-n(s.franq)):fob,d=exc*(rt('der')+rt('te'))/100,b=v*(1+n(a.serv)/100)+env,T=b*(1+n(a.pago)/100)*(1+rt('percep')/100)+d+(fob+env+d)*rt('iva')/100+rt('gestion'),x=T-calc.grand,q=a.name?.trim()||t2('el otro agente','the other agent','o outro agente');
+  e.textContent=Math.abs(x)<.5?t2(`Sale casi lo mismo: ${m(T)} con ${q}.`,`Almost the same: ${m(T)} with ${q}.`,`Sai quase igual: ${m(T)} com ${q}.`):t2(`Con ${q} sale ${m(T)}: ${m(Math.abs(x))} ${x>0?'más':'menos'} que por CSSBuy.`,`With ${q} it costs ${m(T)}: ${m(Math.abs(x))} ${x>0?'more':'less'} than with CSSBuy.`,`Com ${q} sai ${m(T)}: ${m(Math.abs(x))} a ${x>0?'mais':'menos'} que pela CSSBuy.`)};
+// Lista antes de pagar, se guarda con cada pedido
+const CHK=()=>[['t','Comparé el talle con la tabla en centímetros'],['c','El color y la cantidad son los que quiero'],['f','Miré las fotos del depósito y no hay fallas'],['n',otra()?'Mi nombre está como en mi documento':'Mi nombre y CUIL están como en el DNI'],['d','La dirección, el código postal y el teléfono están bien'],['l','La línea de envío acepta todo lo que llevo'],['v','Los datos de la declaración son los verdaderos'],...(st.s.pago==='cripto'?[['u','La red del USDT es la que pide la pantalla de pago']]:[])];
+const listaChk=()=>{const C=CHK(),k=st.chk||(st.chk={}),h=C.filter(c=>k[c[0]]).length;$('ckS').textContent=h?`Antes de pagar, revisá esto (${h} de ${C.length})`:'Antes de pagar, revisá esto';$('ckL').innerHTML=C.map(c=>`<label style="display:flex;gap:12px;align-items:center;min-height:44px;color:var(--ink);font-size:16px"><input type="checkbox" id="ck-${c[0]}" data-ck="${c[0]}" ${k[c[0]]?'checked':''} style="width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--ink)"><span>${c[1]}</span></label>`).join('');$('ckT').textContent=h===C.length?'Todo listo. Ya podés pagar tranquilo.':''};
+$('ckL').addEventListener('change',e=>{const k=e.target.dataset.ck;if(!k)return;st.chk[k]=e.target.checked?1:0;save();listaChk();$('ck-'+k).focus()});
 function historial(){
   cotInfo();
   const act=pedido(),cb=act&&cambio();
@@ -1566,9 +2251,27 @@ bkInfo();
 const hot=window.claude?.hot, start=d=>{if(d&&d.s)st=norm(d,1);else if(NUEVO){const z=regIni();if(z!=='ar'){aReg(z);st.regs={}}}st.oid=st.oid||Date.now();render();verRec();traeCot()};
 hot?.snapshot?.(()=>st);
 if(hot?.ready)hot.ready(start);else start(hot?.data);
-ponLang();
+document.body.classList.toggle('limpio',LIMPIO);ponLang();
+
+// Talles: compara la prenda propia con la tabla del vendedor
+const MD='cssbuy-calc-medidas',MED=read(MD)||{};
+const leeTab=(txt,q)=>{const CL=[['x',/袖|sleeve|manga|肩|shoulder|hombro|ombro|臀|hip|cadera|quadril|大腿|thigh|muslo|裤脚|hem|kg|斤|身高|height|altura|peso|weight/i],['a',q==='top'?/胸|bust|chest|pecho|peito|busto/i:/腰|waist|cintura/i],['l',/长|長|length|largo|comprimento/i]],cl=t=>(CL.find(c=>c[1].test(t))||[''])[0],F=[];let col=null;
+  for(const l of txt.replace(/(\d),(\d)(?!\d)/g,'$1.$2').split(/\n+/)){const t=l.trim();if(!t)continue;if(!/\d/.test(t)){const c=t.split(/[\s,;|\/:]+/).filter(w=>w&&!/^\(?cm\)?$/i.test(w)).map(cl);if(c.some(Boolean)){if(!cl(t.split(/[\s,;|\/:]+/)[0]))c.shift();col=c}continue}
+    const z=t.match(/^\s*((?:\d{1,2}x?|x{0,5})[sml](?![a-z])|xs|均码|one ?size|único|u(?![a-z])|\d{2,3}(?:\/\d+\w?)?(?![\d.]))[\s:.,;|()-]*/i);if(!z)continue;const R={t:z[1].toUpperCase()},resto=t.slice(z[0].length),N=[...resto.matchAll(/([^\d]*?)(\d+(?:\.\d+)?)(?:\s*[-~]\s*(\d+(?:\.\d+)?))?/g)].map(x=>[cl(x[1]),x[3]?(+x[2]+ +x[3])/2:+x[2]]);
+    if(N.some(x=>x[0]))N.forEach(x=>{if((x[0]==='a'||x[0]==='l')&&R[x[0]]==null)R[x[0]]=x[1]});else if(col)N.forEach((x,i)=>{if((col[i]==='a'||col[i]==='l')&&R[col[i]]==null)R[col[i]]=x[1]});else{R.a=N[0]?.[1];R.l=N[1]?.[1]}
+    if(R.a||R.l)F.push(R)}
+  return F};
+const talle=()=>{const q=$('taQ').value,z=q==='zap',A=n($('taA').value),L=n($('taL').value),e=$('taR'),P=x=>x.toLocaleString(LOC(),{maximumFractionDigits:1});$('taAl').textContent=z?'Largo de tu pie (cm)':q==='pan'?'Cintura, de lado a lado (cm)':'Pecho, de axila a axila (cm)';$('taLb').hidden=$('taTb').hidden=z;$('taT').placeholder=(q==='pan'?t2('Talle Cintura Largo\nM 76 100\nL 80 102\nXL 84 104','Size Waist Length\nM 76 100\nL 80 102\nXL 84 104','Tamanho Cintura Comprimento\nM 76 100\nL 80 102\nXL 84 104'):t2('Talle Pecho Largo\nM 108 68\nL 112 70\nXL 116 72','Size Chest Length\nM 108 68\nL 112 70\nXL 116 72','Tamanho Peito Comprimento\nM 108 68\nL 112 70\nXL 116 72'));
+  if(z){if(!A){e.innerHTML='';return}if(A<15||A>35){e.textContent=t2('Revisá la medida: tiene que ser el largo del pie en centímetros.','Check the measurement: it should be your foot length in centimetres.','Confira a medida: tem que ser o comprimento do pé em centímetros.');return}const mm=Math.ceil(A*2-1e-9)*5,cn=mm/5-10;e.innerHTML=`<p style="font-size:22px;font-weight:800">${t2(`Pedí el ${cn} chino (${mm} mm)`,`Order Chinese size ${cn} (${mm} mm)`,`Peça o ${cn} chinês (${mm} mm)`)}</p><p>${t2('Puede no ser el mismo número que usás siempre: guiate por los milímetros. Si tenés el pie ancho, consultá por medio talle más.','It may not be the number you usually wear: go by the millimetres. If you have wide feet, ask about half a size up.','Pode não ser o número que você sempre usa: guie-se pelos milímetros. Se tem o pé largo, pergunte por meio número a mais.')}</p>`;return}
+  const F=leeTab($('taT').value,q);if(!A&&!L||!$('taT').value.trim()){e.innerHTML='';return}if(!F.length){e.textContent=t2('No pude leer la tabla. Escribí un talle por renglón, por ejemplo: M 108 68.','I couldn\'t read the chart. Write one size per line, for example: M 108 68.','Não consegui ler a tabela. Escreva um tamanho por linha, por exemplo: M 108 68.');return}
+  const an=F.map(f=>f.a).filter(Boolean).sort((a,b)=>a-b),full=!A||!an.length||an[an.length>>1]>A*1.5,k=full?2:1;
+  F.forEach(f=>{f.da=A&&f.a?f.a-A*k:null;f.dl=L&&f.l?f.l-L:null;f.p=(f.da==null?0:Math.abs(f.da)/k+(f.da<-k?3:0))+(f.dl==null?0:Math.abs(f.dl)*.7)+(f.da==null&&f.dl==null?999:0)});const B=[...F].sort((a,b)=>a.p-b.p)[0];if(B.p>=999){e.textContent=t2('La tabla no trae la medida que cargaste.','The chart doesn\'t have the measurement you entered.','A tabela não traz a medida que você colocou.');return}
+  const di=f=>[f.da==null?'':Math.abs(f.da)<.05?t2('igual de ancho','same width','mesma largura'):t2(`${P(Math.abs(f.da))} cm más ${f.da>0?'ancho':'angosto'}`,`${P(Math.abs(f.da))} cm ${f.da>0?'wider':'narrower'}`,`${P(Math.abs(f.da))} cm mais ${f.da>0?'largo':'estreito'}`)+(k===2?t2(' de contorno',' around',' de contorno'):''),f.dl==null?'':Math.abs(f.dl)<.05?t2('igual de largo','same length','mesmo comprimento'):t2(`${P(Math.abs(f.dl))} cm más ${f.dl>0?'largo':'corto'}`,`${P(Math.abs(f.dl))} cm ${f.dl>0?'longer':'shorter'}`,`${P(Math.abs(f.dl))} cm mais ${f.dl>0?'comprido':'curto'}`)].filter(Boolean).join(t2(' y ',' and ',' e ')).replace(' y igual',' e igual');
+  const lejos=B.da!=null&&Math.abs(B.da)/k>4||B.dl!=null&&Math.abs(B.dl)>6;e.innerHTML=`<p style="font-size:22px;font-weight:800">${esc(lejos?t2(`Ninguno queda igual. El más parecido es ${B.t}`,`None is a close match. The nearest is ${B.t}`,`Nenhum fica igual. O mais parecido é ${B.t}`):t2(`Pedí ${B.t}`,`Order ${B.t}`,`Peça ${B.t}`))}</p>${F.map(f=>`<div class="sale"><b>${esc(f.t)}</b><span style="text-align:right">${esc(di(f))||'-'}</span></div>`).join('')}<p class="note" style="margin-top:8px">${t2(`Comparado con tu prenda. Tomé el ancho de la tabla como ${full?'el contorno completo':'medida de lado a lado'}.`,`Compared with your garment. I read the chart's width as ${full?'the full circumference':'a side-to-side measurement'}.`,`Comparado com a sua peça. Entendi a largura da tabela como ${full?'o contorno completo':'medida de lado a lado'}.`)}</p>`};
+const ponMed=()=>{const m=MED[$('taQ').value]||{};$('taA').value=m.a??'';$('taL').value=m.l??''};
+$('taQ').onchange=()=>{ponMed();talle()};$('taT').oninput=talle;$('taA').oninput=$('taL').oninput=()=>{MED[$('taQ').value]={a:$('taA').value,l:$('taL').value};write(MD,MED);talle()};ponMed();talle();
 $('pais').onchange=e=>ponReg(e.target.value);
-document.querySelectorAll('[data-lg]').forEach(b=>b.addEventListener('click',()=>{if(LANG===b.dataset.lg)return;LANG=b.dataset.lg;ls(LK,LANG);$('askTxt').textContent='';ponLang();render();bkInfo();ejemplos()}));
+document.querySelectorAll('[data-lg]').forEach(b=>b.addEventListener('click',()=>{if(LANG===b.dataset.lg)return;LANG=b.dataset.lg;ls(LK,LANG);$('askTxt').textContent='';ponLang();render();bkInfo();ejemplos();talle()}));
 }
 </script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
