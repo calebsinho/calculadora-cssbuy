@@ -149,12 +149,12 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
   <div><h3>Presupuesto máximo</h3><div class="grid"><label>Hasta cuánto querés gastar ($)<input id="s-tope" type="number" inputmode="decimal" min="0" step="1" data-s="tope" placeholder="ej: 200000"></label></div><div class="bar" id="bdBox" style="margin-top:12px"><i id="bdBar"></i></div><p id="bdTxt" style="margin-top:8px;font-weight:500"></p></div>
   <div><h3>¿Quiénes compran?</h3><div class="row" id="persons"></div></div>
   <div><h3>¿Cómo pagás?</h3><div class="row pays"></div></div>
-  <div><h3>Cotizaciones</h3><div class="grid">
+  <div><h3>Cotizaciones</h3><div class="row" style="margin-bottom:12px"><p id="cotTxt" class="note" role="status" style="flex:1 1 220px"></p><button id="cotBt">Actualizar precios</button></div><div class="grid">
     <div class="cot"><label>1 USD en yuanes (¥)<input id="s-rate" type="number" inputmode="decimal" min="0" step="0.001" data-s="rate"></label>
     <a class="go" href="https://www.cssbuy.com/shop/cate/wallet" target="_blank" rel="noopener noreferrer">Ver yuanes en CSSBuy</a></div>
     <div class="cot"><label><span id="dolLbl"></span><input id="s-dolar" type="number" inputmode="decimal" min="0" step="1" data-s="dolar" placeholder="Cotización de hoy"></label>
     <a class="go" href="https://www.binance.com/es-AR/trade/USDT_ARS?type=spot" target="_blank" rel="noopener noreferrer">Ver USDT/ARS en Binance</a></div>
-    <label>Pagos o recargas que hacés<input id="s-pagos" type="number" inputmode="numeric" min="1" step="1" data-s="pagos"></label></div><div id="netBox" style="margin-top:14px"><h3>Cargos de Binance</h3><div class="row"><button data-net="0.07">Solo cargar (US$ 0,07)</button><button data-net="0.08">Cargar y enviar por BEP20 (US$ 0,08)</button><button data-net="2.07">Cargar y enviar por TRC20 (US$ 2,07)</button></div><p class="note" style="margin-top:8px">Cargar es comprar USDT con pesos en Binance P2P. Enviar se suma solo si mandás los USDT a una dirección: usá la red exacta que te indique la pantalla de pago, porque por otra podés perder la plata. Son valores de referencia de 2026: mirá el exacto en Binance antes de confirmar y cambialo en Impuestos.</p></div><p class="note" style="margin-top:8px">Valores de referencia del 24/12/2026: cripto $1.750, oficial $1.655. Actualizalos el día que pagues: el botón de CSSBuy abre tu billetera, donde figura cuántos yuanes te dan por dólar.</p></div>
+    <label>Pagos o recargas que hacés<input id="s-pagos" type="number" inputmode="numeric" min="1" step="1" data-s="pagos"></label></div><div id="netBox" style="margin-top:14px"><h3>Cargos de Binance</h3><p class="note" style="margin-bottom:6px">¿Dónde comprás el USDT?</p><div class="row"><button data-nb="spot">Par USDT/ARS (0,1%)</button><button data-nb="p2p">P2P (US$ 0,07)</button></div><p class="note" style="margin:10px 0 6px">¿Lo mandás a una dirección?</p><div class="row"><button data-ns="0">No</button><button data-ns="0.01">Por BEP20 (US$ 0,01)</button><button data-ns="2">Por TRC20 (US$ 2)</button></div><p class="note" style="margin-top:8px">Si mandás los USDT, usá la red exacta que te indique la pantalla de pago, porque por otra podés perder la plata. Son valores de referencia de 2026: mirá el exacto en Binance antes de confirmar y cambialo en Impuestos.</p></div><p class="note" style="margin-top:8px">El dólar oficial ($1.655) es de referencia del 24/12/2026: si pagás con tarjeta, actualizalo a mano. Antes de pagar, fijate el precio final en Binance y en tu billetera de CSSBuy.</p></div>
 </section>
 
 <section id="historial" class="gap" role="tabpanel" aria-labelledby="tab-historial">
@@ -261,7 +261,7 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 <script>
 {
 const $=i=>document.getElementById(i), KEY='cssbuy-calc-v1', OKEY='cssbuy-calc-pedidos';
-const DEF={s:{rate:6.668,dolar:1750,serv:6,firstKg:26.24,addKg:10.95,addUnit:1,packG:0,couponType:'usd',couponVal:'',useFranq:true,franq:400,iva:21,der:20,te:3,gestion:'',declarado:'',pago:'cripto',anual:5,tope:'',linea:'sal',firstW:1,vol:'',bl:'',bw:'',bh:'',maxKg:'',pagos:1,percep:'',comis:1.5,comisF:.6,red:.07,margen:40},persons:[{id:1,name:'Persona 1'}],items:[],nextId:2,off:{},names:{},extra:[],lines:{sal:{name:'China Post SAL',firstKg:26.24,addKg:10.95,addUnit:1,firstW:1},ems:{name:'EMS (HZ)',firstKg:25.49,addKg:16.5,addUnit:.5,firstW:.5},eems:{name:'E-EMS (BJ)',firstKg:32.99,addKg:26.99,addUnit:.1,firstW:.5}},ventas:[],envios:[],deseos:[],reales:{},v:2,pay:{cripto:{name:'Cripto',dolar:1750,percep:'',comis:1.5,comisF:.6,red:.07},wise:{name:'Wise',dolar:'',percep:'',comis:.3,comisF:''},pix:{name:'PIX',dolar:'',percep:'',comis:1.5,comisF:.05},alipay:{name:'Alipay',dolar:'',percep:'',comis:4,comisF:''},tarjeta:{name:'Tarjeta',dolar:1655,percep:30,comis:'',comisF:''}},ui:{cur:'usd',tab:'productos',band:0}};
+const DEF={s:{rate:6.668,dolar:1750,serv:6,firstKg:26.24,addKg:10.95,addUnit:1,packG:0,couponType:'usd',couponVal:'',useFranq:true,franq:400,iva:21,der:20,te:3,gestion:'',declarado:'',pago:'cripto',anual:5,tope:'',linea:'sal',firstW:1,vol:'',bl:'',bw:'',bh:'',maxKg:'',pagos:1,percep:'',comis:1.5,comisF:.6,red:0,redP:.1,margen:40},persons:[{id:1,name:'Persona 1'}],items:[],nextId:2,off:{},names:{},extra:[],lines:{sal:{name:'China Post SAL',firstKg:26.24,addKg:10.95,addUnit:1,firstW:1},ems:{name:'EMS (HZ)',firstKg:25.49,addKg:16.5,addUnit:.5,firstW:.5},eems:{name:'E-EMS (BJ)',firstKg:32.99,addKg:26.99,addUnit:.1,firstW:.5}},ventas:[],envios:[],deseos:[],reales:{},v:2,pay:{cripto:{name:'Cripto',dolar:1750,percep:'',comis:1.5,comisF:.6,red:0,redP:.1},wise:{name:'Wise',dolar:'',percep:'',comis:.3,comisF:''},pix:{name:'PIX',dolar:'',percep:'',comis:1.5,comisF:.05},alipay:{name:'Alipay',dolar:'',percep:'',comis:4,comisF:''},tarjeta:{name:'Tarjeta',dolar:1655,percep:30,comis:'',comisF:''}},ui:{cur:'usd',tab:'productos',band:0}};
 const BANDS=[['Celeste','#9fdcff'],['Amarillo','#ffe066'],['Coral','#ffb199'],['Menta','#a9ecc4'],['Rosa','#ffc2dd'],['Gris','#d5d5da']];
 const PC=['#ffb27a','#8fd3ff','#ffe27a','#b4e89c','#f9b3da','#cbbdff'];
 const K='stroke="#2a2233" stroke-linejoin="round" stroke-linecap="round"', P=`fill="currentColor" ${K} stroke-width="2"`, B=`fill="#fff" ${K} stroke-width="1.800"`, L=`fill="none" ${K} stroke-width="1.700"`, S='fill="#2a2233" opacity=".16"', H='fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"';
@@ -285,7 +285,7 @@ const noLleva=k=>AC[k]?[...new Set(st.items.filter(i=>n(i.qty)>0).map(cat))].fil
 const lista=a=>a.map(c=>ACN[c]).join(', ').replace(/, ([^,]*)$/,' ni $1');
 const TX=[['serv','Servicio de CSSBuy','% de los productos'],['percep','Recargo de tarjeta','% de lo que pagás'],['comis','Comisión de pago','% de lo que pagás'],['comisF','Comisión fija','US$ por pago'],['red','Cargos de Binance','US$ por pago'],['iva','IVA','% (aduana)'],['der','Derechos de importación','% (aduana)'],['te','Tasa de estadística','% (aduana)'],['gestion','Gastos de correo','US$ fijos']];
 const UN=[['pct','% de lo que pagás'],['prod','% de los productos'],['usd','US$ fijos'],['ars','$ fijos']];
-const KD={pay:['pago',['dolar','percep','comis','comisF','red'],[['dolar','Dólar ($)'],['comis','Comisión (%)'],['comisF','Fijo por pago (US$)'],['red','Billetera o red (US$)'],['percep','Recargo (%)']],'cripto'],lines:['linea',['firstKg','addKg','addUnit','firstW','vol'],[['firstKg','Primer tramo (US$)'],['firstW','Peso del primer tramo (kg)'],['addKg','Kg adicional (US$)'],['addUnit','Se cobra cada (kg)'],['vol','Divisor por tamaño']],'sal']};
+const KD={pay:['pago',['dolar','percep','comis','comisF','red','redP'],[['dolar','Dólar ($)'],['comis','Comisión (%)'],['comisF','Fijo por pago (US$)'],['red','Billetera o red (US$)'],['redP','Billetera o red (%)'],['percep','Recargo (%)']],'cripto'],lines:['linea',['firstKg','addKg','addUnit','firstW','vol'],[['firstKg','Primer tramo (US$)'],['firstW','Peso del primer tramo (kg)'],['addKg','Kg adicional (US$)'],['addUnit','Se cobra cada (kg)'],['vol','Divisor por tamaño']],'sal']};
 const ES=['Por comprar','Comprado','En depósito','Enviado','Llegó'];
 const act=(g,k)=>st.s[KD[g][0]]===k, vals=(g,k)=>act(g,k)?st.s:st[g][k], path=(g,k,f)=>act(g,k)?'s.'+f:g+'.'+k+'.'+f, kname=(g,k)=>st[g][k]?.name||'Sin nombre';
 const sw=(g,k)=>{const[c,F]=KD[g],old=st[g][st.s[c]];if(old)F.forEach(f=>old[f]=st.s[f]);F.forEach(f=>st.s[f]=st[g][k][f]);st.s[c]=k};
@@ -308,6 +308,10 @@ const norm=(o,live)=>{const d=clone(DEF);if(!o||!o.s)return d;
     if(live)Object.assign(x.s,{percep:'',comis:1.5,comisF:.6});else x.s.comisF=''}
   if(!o.envios&&o.s.quedan!=null)x.envios=Array.from({length:Math.max(0,5-Math.floor(n(o.s.quedan)))},(_,i)=>({id:'q'+i,date:today(),name:'Cargado antes'}));
   if(o.s.red==null)x.s.red=live&&x.s.pago==='cripto'?.07:'';
+  { // desde el 25/12/2026 la compra de USDT se cuenta en el par USDT/ARS (0,1%) y no en P2P (US$ 0,07)
+    const F=q=>{if(!q||q.redP!=null&&q!==x.s)return;q.redP='';const v=n(q.red);if(live&&[.07,.08,2.07].some(k=>Math.abs(v-k)<.001)){q.red=+(v-.07).toFixed(2);q.redP=.1}};
+    if(o.s.redP==null){x.s.redP='';if(x.s.pago==='cripto')F(x.s)}
+    if(o.pay?.cripto&&o.pay.cripto.redP==null){x.pay.cripto={...x.pay.cripto,redP:null};F(x.pay.cripto)}}
   if(o.v!==2){ // valores revisados el 25/12/2026: solo cambia lo que seguía sin tocar
     if(live){const S=x.s,e=x.lines.ems||{},up=(q,k,a,b)=>{if(q[k]===''||q[k]==null||+q[k]===a)q[k]=b};
       up(S,'rate',6.652,6.668);if(S.linea==='sal'){up(S,'firstKg',26.31,26.24);up(S,'addKg',10.97,10.95)}else{const l=x.lines.sal;up(l,'firstKg',26.31,26.24);up(l,'addKg',10.97,10.95)}
@@ -317,6 +321,7 @@ const norm=(o,live)=>{const d=clone(DEF);if(!o||!o.s)return d;
     x.v=2}
   for(const g of['pay','lines'])for(const k in d[g])x[g][k]={...d[g][k],...x[g][k]};
   return x};
+const red=()=>{const v=n(st.s.red),c=n(st.s.redP)>0?'spot':v>=.069?'p2p':'',e=[0,.01,2].find(k=>Math.abs(v-(c==='p2p'?.07:0)-k)<.001);return{c,e}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let st=norm(read(KEY),1), orders=read(OKEY)||[], hist=[], verO=null, lastO, hi=null, calc=null, fresh=null, tt;
 st.oid=st.oid||Date.now();
@@ -327,6 +332,7 @@ const ars=v=>(v<0?'−':'')+'$ '+Math.abs(Math.round(v)).toLocaleString('es-AR')
 const inArs=()=>st.ui.cur==='ars'&&n(st.s.dolar)>0;
 const m=v=>inArs()?ars(v*n(st.s.dolar)):usd(v);
 const gr=g=>g>=1000?(g/1000).toLocaleString('es-AR',{maximumFractionDigits:2})+' kg':Math.round(g)+' g';
+const rtP=()=>st.off.red?0:n(st.s.redP)/100;
 const rt=k=>st.off[k]?0:n(st.s[k]), nm=k=>st.names[k]||TX.find(t=>t[0]===k)[1];
 const lab=it=>it.name||T[typ(it)][0];
 const pcol=id=>PC[Math.max(0,st.persons.findIndex(p=>p.id===id))%PC.length];
@@ -342,7 +348,7 @@ function compute(){
   const desc=Math.min(s.couponType==='pct'?flete*n(s.couponVal)/100:n(s.couponVal),flete), net=flete-desc;
   const fob=rows.length?(n(s.declarado)||sumV):0, exc=s.useFranq?Math.max(0,fob-n(s.franq)):fob;
   const der=exc*rt('der')/100, te=exc*rt('te')/100, iva=(fob+net+der+te)*rt('iva')/100, gest=rows.length?rt('gestion'):0;
-  const pagos=Math.max(1,Math.floor(n(s.pagos))), srv=sumV*rt('serv')/100, com=(sumV+net+srv)*rt('comis')/100, comF=rows.length?rt('comisF')*pagos:0, redF=rows.length?rt('red')*pagos:0, per=(sumV+net+srv+com+comF+redF)*rt('percep')/100;
+  const pagos=Math.max(1,Math.floor(n(s.pagos))), srv=sumV*rt('serv')/100, com=(sumV+net+srv)*rt('comis')/100, comF=rows.length?rt('comisF')*pagos:0, redF=rows.length?rt('red')*pagos+(sumV+net+srv+com+comF)*rtP():0, per=(sumV+net+srv+com+comF+redF)*rt('percep')/100;
   const xs=st.extra.map(x=>({x,v:x.off||!rows.length?0:x.type==='pct'?(sumV+net)*n(x.val)/100:x.type==='prod'?sumV*n(x.val)/100:x.type==='usd'?n(x.val):dolar?n(x.val)/dolar:0}));
   const rec=srv+com+comF+redF+per+xs.reduce((a,o)=>a+o.v,0), taxes=der+te+iva+gest+rec;
   rows.forEach(r=>{const a=sumV>0?r.value/sumV:1/rows.length,b=sumW>0?r.w/sumW:a;r.flete=net*b;r.tax=(der+te)*a+(fob*a+r.flete+(der+te)*a)*rt('iva')/100+gest*a;r.rec=(sumV>0?srv*r.value/sumV:0)+(sumV+net>0?(rec-srv)*(r.value+r.flete)/(sumV+net):(rec-srv)/rows.length);r.total=r.value+r.flete+r.tax+r.rec});
@@ -360,9 +366,9 @@ function compute(){
   TX.forEach(t=>{$('ta-'+t[0]).textContent=m(amt[t[0]]);$('tr-'+t[0]).classList.toggle('off',!!st.off[t[0]])});
   xs.forEach(o=>{$('ta-x'+o.x.id).textContent=o.x.type==='ars'&&!dolar&&n(o.x.val)?'Falta el dólar':m(o.v);$('tr-x'+o.x.id).classList.toggle('off',!!o.x.off)});
   $('taxPct').textContent=taxes>0?`Son el ${Math.round(taxes/grand*100)}% de todo lo que pagás.`:'';
-  $('netBox').hidden=s.pago!=='cripto';document.querySelectorAll('[data-net]').forEach(b=>{const on=Math.abs(n(s.red)-b.dataset.net)<.001;b.className=on?'main':'';b.setAttribute('aria-pressed',on)});
+  $('netBox').hidden=s.pago!=='cripto';document.querySelectorAll('[data-nb],[data-ns]').forEach(b=>{const N=red(),on=b.dataset.nb?b.dataset.nb===N.c:+b.dataset.ns===N.e;b.className=on?'main':'';b.setAttribute('aria-pressed',on)});
   $('dolLbl').textContent=s.pago==='cripto'?'1 dólar cripto (USDT) en pesos ($)':s.pago==='tarjeta'?'1 dólar oficial en pesos ($)':'1 dólar en pesos pagando con '+kname('pay',s.pago);
-  const inPesos=p=>{const d=n(p.dolar),b=sumV+net+srv,c=b*(st.off.comis?0:n(p.comis))/100+(st.off.comisF?0:n(p.comisF)*pagos)+(st.off.red?0:n(p.red)*pagos),q=(b+c)*(st.off.percep?0:n(p.percep))/100;return d&&b?(b+der+te+iva+gest+c+q)*d+xs.reduce((a,o)=>a+(o.x.type==='ars'?(o.x.off?0:n(o.x.val)):o.v*d),0):0};
+  const inPesos=p=>{const d=n(p.dolar),b=sumV+net+srv,c=(b+b*(st.off.comis?0:n(p.comis))/100+(st.off.comisF?0:n(p.comisF)*pagos))*(1+(st.off.red?0:n(p.redP)/100))-b+(st.off.red?0:n(p.red)*pagos),q=(b+c)*(st.off.percep?0:n(p.percep))/100;return d&&b?(b+der+te+iva+gest+c+q)*d+xs.reduce((a,o)=>a+(o.x.type==='ars'?(o.x.off?0:n(o.x.val)):o.v*d),0):0};
   const cmp=Object.keys(st.pay).map(k=>[k,inPesos(vals('pay',k))]).filter(x=>x[1]).sort((a,b)=>a[1]-b[1]);
   $('payCmp').innerHTML=cmp.map((x,i)=>`<div class="sale"><span>${esc(kname('pay',x[0]))}${i||cmp.length<2?'':' (la más barata)'}</span><b>${ars(x[1])}${i?`<br><small>+${ars(x[1]-cmp[0][1])}</small>`:''}</b></div>`).join('')+(cmp.length<2?'<p class="note" style="margin-top:8px">Para comparar, cargá productos y el dólar de cada forma de pago en «Modificar formas de pago».</p>':'');
   later();extra(rows,grand,g0,dolar);
@@ -441,7 +447,7 @@ function plan(){
   st.items.forEach(it=>{const q=Math.floor(n(it.qty)),c=it.cur==='usd'?1:rate;for(let i=0;i<q;i++)U.push({it,v:(n(it.price)+n(it.ship)/q)/c,w:W(it)})});
   const N=U.length,tV=U.reduce((a,u)=>a+u.v,0),tW=U.reduce((a,u)=>a+u.w,0)||1,fs=n(s.declarado)&&tV?n(s.declarado)/tV:1,iva=rt('iva')/100,dt=(rt('der')+rt('te'))/100,unit=n(s.addUnit)||1,max=n(s.maxKg)*1000,quedan=s.useFranq?Math.max(0,Math.floor(n(s.anual))-used()):0;
   const X=st.extra.filter(x=>!x.off),xp=X.filter(x=>x.type==='pct').reduce((a,x)=>a+n(x.val),0)/100,xv=X.filter(x=>x.type==='prod').reduce((a,x)=>a+n(x.val),0)/100,xf=X.reduce((a,x)=>a+(x.type==='usd'?n(x.val):x.type==='ars'&&dolar?n(x.val)/dolar:0),0);
-  const cf=(rt('comisF')+rt('red'))*(1+rt('percep')/100),pagos=Math.max(1,Math.floor(n(s.pagos))),com=rt('comis')/100,mul=(1+com)*(1+rt('percep')/100),rec=mul-1+xp,sv=rt('serv')/100*mul;
+  const cf=(rt('comisF')*(1+rtP())+rt('red'))*(1+rt('percep')/100),pagos=Math.max(1,Math.floor(n(s.pagos))),com=rt('comis')/100,mul=(1+com)*(1+rtP())*(1+rt('percep')/100),rec=mul-1+xp,sv=rt('serv')/100*mul;
   const box=(ids,first)=>{let V=0,G=0,rep=0;const c={};for(const i of ids){const u=U[i];V+=u.v;G+=u.w;if((c[u.it.id]=(c[u.it.id]||0)+1)>3)rep++}
     const g0=G>0?G+n(s.packG):0,g=g0>0?Math.max(g0,vol(s)*G/tW):0,kg=g/1000,fw=n(s.firstW)||1,ext=kg<=fw?0:Math.ceil((kg-fw)/unit-1e-9);let fl=kg>0?n(s.firstKg)+ext*n(s.addKg)*unit:0;
     fl-=s.couponType==='pct'?Math.min(fl,fl*n(s.couponVal)/100):first?Math.min(fl,n(s.couponVal)):0;
@@ -534,6 +540,22 @@ const vuela=(b,t)=>{
   e.animate([{transform:'none',opacity:1},{transform:`translate(${x*.5}px,${y*.5-50}px) scale(1.6) rotate(180deg)`,opacity:1,offset:.55},{transform:`translate(${x}px,${y}px) scale(1.1) rotate(360deg)`,opacity:0}],{duration:520,easing:'ease-in-out'}).onfinish=()=>e.remove();
   $('tot').animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:350,delay:480});
 };
+// Precios automáticos: USDT/ARS de Binance y yuanes por dólar de CSSBuy
+const CK='cssbuy-calc-cot';let cot=read(CK)||{},cotE='';
+const usdDe=o=>{if(!o||typeof o!=='object')return 0;if(o.USD&&+o.USD.rate)return+o.USD.rate;for(const k in o){const v=usdDe(o[k]);if(v)return v}return 0};
+const pide=async(u,g,a,b)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const v=+g(await(await fetch(u,{signal:c.signal,credentials:'omit',cache:'no-store'})).json());return v>a&&v<b?v:0}catch(e){return 0}finally{clearTimeout(t)}};
+const ponCot=todo=>{if(pedido()&&!todo)return false;let z=false;const P=(k,p,v,id)=>{if(!v||!todo&&(st.man?.[k]||document.activeElement===$(id)))return;if(n(get(p))!==v){put(p,v);z=true}};
+  P('rate','s.rate',cot.cny,'s-rate');P('dolar',path('pay','cripto','dolar'),cot.usdt,'s-dolar');return z};
+const cotInfo=()=>{const h=cot.t?new Date(cot.t):0,q=h?`${h.toDateString()===new Date().toDateString()?'hoy':'el '+h.toLocaleDateString('es-AR')} a las ${h.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})}`:'',M=['dolar','rate'].filter(k=>st.man?.[k]).map(k=>k==='rate'?'el yuan':'el USDT');
+  $('cotTxt').textContent=(cotE==='...'?'Buscando los precios de ahora…':[cot.usdt?`USDT a $ ${cot.usdt.toLocaleString('es-AR',{minimumFractionDigits:2})} en Binance`:'',cot.cny?`¥ ${cot.cny.toLocaleString('es-AR',{maximumFractionDigits:3})} por dólar en CSSBuy`:''].filter(Boolean).join(' y ')+(q?`, ${q}.`:'')+(cotE?' '+cotE:''))+(pedido()?' Este pedido usa los precios con los que lo guardaste.':M.length?` Pusiste ${M.join(' y ')} a mano, así que no se cambia solo.`:'')};
+const traeCot=async todo=>{if(cotE==='...')return;cotE='...';$('cotBt').disabled=true;cotInfo();
+  const[a,b]=await Promise.all([pide('https://data-api.binance.vision/api/v3/ticker/price?symbol=USDTARS',j=>j.price,100,1e6),pide('https://www.cssbuy.com/api/v2/sysconfig/sync/getPayConfig',usdDe,3,15)]);
+  cot={usdt:a||cot.usdt,cny:b||cot.cny,t:a||b?Date.now():cot.t};if(a||b)write(CK,cot);
+  cotE=a&&b?'':!a&&!b?'No pude traer los precios ahora: quedan los que ya estaban.':!a?'El de Binance no respondió, queda el anterior.':'El de CSSBuy no respondió, queda el anterior.';$('cotBt').disabled=false;
+  if(todo&&(a||b))change(()=>{st.man={};ponCot(1)});else{if(ponCot())save();render()}
+  if(todo)toast(a||b?'Precios actualizados.':'No pude traer los precios. Probá de nuevo.')};
+$('cotBt').onclick=()=>traeCot(1);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(cot.t||0)>6e5)traeCot()});
 // Historial: cada pedido guarda sus datos y una foto de los precios de ese momento
 const pedido=()=>orders.find(o=>o.id===st.oid);
 const foto=()=>({total:calc.grand,dolar:calc.dolar,g:calc.g,linea:kname('lines',st.s.linea),pago:kname('pay',st.s.pago),parts:calc.parts.map(p=>[p[0],p[1]]),
@@ -544,13 +566,14 @@ const marca=d=>JSON.stringify([d.items,d.persons,d.extra,d.off,Object.keys(d.s).
 const cambio=()=>{const o=pedido();return!!o&&marca(st)!==marca(norm(o.data))};
 // Antes de pasar a otro pedido: nada se pierde ni se pisa. false = no se pudo guardar
 const resguardar=()=>{if(!st.items.length)return'';const o=pedido();return!o?guardar($('ordName').value.trim()):cambio()?guardar(o.name+' (con cambios)',Date.now()):o.name};
-const nuevoPed=()=>{st.items=[];st.s.couponVal='';st.s.declarado='';st.oid=Date.now()+1};
+const nuevoPed=()=>{st.items=[];st.s.couponVal='';st.s.declarado='';st.oid=Date.now()+1;ponCot()};
 const abrir=(o,copia)=>{if(!o)return;
   if(!copia&&o.id===st.oid){st.ui.tab='productos';save();render();return toast('Ya estás en «'+o.name+'».')}
   if(resguardar()===false)return toast('Este navegador no dejó guardar lo que tenías, así que no lo cambié.');
-  change(()=>{const c=st,x=norm(o.data);st={...x,oid:copia?Date.now()+1:o.id,ui:{...c.ui,tab:'productos'},ventas:c.ventas,envios:c.envios,deseos:c.deseos,reales:c.reales,pay:{...c.pay,...x.pay},lines:{...c.lines,...x.lines},nextId:Math.max(c.nextId,x.nextId)}});
+  change(()=>{const c=st,x=norm(o.data);if(copia)setTimeout(()=>{if(ponCot()){save();render()}});st={...x,oid:copia?Date.now()+1:o.id,ui:{...c.ui,tab:'productos'},ventas:c.ventas,envios:c.envios,deseos:c.deseos,reales:c.reales,pay:{...c.pay,...x.pay},lines:{...c.lines,...x.lines},nextId:Math.max(c.nextId,x.nextId)}});
   scrollTo({top:0});toast(copia?`Pedido nuevo con lo mismo que «${o.name}».`:'Abriste «'+o.name+'».')};
 function historial(){
+  cotInfo();
   const act=pedido(),cb=act&&cambio();
   if(lastO!==st.oid){lastO=st.oid;$('ordName').value=act?act.name:''}
   $('saveOrd').textContent=act?'Guardar cambios':'Guardar pedido';$('verHi').textContent=`Ver historial (${orders.length})`;$('verHi').hidden=st.ui.tab==='historial';
@@ -584,7 +607,7 @@ document.addEventListener('click',e=>{
   else if(d.dp)change(()=>{st.persons=st.persons.filter(p=>p.id!=d.dp);st.items.forEach(i=>{if(i.person==d.dp)i.person=st.persons[0].id})});
   else if(d.pack)change(()=>st.s.packG=+d.pack);
   else if(d.sw){const[g,k]=d.sw.split(':');if(!act(g,k))change(()=>sw(g,k))}
-  else if(d.net)change(()=>{st.s.red=+d.net;delete st.off.red});
+  else if(d.nb||d.ns)change(()=>{const N=red(),c=d.nb||N.c||'spot',e=d.ns?+d.ns:N.e||0;st.s.redP=c==='spot'?.1:'';st.s.red=+(e+(c==='p2p'?.07:0)).toFixed(2);delete st.off.red})
   else if(d.nk)change(()=>{const g=d.nk,k='x'+st.nextId++;st[g][k]={name:'',...(g==='pay'?{dolar:'',percep:'',comis:'',comisF:'',red:''}:{firstKg:'',addKg:'',addUnit:1,firstW:1,vol:''})}}),$('nm-'+d.nk+'-'+Object.keys(st[d.nk]).pop()).focus();
   else if(d.kx){const[g,k]=d.kx.split(':');change(()=>{if(act(g,k))sw(g,KD[g][3]);delete st[g][k]});toast('Borrado. Podés deshacerlo arriba.')}
   else if(d.es)change(()=>it.estado=+d.es);
@@ -602,7 +625,7 @@ document.addEventListener('click',e=>{
   else if(d.k){selK=+d.k;split()}
   else if('nx'in d){let id;change(()=>{id=st.nextId++;st.extra.push({id,name:'',val:'',type:'pct'})});$('tn-x'+id).focus()}
   else if(d.dx){change(()=>st.extra=st.extra.filter(x=>x.id!=d.dx));toast('Impuesto borrado. Podés deshacerlo arriba.')}
-  else if('rt'in d){change(()=>{TX.forEach(t=>st.s[t[0]]=DEF.s[t[0]]??'');if(DEF.pay[st.s.pago])['percep','comis','comisF','red'].forEach(k=>st.s[k]=DEF.pay[st.s.pago][k]??'');st.off={};st.names={}});toast('Valores originales. Los que agregaste vos siguen.')}
+  else if('rt'in d){change(()=>{TX.forEach(t=>st.s[t[0]]=DEF.s[t[0]]??'');if(DEF.pay[st.s.pago])['percep','comis','comisF','red','redP'].forEach(k=>st.s[k]=DEF.pay[st.s.pago][k]??'');st.off={};st.names={}});toast('Valores originales. Los que agregaste vos siguen.')}
   else if(d.cup)change(()=>{st.s.couponType='pct';st.s.couponVal=+d.cup||''});
   else if(d.b){st.ui.band=+d.b;save();render()}
   else if(d.t){st.ui.tab=d.t;save();render();const t=$('tab-'+d.t),p=t.parentNode;p.scrollLeft=t.offsetLeft-p.offsetLeft-60}
@@ -612,7 +635,7 @@ document.addEventListener('click',e=>{
   else if(d.rep)abrir(orders.find(x=>x.id==d.rep),1)
   else if(d.xo){if(d.sure){orders=orders.filter(x=>x.id!=d.xo);write(OKEY,orders);render()}else{d.sure=1;b.textContent='¿Borrar?';setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent='Borrar'}},3000)}}
 });
-document.addEventListener('input',e=>{const x=e.target,d=x.dataset;
+document.addEventListener('input',e=>{const x=e.target,d=x.dataset;{const q=d.s?'s.'+d.s:d.g,k=q==='s.rate'?'rate':q&&q===path('pay','cripto','dolar')?'dolar':'';if(k){st.man={...st.man,[k]:1};cotInfo()}}
   const ex=k=>st.extra.find(o=>'x'+o.id===k);
   if(d.on){const o=ex(d.on);if(o)o.off=!x.checked;else st.off[d.on]=!x.checked}
   else if(d.nm){const o=ex(d.nm);if(o)o.name=x.value;else st.names[d.nm]=x.value}
@@ -635,7 +658,7 @@ $('copy').onclick=async()=>{const{rows,grand,dolar}=calc,two=v=>usd(v)+(dolar?' 
 const BK='cssbuy-calc-copia';
 const bkInfo=()=>{const t=read(BK),d=t?Math.floor((Date.now()-t)/864e5):0;$('bkInfo').textContent=t?`Última copia: ${new Date(t).toLocaleDateString('es-AR')}${d>13?`, hace ${d} días. Conviene hacer otra.`:'.'}`:'Todavía no hiciste ninguna copia en este navegador.'};
 // deja solo datos con la forma esperada antes de usarlos
-const clean=o=>{const x=norm(o,1);x.oid=+x.oid||Date.now();const y=0,num=v=>Number.isFinite(+v)?+v:st.nextId++,arr=a=>(Array.isArray(a)?a:[]).filter(i=>i&&typeof i==='object');
+const clean=(o,lv=1)=>{const x=norm(o,lv);x.oid=+x.oid||Date.now();const y=0,num=v=>Number.isFinite(+v)?+v:st.nextId++,arr=a=>(Array.isArray(a)?a:[]).filter(i=>i&&typeof i==='object');
   for(const k of['persons','items','extra','ventas','envios','deseos'])x[k]=arr(x[k]).map(i=>({...i,id:num(i.id)}));
   if(!x.persons.length)x.persons=clone(DEF.persons);
   for(const k of['items','deseos'])x[k].forEach(i=>{i.person=x.persons.some(p=>p.id===i.person)?i.person:x.persons[0].id;i.cur=i.cur==='usd'?'usd':'cny'});
@@ -648,10 +671,10 @@ $('bkCopy').onclick=async()=>{const t=JSON.stringify({app:'cssbuy-calc',fecha:to
 let sure=0;$('bkLoad').onclick=e=>{const b=e.currentTarget;let o;try{o=JSON.parse($('bkTxt').value.trim())}catch(x){}
   if(!o||o.app!=='cssbuy-calc'||!o.st||!o.st.s){$('bkTxt').focus();return toast($('bkTxt').value.trim()?'Ese texto no es una copia completa.':'Pegá primero el texto de tu copia.')}
   if(!sure){sure=1;b.textContent='¿Reemplazar todo? Tocá de nuevo';setTimeout(()=>{sure=0;b.textContent='Restaurar'},4000);return}
-  try{const x=clean(o.st),R=(Array.isArray(o.orders)?o.orders:[]).filter(q=>q&&q.data&&q.data.s).map(q=>({id:+q.id||Date.now(),name:String(q.name),data:(({ui,ventas,envios,deseos,reales,...z})=>z)(clean(q.data))}));
+  try{const x=clean(o.st),R=(Array.isArray(o.orders)?o.orders:[]).filter(q=>q&&q.data&&q.data.s).map(q=>({id:+q.id||Date.now(),name:String(q.name),data:(({ui,ventas,envios,deseos,reales,...z})=>z)(clean(q.data,0))}));
     snap();st=x;orders=[...orders.filter(q=>!R.some(z=>z.id===q.id)),...R];const ok=write(OKEY,orders)&&save()!==false;$('bkTxt').value='';render();toast(ok?'Datos restaurados.':'Se cargaron, pero este navegador no los guarda.')}catch(x){toast('No se pudo restaurar esa copia.')}};
 bkInfo();
-const hot=window.claude?.hot, start=d=>{if(d&&d.s)st=norm(d,1);st.oid=st.oid||Date.now();render()};
+const hot=window.claude?.hot, start=d=>{if(d&&d.s)st=norm(d,1);st.oid=st.oid||Date.now();render();traeCot()};
 hot?.snapshot?.(()=>st);
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
