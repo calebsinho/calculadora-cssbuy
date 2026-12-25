@@ -7,7 +7,9 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then(r => {
+  // 'no-cache' le pregunta al servidor si hay una versión nueva en vez de usar la guardada.
+  const req = e.request.mode === 'navigate' ? new Request(e.request.url, { cache: 'no-cache' }) : e.request;
+  e.respondWith(fetch(req).then(r => {
     if (r.ok) { const copy = r.clone(); e.waitUntil(caches.open(C).then(c => c.put(e.request, copy))); }
     return r;
   }).catch(async () => (await caches.match(e.request, { ignoreSearch: true })) || Response.error()));
