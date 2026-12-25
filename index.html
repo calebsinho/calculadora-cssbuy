@@ -115,7 +115,7 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
     <a class="go" href="https://www.cssbuy.com/shop/cate/wallet" target="_blank" rel="noopener noreferrer">Ver yuanes en CSSBuy</a></div>
     <div class="cot"><label><span id="dolLbl"></span><input id="s-dolar" type="number" inputmode="decimal" min="0" step="1" data-s="dolar" placeholder="Cotización de hoy"></label>
     <a class="go" href="https://p2p.binance.com/es/trade/all-payments/USDT?fiat=ARS" target="_blank" rel="noopener noreferrer">Ver USDT en Binance</a></div>
-    <label>Pagos o recargas que hacés<input id="s-pagos" type="number" inputmode="numeric" min="1" step="1" data-s="pagos"></label></div><p class="note" style="margin-top:8px">Valores de referencia del 24/12/2026: cripto $1.750, oficial $1.655. Actualizalos el día que pagues: el botón de CSSBuy abre tu billetera, donde figura cuántos yuanes te dan por dólar.</p></div>
+    <label>Pagos o recargas que hacés<input id="s-pagos" type="number" inputmode="numeric" min="1" step="1" data-s="pagos"></label></div><div id="netBox" style="margin-top:14px"><h3>Cargos de Binance</h3><div class="row"><button data-net="0.07">Solo cargar (US$ 0,07)</button><button data-net="0.08">Cargar y enviar por BEP20 (US$ 0,08)</button><button data-net="2.07">Cargar y enviar por TRC20 (US$ 2,07)</button></div><p class="note" style="margin-top:8px">Cargar es comprar USDT con pesos en Binance P2P. Enviar se suma solo si mandás los USDT a una dirección: usá la red exacta que te indique la pantalla de pago, porque por otra podés perder la plata. Son valores de referencia de 2026: mirá el exacto en Binance antes de confirmar y cambialo en Impuestos.</p></div><p class="note" style="margin-top:8px">Valores de referencia del 24/12/2026: cripto $1.750, oficial $1.655. Actualizalos el día que pagues: el botón de CSSBuy abre tu billetera, donde figura cuántos yuanes te dan por dólar.</p></div>
 </section>
 
 <section id="envio" class="gap" role="tabpanel" aria-labelledby="tab-envio">
@@ -219,7 +219,7 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 <script>
 {
 const $=i=>document.getElementById(i), KEY='cssbuy-calc-v1', OKEY='cssbuy-calc-pedidos';
-const DEF={s:{rate:6.668,dolar:1750,serv:6,firstKg:26.24,addKg:10.95,addUnit:1,packG:0,couponType:'usd',couponVal:'',useFranq:true,franq:400,iva:21,der:20,te:3,gestion:'',declarado:'',pago:'cripto',anual:5,tope:'',linea:'sal',firstW:1,vol:'',bl:'',bw:'',bh:'',maxKg:'',pagos:1,percep:'',comis:1.5,comisF:.6,margen:40},persons:[{id:1,name:'Persona 1'}],items:[],nextId:2,off:{},names:{},extra:[],lines:{sal:{name:'China Post SAL',firstKg:26.24,addKg:10.95,addUnit:1,firstW:1},ems:{name:'EMS (HZ)',firstKg:25.49,addKg:16.5,addUnit:.5,firstW:.5},eems:{name:'E-EMS (BJ)',firstKg:32.99,addKg:26.99,addUnit:.1,firstW:.5}},ventas:[],envios:[],deseos:[],reales:{},v:2,pay:{cripto:{name:'Cripto',dolar:1750,percep:'',comis:1.5,comisF:.6},wise:{name:'Wise',dolar:'',percep:'',comis:.3,comisF:''},pix:{name:'PIX',dolar:'',percep:'',comis:1.5,comisF:.05},alipay:{name:'Alipay',dolar:'',percep:'',comis:4,comisF:''},tarjeta:{name:'Tarjeta',dolar:1655,percep:30,comis:'',comisF:''}},ui:{cur:'usd',tab:'productos',band:0}};
+const DEF={s:{rate:6.668,dolar:1750,serv:6,firstKg:26.24,addKg:10.95,addUnit:1,packG:0,couponType:'usd',couponVal:'',useFranq:true,franq:400,iva:21,der:20,te:3,gestion:'',declarado:'',pago:'cripto',anual:5,tope:'',linea:'sal',firstW:1,vol:'',bl:'',bw:'',bh:'',maxKg:'',pagos:1,percep:'',comis:1.5,comisF:.6,red:.07,margen:40},persons:[{id:1,name:'Persona 1'}],items:[],nextId:2,off:{},names:{},extra:[],lines:{sal:{name:'China Post SAL',firstKg:26.24,addKg:10.95,addUnit:1,firstW:1},ems:{name:'EMS (HZ)',firstKg:25.49,addKg:16.5,addUnit:.5,firstW:.5},eems:{name:'E-EMS (BJ)',firstKg:32.99,addKg:26.99,addUnit:.1,firstW:.5}},ventas:[],envios:[],deseos:[],reales:{},v:2,pay:{cripto:{name:'Cripto',dolar:1750,percep:'',comis:1.5,comisF:.6,red:.07},wise:{name:'Wise',dolar:'',percep:'',comis:.3,comisF:''},pix:{name:'PIX',dolar:'',percep:'',comis:1.5,comisF:.05},alipay:{name:'Alipay',dolar:'',percep:'',comis:4,comisF:''},tarjeta:{name:'Tarjeta',dolar:1655,percep:30,comis:'',comisF:''}},ui:{cur:'usd',tab:'productos',band:0}};
 const BANDS=[['Celeste','#9fdcff'],['Amarillo','#ffe066'],['Coral','#ffb199'],['Menta','#a9ecc4'],['Rosa','#ffc2dd'],['Gris','#d5d5da']];
 const PC=['#ffb27a','#8fd3ff','#ffe27a','#b4e89c','#f9b3da','#cbbdff'];
 const P='fill="currentColor"', L='fill="none" stroke="#fff" stroke-width="2"';
@@ -236,9 +236,9 @@ const T={
  bolso:['Bolso',600,`<path ${P} d="M8 18H40L43 42H5Z"/><path fill="none" stroke="currentColor" stroke-width="3" d="M16 18Q16 7 24 7 32 7 32 18"/>`],
  otro:['Otro','',`<path ${P} d="M7 13H41V41H7Z"/><path ${L} d="M7 21H41M24 13V21"/>`]};
 const GUESS=[['zapas',/zapa|sneaker|skate|jordan|dunk/i],['campera',/campera|buzo|hoodie|jacket/i],['jean',/jean|pantal/i],['short',/short/i],['reloj',/reloj|shock|watch/i],['gorra',/gorra|cap\b/i],['bolso',/bolso|mochila|cartera/i],['manga',/manga larga/i],['remera',/remera|camiseta/i]];
-const TX=[['serv','Servicio de CSSBuy','% de los productos'],['percep','Recargo de tarjeta','% de lo que pagás'],['comis','Comisión de pago','% de lo que pagás'],['comisF','Comisión fija','US$ por pago'],['iva','IVA','% (aduana)'],['der','Derechos de importación','% (aduana)'],['te','Tasa de estadística','% (aduana)'],['gestion','Gastos de correo','US$ fijos']];
+const TX=[['serv','Servicio de CSSBuy','% de los productos'],['percep','Recargo de tarjeta','% de lo que pagás'],['comis','Comisión de pago','% de lo que pagás'],['comisF','Comisión fija','US$ por pago'],['red','Cargos de Binance','US$ por pago'],['iva','IVA','% (aduana)'],['der','Derechos de importación','% (aduana)'],['te','Tasa de estadística','% (aduana)'],['gestion','Gastos de correo','US$ fijos']];
 const UN=[['pct','% de lo que pagás'],['prod','% de los productos'],['usd','US$ fijos'],['ars','$ fijos']];
-const KD={pay:['pago',['dolar','percep','comis','comisF'],[['dolar','Dólar ($)'],['comis','Comisión (%)'],['comisF','Fijo por pago (US$)'],['percep','Recargo (%)']],'cripto'],lines:['linea',['firstKg','addKg','addUnit','firstW','vol'],[['firstKg','Primer tramo (US$)'],['firstW','Peso del primer tramo (kg)'],['addKg','Kg adicional (US$)'],['addUnit','Se cobra cada (kg)'],['vol','Divisor por tamaño']],'sal']};
+const KD={pay:['pago',['dolar','percep','comis','comisF','red'],[['dolar','Dólar ($)'],['comis','Comisión (%)'],['comisF','Fijo por pago (US$)'],['red','Billetera o red (US$)'],['percep','Recargo (%)']],'cripto'],lines:['linea',['firstKg','addKg','addUnit','firstW','vol'],[['firstKg','Primer tramo (US$)'],['firstW','Peso del primer tramo (kg)'],['addKg','Kg adicional (US$)'],['addUnit','Se cobra cada (kg)'],['vol','Divisor por tamaño']],'sal']};
 const ES=['Por comprar','Comprado','En depósito','Enviado','Llegó'];
 const act=(g,k)=>st.s[KD[g][0]]===k, vals=(g,k)=>act(g,k)?st.s:st[g][k], path=(g,k,f)=>act(g,k)?'s.'+f:g+'.'+k+'.'+f, kname=(g,k)=>st[g][k]?.name||'Sin nombre';
 const sw=(g,k)=>{const[c,F]=KD[g],old=st[g][st.s[c]];if(old)F.forEach(f=>old[f]=st.s[f]);F.forEach(f=>st.s[f]=st[g][k][f]);st.s[c]=k};
@@ -260,6 +260,7 @@ const norm=(o,live)=>{const d=clone(DEF);if(!o||!o.s)return d;
     else x.pay.tarjeta.dolar=o.s.dolar;
     if(live)Object.assign(x.s,{percep:'',comis:1.5,comisF:.6});else x.s.comisF=''}
   if(!o.envios&&o.s.quedan!=null)x.envios=Array.from({length:Math.max(0,5-Math.floor(n(o.s.quedan)))},(_,i)=>({id:'q'+i,date:today(),name:'Cargado antes'}));
+  if(o.s.red==null)x.s.red=live&&x.s.pago==='cripto'?.07:'';
   if(o.v!==2){ // valores revisados el 25/12/2026: solo cambia lo que seguía sin tocar
     if(live){const S=x.s,e=x.lines.ems||{},up=(q,k,a,b)=>{if(q[k]===''||q[k]==null||+q[k]===a)q[k]=b};
       up(S,'rate',6.652,6.668);if(S.linea==='sal'){up(S,'firstKg',26.31,26.24);up(S,'addKg',10.97,10.95)}else{const l=x.lines.sal;up(l,'firstKg',26.31,26.24);up(l,'addKg',10.97,10.95)}
@@ -293,9 +294,9 @@ function compute(){
   const desc=Math.min(s.couponType==='pct'?flete*n(s.couponVal)/100:n(s.couponVal),flete), net=flete-desc;
   const fob=rows.length?(n(s.declarado)||sumV):0, exc=s.useFranq?Math.max(0,fob-n(s.franq)):fob;
   const der=exc*rt('der')/100, te=exc*rt('te')/100, iva=(fob+net+der+te)*rt('iva')/100, gest=rows.length?rt('gestion'):0;
-  const pagos=Math.max(1,Math.floor(n(s.pagos))), srv=sumV*rt('serv')/100, com=(sumV+net+srv)*rt('comis')/100, comF=rows.length?rt('comisF')*pagos:0, per=(sumV+net+srv+com+comF)*rt('percep')/100;
+  const pagos=Math.max(1,Math.floor(n(s.pagos))), srv=sumV*rt('serv')/100, com=(sumV+net+srv)*rt('comis')/100, comF=rows.length?rt('comisF')*pagos:0, redF=rows.length?rt('red')*pagos:0, per=(sumV+net+srv+com+comF+redF)*rt('percep')/100;
   const xs=st.extra.map(x=>({x,v:x.off||!rows.length?0:x.type==='pct'?(sumV+net)*n(x.val)/100:x.type==='prod'?sumV*n(x.val)/100:x.type==='usd'?n(x.val):dolar?n(x.val)/dolar:0}));
-  const rec=srv+com+comF+per+xs.reduce((a,o)=>a+o.v,0), taxes=der+te+iva+gest+rec;
+  const rec=srv+com+comF+redF+per+xs.reduce((a,o)=>a+o.v,0), taxes=der+te+iva+gest+rec;
   rows.forEach(r=>{const a=sumV>0?r.value/sumV:1/rows.length,b=sumW>0?r.w/sumW:a;r.flete=net*b;r.tax=(der+te)*a+(fob*a+r.flete+(der+te)*a)*rt('iva')/100+gest*a;r.rec=(sumV>0?srv*r.value/sumV:0)+(sumV+net>0?(rec-srv)*(r.value+r.flete)/(sumV+net):(rec-srv)/rows.length);r.total=r.value+r.flete+r.tax+r.rec});
   const grand=sumV+net+taxes;
   calc={rows,grand,dolar};
@@ -307,12 +308,13 @@ function compute(){
   drawBox(rows);
   // impuestos
   $('taxBtn').textContent='Impuestos: '+m(taxes);$('taxTot').textContent=m(taxes);
-  const amt={serv:srv,percep:per,comis:com,comisF:comF,iva,der,te,gestion:gest};
+  const amt={serv:srv,percep:per,comis:com,comisF:comF,red:redF,iva,der,te,gestion:gest};
   TX.forEach(t=>{$('ta-'+t[0]).textContent=m(amt[t[0]]);$('tr-'+t[0]).classList.toggle('off',!!st.off[t[0]])});
   xs.forEach(o=>{$('ta-x'+o.x.id).textContent=o.x.type==='ars'&&!dolar&&n(o.x.val)?'Falta el dólar':m(o.v);$('tr-x'+o.x.id).classList.toggle('off',!!o.x.off)});
   $('taxPct').textContent=taxes>0?`Son el ${Math.round(taxes/grand*100)}% de todo lo que pagás.`:'';
+  $('netBox').hidden=s.pago!=='cripto';document.querySelectorAll('[data-net]').forEach(b=>{const on=Math.abs(n(s.red)-b.dataset.net)<.001;b.className=on?'main':'';b.setAttribute('aria-pressed',on)});
   $('dolLbl').textContent=s.pago==='cripto'?'1 dólar cripto (USDT) en pesos ($)':s.pago==='tarjeta'?'1 dólar oficial en pesos ($)':'1 dólar en pesos pagando con '+kname('pay',s.pago);
-  const inPesos=p=>{const d=n(p.dolar),b=sumV+net+srv,c=b*(st.off.comis?0:n(p.comis))/100+(st.off.comisF?0:n(p.comisF)*pagos),q=(b+c)*(st.off.percep?0:n(p.percep))/100;return d&&b?(b+der+te+iva+gest+c+q)*d+xs.reduce((a,o)=>a+(o.x.type==='ars'?(o.x.off?0:n(o.x.val)):o.v*d),0):0};
+  const inPesos=p=>{const d=n(p.dolar),b=sumV+net+srv,c=b*(st.off.comis?0:n(p.comis))/100+(st.off.comisF?0:n(p.comisF)*pagos)+(st.off.red?0:n(p.red)*pagos),q=(b+c)*(st.off.percep?0:n(p.percep))/100;return d&&b?(b+der+te+iva+gest+c+q)*d+xs.reduce((a,o)=>a+(o.x.type==='ars'?(o.x.off?0:n(o.x.val)):o.v*d),0):0};
   const cmp=Object.keys(st.pay).map(k=>[k,inPesos(vals('pay',k))]).filter(x=>x[1]).sort((a,b)=>a[1]-b[1]);
   $('payCmp').innerHTML=cmp.map((x,i)=>`<div class="sale"><span>${esc(kname('pay',x[0]))}${i||cmp.length<2?'':' (la más barata)'}</span><b>${ars(x[1])}${i?`<br><small>+${ars(x[1]-cmp[0][1])}</small>`:''}</b></div>`).join('')+(cmp.length<2?'<p class="note" style="margin-top:8px">Para comparar, cargá productos y el dólar de cada forma de pago en «Modificar formas de pago».</p>':'');
   later();extra(rows,grand,g0,dolar);
@@ -329,7 +331,7 @@ function compute(){
   // cada producto
   rows.forEach(r=>{const e=$('res-'+r.it.id);if(e)e.innerHTML=`<b>${m(r.total)}</b> puesto en casa${r.qty>1?`, ${m(r.total/r.qty)} cada uno`:''}${n(r.it.real)?`<br><span class="note">Con peso real: ${gr(n(r.it.real))} c/u</span>`:''}<br><span class="note">Producto ${m(r.value)} + envío ${m(r.flete)} + aduana ${m(r.tax)}${r.rec>0?` + recargos ${m(r.rec)}`:''}</span>`});
   // resultado
-  const parts=[['Productos y envío interno',sumV,'#8fd3ff'],['Envío internacional',net,'#ffb27a'],...TX.map((t,i)=>[nm(t[0]),amt[t[0]],['#ffd0b0','#b4e89c','#7fd8c8','#a9c4ff','#ffe27a','#f9b3da','#ff9d9d','#cbbdff'][i],t[0]]),...xs.map((o,i)=>[o.x.name||'Otro impuesto',o.v,['#d5d5da','#e6c79c'][i%2],'x'+o.x.id])].filter(p=>p[1]>0);
+  const parts=[['Productos y envío interno',sumV,'#8fd3ff'],['Envío internacional',net,'#ffb27a'],...TX.map((t,i)=>[nm(t[0]),amt[t[0]],['#ffd0b0','#b4e89c','#7fd8c8','#a9c4ff','#ffd24a','#ffe27a','#f9b3da','#ff9d9d','#cbbdff'][i],t[0]]),...xs.map((o,i)=>[o.x.name||'Otro impuesto',o.v,['#d5d5da','#e6c79c'][i%2],'x'+o.x.id])].filter(p=>p[1]>0);
   $('stack').innerHTML=parts.map(p=>`<i style="width:${p[1]/grand*100}%;background:${p[2]};opacity:${hi&&hi!==(p[3]||p[0])?.25:1}"></i>`).join('');
   $('brk').innerHTML=parts.map(p=>`<button data-h="${p[3]||p[0]}" aria-pressed="${hi===(p[3]||p[0])}"><i style="background:${p[2]}"></i><span>${esc(p[0])}${hi===(p[3]||p[0])?`: ${Math.round(p[1]/grand*100)}% del total`:''}</span><b>${m(p[1])}</b></button>`).join('')||'<p class="note">Agregá un producto para ver el desglose.</p>';
   $('split').innerHTML=st.persons.map(p=>{const its=rows.filter(r=>r.it.person===p.id),t=its.reduce((a,r)=>a+r.total,0);return`<div class="pc" style="--c:${pcol(p.id)}">${esc(p.name||'Sin nombre')}<strong>${m(t)}</strong>${dolar?(inArs()?usd(t):ars(t*dolar)):''}<ul>${its.map(r=>`<li>${esc(lab(r.it))}${r.qty>1?' x'+r.qty:''}: ${m(r.total)}</li>`).join('')||'<li>Sin productos</li>'}</ul></div>`}).join('');
@@ -384,7 +386,7 @@ function plan(){
   st.items.forEach(it=>{const q=Math.floor(n(it.qty)),c=it.cur==='usd'?1:rate;for(let i=0;i<q;i++)U.push({it,v:(n(it.price)+n(it.ship)/q)/c,w:W(it)})});
   const N=U.length,tV=U.reduce((a,u)=>a+u.v,0),tW=U.reduce((a,u)=>a+u.w,0)||1,fs=n(s.declarado)&&tV?n(s.declarado)/tV:1,iva=rt('iva')/100,dt=(rt('der')+rt('te'))/100,unit=n(s.addUnit)||1,max=n(s.maxKg)*1000,quedan=s.useFranq?Math.max(0,Math.floor(n(s.anual))-used()):0;
   const X=st.extra.filter(x=>!x.off),xp=X.filter(x=>x.type==='pct').reduce((a,x)=>a+n(x.val),0)/100,xv=X.filter(x=>x.type==='prod').reduce((a,x)=>a+n(x.val),0)/100,xf=X.reduce((a,x)=>a+(x.type==='usd'?n(x.val):x.type==='ars'&&dolar?n(x.val)/dolar:0),0);
-  const cf=rt('comisF')*(1+rt('percep')/100),pagos=Math.max(1,Math.floor(n(s.pagos))),com=rt('comis')/100,mul=(1+com)*(1+rt('percep')/100),rec=mul-1+xp,sv=rt('serv')/100*mul;
+  const cf=(rt('comisF')+rt('red'))*(1+rt('percep')/100),pagos=Math.max(1,Math.floor(n(s.pagos))),com=rt('comis')/100,mul=(1+com)*(1+rt('percep')/100),rec=mul-1+xp,sv=rt('serv')/100*mul;
   const box=(ids,first)=>{let V=0,G=0,rep=0;const c={};for(const i of ids){const u=U[i];V+=u.v;G+=u.w;if((c[u.it.id]=(c[u.it.id]||0)+1)>3)rep++}
     const g0=G>0?G+n(s.packG):0,g=g0>0?Math.max(g0,vol(s)*G/tW):0,kg=g/1000,fw=n(s.firstW)||1,ext=kg<=fw?0:Math.ceil((kg-fw)/unit-1e-9);let fl=kg>0?n(s.firstKg)+ext*n(s.addKg)*unit:0;
     fl-=s.couponType==='pct'?Math.min(fl,fl*n(s.couponVal)/100):first?Math.min(fl,n(s.couponVal)):0;
@@ -471,7 +473,8 @@ document.addEventListener('click',e=>{
   else if(d.dp)change(()=>{st.persons=st.persons.filter(p=>p.id!=d.dp);st.items.forEach(i=>{if(i.person==d.dp)i.person=st.persons[0].id})});
   else if(d.pack)change(()=>st.s.packG=+d.pack);
   else if(d.sw){const[g,k]=d.sw.split(':');if(!act(g,k))change(()=>sw(g,k))}
-  else if(d.nk)change(()=>{const g=d.nk,k='x'+st.nextId++;st[g][k]={name:'',...(g==='pay'?{dolar:'',percep:'',comis:'',comisF:''}:{firstKg:'',addKg:'',addUnit:1,firstW:1,vol:''})}}),$('nm-'+d.nk+'-'+Object.keys(st[d.nk]).pop()).focus();
+  else if(d.net)change(()=>{st.s.red=+d.net;delete st.off.red});
+  else if(d.nk)change(()=>{const g=d.nk,k='x'+st.nextId++;st[g][k]={name:'',...(g==='pay'?{dolar:'',percep:'',comis:'',comisF:'',red:''}:{firstKg:'',addKg:'',addUnit:1,firstW:1,vol:''})}}),$('nm-'+d.nk+'-'+Object.keys(st[d.nk]).pop()).focus();
   else if(d.kx){const[g,k]=d.kx.split(':');change(()=>{if(act(g,k))sw(g,KD[g][3]);delete st[g][k]});toast('Borrado. Podés deshacerlo arriba.')}
   else if(d.es)change(()=>it.estado=+d.es);
   else if(d.all)change(()=>st.items.forEach(i=>i.estado=+d.all));
@@ -488,7 +491,7 @@ document.addEventListener('click',e=>{
   else if(d.k){selK=+d.k;split()}
   else if('nx'in d){let id;change(()=>{id=st.nextId++;st.extra.push({id,name:'',val:'',type:'pct'})});$('tn-x'+id).focus()}
   else if(d.dx){change(()=>st.extra=st.extra.filter(x=>x.id!=d.dx));toast('Impuesto borrado. Podés deshacerlo arriba.')}
-  else if('rt'in d){change(()=>{TX.forEach(t=>st.s[t[0]]=DEF.s[t[0]]??'');if(DEF.pay[st.s.pago])['percep','comis','comisF'].forEach(k=>st.s[k]=DEF.pay[st.s.pago][k]);st.off={};st.names={}});toast('Valores originales. Los que agregaste vos siguen.')}
+  else if('rt'in d){change(()=>{TX.forEach(t=>st.s[t[0]]=DEF.s[t[0]]??'');if(DEF.pay[st.s.pago])['percep','comis','comisF','red'].forEach(k=>st.s[k]=DEF.pay[st.s.pago][k]??'');st.off={};st.names={}});toast('Valores originales. Los que agregaste vos siguen.')}
   else if(d.cup)change(()=>{st.s.couponType='pct';st.s.couponVal=+d.cup||''});
   else if(d.b){st.ui.band=+d.b;save();render()}
   else if(d.t){st.ui.tab=d.t;save();render();const t=$('tab-'+d.t),p=t.parentNode;p.scrollLeft=t.offsetLeft-p.offsetLeft-60}
