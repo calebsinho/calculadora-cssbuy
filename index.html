@@ -81,7 +81,7 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
 .acbox,.nope{background:#c62828;color:#fff;border-radius:14px;padding:14px 16px;font-weight:500}.acbox{margin:14px 0;animation:alerta .45s ease-in-out}.acbox b{font-size:19px;line-height:1.3}.acbox button{background:#fff;color:#111;font-weight:700}.nope{padding:10px 14px}.nope:empty{display:none}.item.mal{outline:3px solid #c62828}@keyframes alerta{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}.acbox p{margin:0 0 8px}.acbox p:last-child{margin:0}header{display:flow-root}.tg{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;padding:14px 18px;min-height:76px;border-radius:18px;background:#0a62ad;color:#fff;text-decoration:none;line-height:1.2;animation:late 2.4s ease-in-out infinite}
 .tg b{display:block;font-size:clamp(21px,5vw,30px);font-weight:800}.tg small{font-size:15px}.tg svg{width:44px;height:44px;flex:none;animation:vuela 2.4s ease-in-out infinite}
 .tg::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:translateX(-120%);animation:brillo 3.2s ease-in-out infinite}
-.embU button,.embU input:not([type=checkbox]){background:var(--bg)}.embU button.main{background:var(--band);color:#111}.embU h3{margin-top:0}.pesoT b{display:block;font-size:30px;line-height:1.15;font-weight:800}.cv{background:var(--soft);border-radius:18px;padding:16px;display:grid;gap:10px}.cv h2{margin:0}.cv .go{flex:1 1 180px;background:#23700f;color:#fff;animation:late 1.6s ease-in-out infinite}.cv #cvCp{background:var(--bg)}
+.embU button,.embU input:not([type=checkbox]){background:var(--bg)}.embU button.main{background:var(--band);color:#111}.embU h3{margin-top:0}.axd{grid-column:1/-1}.axd summary{padding:6px 0}.axd button{font-size:15px;padding:8px 12px}.axd button.main,.item .axd button.main{background:var(--band);color:#111}.pesoT b{display:block;font-size:30px;line-height:1.15;font-weight:800}.cv{background:var(--soft);border-radius:18px;padding:16px;display:grid;gap:10px}.cv h2{margin:0}.cv .go{flex:1 1 180px;background:#23700f;color:#fff;animation:late 1.6s ease-in-out infinite}.cv #cvCp{background:var(--bg)}
 .ord .cab{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ord .cab b{font-size:18px;overflow-wrap:anywhere}.ord .tt{text-align:right;flex:none}.ord ul{list-style:none;margin:0;padding:0}.ord li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1.5px solid var(--bg)}.ord li>span{flex:1;min-width:0;overflow-wrap:anywhere}.ord li a{color:inherit}.ord h3{margin:6px 0 0}.ord .fila{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.ord.act{outline:3px solid var(--band)}
 .pasos{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:14px}.pasos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;column-gap:14px}.pasos li::before{content:counter(p);grid-row:1/3;width:44px;height:44px;border-radius:14px;background:var(--band);color:#111;font-weight:800;font-size:20px;display:grid;place-items:center}.pasos b{font-size:18px}.pasos p{margin:2px 0 0;grid-column:2}.pasos a,.faq a{color:inherit;font-weight:700}
 .faq{display:grid;gap:8px}.faq details{background:var(--soft);border-radius:14px;padding:4px 16px}.faq summary{font-weight:700;padding:12px 0;min-height:44px}.faq p{margin:0 0 12px}
@@ -947,6 +947,26 @@ Empaque prioritario=>Priority packaging
 Rehearsal: lo arman y lo pesan antes=>Rehearsal: they pack and weigh it first
 Poné el peso completo de cada producto, con su bolsita o su caja. Las zapatillas están estimadas sin caja.=>Enter each product's full weight, including its bag or box. Sneakers are estimated without the box.
 Cambiá el nombre o el valor de cualquiera, destildalo para no contarlo o sumá los tuyos. El servicio está en 4% del producto: es lo que cobró CSSBuy en paquetes reales a la Argentina entre 2025 y 2026. Su página de costos dice 6%, así que si te cobran otra cosa, cambialo.=>Change any name or value, untick it to leave it out, or add your own. The service fee is set to 4% of the product: that's what CSSBuy charged on real parcels to Argentina between 2025 and 2026. Its fees page says 6%, so change it if you're charged something else.
+Pesos y precios de CSSBuy del 25/12/2026; el peso final se sabe cuando arman el paquete. En envíos reales de 9 a 12 kg, la caja sumó entre 310 y 580 g. Es gratis pedir que saquen las bolsitas y las cajas de los productos, y baja el peso.=>CSSBuy's weights and prices on 25 Dec 2026; the final weight is known once they pack the parcel. On real 9 to 12 kg shipments, the box added between 310 and 580 g. Asking them to remove product bags and boxes is free and cuts weight.
+Extras del envío=>Shipping extras
+Con caja también podés sumar protección contra el agua y de esquinas.=>With a box you can also add water and corner protection.
+Seguro del envío (3% de lo que vale)=>Shipping insurance (3% of its value)
+Envasar al vacío (ocupa menos)=>Vacuum bag (takes less space)
+Etiqueta con el texto que quieras=>Label with custom text
+Factura impresa pegada=>Printed invoice attached
+Agregados: fotos, medidas, video=>Add-ons: photos, measurements, video
+Servicios por producto=>Product services
+Foto del logo=>Logo photo
+Foto del material=>Material photo
+Foto de la etiqueta y el talle=>Tag and size photo
+Set de control en HD=>HD quality check set
+Foto a pedido=>Custom photo
+Video=>Video
+Medir el producto=>Measure the product
+Horma para zapatillas=>Shoe tree
+Columna de aire=>Air column packaging
+Caja protectora=>Protection box
+Son pagos; algunas fotos comunes ya vienen gratis. La horma, la columna de aire y la caja protectora pueden sumar peso, y CSSBuy no dice cuánto.=>These are paid; basic photos are already free. The shoe tree, air column and protection box may add weight, and CSSBuy doesn't say how much.
 </script>
 <script type="text/plain" id="tradPt">
 Entre no Reps Finds
@@ -1581,6 +1601,26 @@ Embalagem prioritária
 Rehearsal: montam e pesam antes
 Coloque o peso completo de cada produto, com o saquinho ou a caixa. O tênis está estimado sem caixa.
 Mude o nome ou o valor de qualquer um, desmarque para não contar ou adicione os seus. O serviço está em 4% do produto: é o que a CSSBuy cobrou em pacotes reais para a Argentina entre 2025 e 2026. A página de custos diz 6%, então mude se cobrarem outra coisa.
+Pesos e preços da CSSBuy em 25/12/2026; o peso final só se sabe quando montam o pacote. Em envios reais de 9 a 12 kg, a caixa somou entre 310 e 580 g. Pedir para tirarem os saquinhos e as caixas dos produtos é grátis e reduz o peso.
+Extras do envio
+Com caixa você também pode somar proteção contra água e de cantos.
+Seguro do envio (3% do valor)
+Embalar a vácuo (ocupa menos)
+Etiqueta com o texto que quiser
+Fatura impressa colada
+Adicionais: fotos, medidas, vídeo
+Serviços por produto
+Foto do logo
+Foto do material
+Foto da etiqueta e do tamanho
+Conjunto de inspeção em HD
+Foto a pedido
+Vídeo
+Medir o produto
+Forma para tênis
+Coluna de ar
+Caixa protetora
+São pagos; as fotos comuns já são grátis. A forma, a coluna de ar e a caixa protetora podem somar peso, e a CSSBuy não diz quanto.
 </script>
 <script type="text/plain" id="regs">
 us|Estados Unidos|United States|USD|CSS-Ali-Express-S~2~405~.5~70~6000~22~10-25~111010;HW-US-F~.5~120~.1~18~8000~5~11-16~111010;SC-EMS~.5~275~.5~61~0~20~10-15~111000;SYD-HK-FEDEX~.5~387~.5~70~5000~10~7-15~111110;HK-UPS-M~.5~400~.5~70~5000~10~8-15~111010
@@ -1636,7 +1676,7 @@ const MO={ARS:['$ ',0],USD:['US$ ',2],CAD:['CA$ ',2],GBP:['£',2],EUR:['€',2],
 const REG={ar:{es:'Argentina',en:'Argentina',cur:'ARS'}},LIN={};
 $('regs').textContent.trim().split('\n').forEach(l=>{const[c,es,en,cur,z]=l.split('|');REG[c]={es,en,cur,L:z.split(';').map((q,i)=>{const[name,fw,ff,cw,cf,vol,max,dias,f]=q.split('~'),id=c+i;LIN[id]={max:+max,dias,no:[['zapas',1],['bolso',2],['reloj',3],['pila',4],['perfume',5]].filter(x=>f[x[1]]==='0').map(x=>x[0]),marca:+f[0]};return[id,{name,firstKg:+(ff/6.667).toFixed(2),addKg:+(cf/cw/6.667).toFixed(2),addUnit:+cw,firstW:+fw,vol:+vol||''}]})}});
 
-const DEF={region:'ar',regs:{},s:{rate:6.668,dolar:1750,serv:4,firstKg:26.24,addKg:10.95,addUnit:1,packG:10,couponType:'usd',couponVal:'',useFranq:true,franq:400,iva:21,der:20,te:3,gestion:'',declarado:'',pago:'cripto',anual:5,tope:'',linea:'sal',firstW:1,vol:'',bl:'',bw:'',bh:'',maxKg:'',pagos:1,percep:'',comis:1.5,comisF:.6,red:0,redP:.1,margen:40},persons:[{id:1,name:'Persona 1'}],items:[],nextId:2,off:{},names:{},extra:[],lines:{sal:{name:'China Post SAL',firstKg:26.24,addKg:10.95,addUnit:1,firstW:1},ems:{name:'EMS (HZ)',firstKg:25.49,addKg:16.5,addUnit:.5,firstW:.5},eems:{name:'E-EMS (BJ)',firstKg:32.99,addKg:26.99,addUnit:.1,firstW:.5}},ventas:[],envios:[],deseos:[],reales:{},ag:{name:'',serv:'',pago:'',env:''},chk:{},emb:{b:'bolsa',x:{},w:{bolsa:10,caja:'',agua:50,esq:100,burb:100,prio:0,reh:0},p:{burb:.6,prio:3,reh:2.25}},v:2,pay:{cripto:{name:'Cripto',dolar:1750,percep:'',comis:1.5,comisF:.6,red:0,redP:.1},wise:{name:'Wise',dolar:'',percep:'',comis:.3,comisF:''},pix:{name:'PIX',dolar:'',percep:'',comis:1.5,comisF:.05},alipay:{name:'Alipay',dolar:'',percep:'',comis:4,comisF:''},tarjeta:{name:'Tarjeta',dolar:1655,percep:30,comis:'',comisF:''}},ui:{cur:'usd',tab:'productos',band:0}};
+const DEF={region:'ar',regs:{},s:{rate:6.668,dolar:1750,serv:4,firstKg:26.24,addKg:10.95,addUnit:1,packG:50,couponType:'usd',couponVal:'',useFranq:true,franq:400,iva:21,der:20,te:3,gestion:'',declarado:'',pago:'cripto',anual:5,tope:'',linea:'sal',firstW:1,vol:'',bl:'',bw:'',bh:'',maxKg:'',pagos:1,percep:'',comis:1.5,comisF:.6,red:0,redP:.1,margen:40},persons:[{id:1,name:'Persona 1'}],items:[],nextId:2,off:{},names:{},extra:[],lines:{sal:{name:'China Post SAL',firstKg:26.24,addKg:10.95,addUnit:1,firstW:1},ems:{name:'EMS (HZ)',firstKg:25.49,addKg:16.5,addUnit:.5,firstW:.5},eems:{name:'E-EMS (BJ)',firstKg:32.99,addKg:26.99,addUnit:.1,firstW:.5}},ventas:[],envios:[],deseos:[],reales:{},ag:{name:'',serv:'',pago:'',env:''},chk:{},emb:{b:'bolsa',x:{},w:{bolsa:50,caja:'',agua:100,esq:500,burb:100,vac:50},p:{agua:1.5,esq:3,burb:.6,vac:1.5,seg:'',prio:3,reh:2.25,etq:.15,fac:.15}},v:2,pay:{cripto:{name:'Cripto',dolar:1750,percep:'',comis:1.5,comisF:.6,red:0,redP:.1},wise:{name:'Wise',dolar:'',percep:'',comis:.3,comisF:''},pix:{name:'PIX',dolar:'',percep:'',comis:1.5,comisF:.05},alipay:{name:'Alipay',dolar:'',percep:'',comis:4,comisF:''},tarjeta:{name:'Tarjeta',dolar:1655,percep:30,comis:'',comisF:''}},ui:{cur:'usd',tab:'productos',band:0}};
 const BANDS=[['Celeste','#9fdcff'],['Amarillo','#ffe066'],['Coral','#ffb199'],['Menta','#a9ecc4'],['Rosa','#ffc2dd'],['Gris','#d5d5da']];
 const PC=['#ffb27a','#8fd3ff','#ffe27a','#b4e89c','#f9b3da','#cbbdff'];
 const K='stroke="#2a2233" stroke-linejoin="round" stroke-linecap="round"', P=`fill="currentColor" ${K} stroke-width="2"`, B=`fill="#fff" ${K} stroke-width="1.800"`, L=`fill="none" ${K} stroke-width="1.700"`, S='fill="#2a2233" opacity=".16"', H='fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"';
@@ -1696,7 +1736,7 @@ const norm=(o,live)=>{const d=clone(DEF);if(!o||!o.s)return d;
     x.v=2}
   for(const g of x.region==='ar'?['pay','lines']:['pay'])for(const k in d[g])x[g][k]={...d[g][k],...x[g][k]};
   if(live&&!o.sv){if(x.region==='ar'&&+x.s.serv===6)x.s.serv=4;if(x.regs?.ar?.s&&+x.regs.ar.s.serv===6)x.regs.ar.s.serv=4}x.sv=1;
-  {const e=o.emb&&typeof o.emb==='object'?o.emb:null,O=q=>q&&typeof q==='object'?q:{};x.emb=e?{b:['bolsa','caja','otro',''].includes(e.b)?e.b:'',x:{...O(e.x)},w:{...d.emb.w,...O(e.w),...(O(e.w).caja===300?{caja:''}:{})},p:{...O(e.p)}}:{...d.emb,b:n(o.s.packG)?'otro':''}}
+  {const e=o.emb&&typeof o.emb==='object'?o.emb:null,O=q=>q&&typeof q==='object'?q:{};x.emb=e?{b:['bolsa','caja','otro',''].includes(e.b)?e.b:'',x:{...O(e.x)},w:{...d.emb.w,...O(e.w),...(O(e.w).caja===300?{caja:''}:{}),...(live&&O(e.w).vac==null?d.emb.w:{})},p:{...O(e.p)}}:{...d.emb,b:n(o.s.packG)?'otro':''}}
   return x};
 const red=()=>{const v=n(st.s.red),c=n(st.s.redP)>0?'spot':v>=.069?'p2p':'',e=[0,.01,2].find(k=>Math.abs(v-(c==='p2p'?.07:0)-k)<.001);return{c,e}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -1761,7 +1801,7 @@ const svg=(t,c='')=>`<svg class="${c}" style="color:${T[t][3]}" viewBox="0 0 48 
 const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)};
 
 function compute(){
-  if(st.emb.b==='caja'&&st.emb.w.caja===''){calcEmb();document.querySelectorAll('[data-ew="caja"]').forEach(e=>e.placeholder=pCaja());const e=$('s-packG');if(document.activeElement!==e)e.value=st.s.packG}
+  if(st.emb.b==='caja'&&st.emb.w.caja===''||st.emb.x.seg&&st.emb.p.seg===''){calcEmb();document.querySelectorAll('[data-ep="seg"]').forEach(e=>e.placeholder=pSeg());document.querySelectorAll('[data-ew="caja"]').forEach(e=>e.placeholder=pCaja());const e=$('s-packG');if(document.activeElement!==e)e.value=st.s.packG}
   const s=st.s, rate=n(s.rate)||1, dolar=n(s.dolar);
   const rows=st.items.map(it=>{const qty=n(it.qty);return{it,qty,value:(n(it.price)*qty+n(it.ship))/(it.cur==='usd'?1:rate),w:W(it)*qty}});
   const sum=k=>rows.reduce((a,r)=>a+r[k],0), sumV=sum('value'), sumW=sum('w');
@@ -1944,14 +1984,14 @@ function drawBox(rows){
 }
 const num=(it,f,l,ph)=>`<label>${l}<input id="i-${it.id}-${f}" type="number" inputmode="decimal" min="0" step="any" data-id="${it.id}" data-f="${f}" value="${esc(it[f])}" placeholder="${ph}"></label>`;
 function render(){
-  ponPais();  document.documentElement.style.setProperty('--band',(BANDS[st.ui.band]||BANDS[0])[1]);
+  const xq=JSON.stringify(st.extra);calcEmb();calcAx();if(JSON.stringify(st.extra)!==xq)save();  ponPais();  document.documentElement.style.setProperty('--band',(BANDS[st.ui.band]||BANDS[0])[1]);
   $('swatches').innerHTML=BANDS.map((b,i)=>`<button class="sw" data-b="${i}" aria-pressed="${i===st.ui.band}" aria-label="${b[0]}" title="${b[0]}" style="background:${b[1]}"></button>`).join('');
   const vd=vende();$('vende').checked=vd;$('tab-ventas').hidden=$('revBox').hidden=!vd;if(!$('tab-'+st.ui.tab)||st.ui.tab==='ventas'&&!vd||st.ui.tab==='dividir'&&otra())st.ui.tab='productos';
   $('dsSum').textContent=`Lista de deseos (${st.deseos.length})`;
   document.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.t===st.ui.tab;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on||modo==='rapido'});rapido();
   const fila=(k,on,name,mid,del)=>`<div class="tx" id="tr-${k}"><input type="checkbox" id="tc-${k}" data-on="${k}" ${on?'checked':''} aria-label="Contar ${esc(name)}"><input class="nm" id="tn-${k}" data-nm="${k}" value="${esc(name)}" aria-label="Nombre del impuesto" placeholder="Nombre">${mid}<b id="ta-${k}"></b>${del}</div>`;
   $('taxList').innerHTML=TX.map(t=>fila(t[0],!st.off[t[0]],nm(t[0]),`<input class="v" id="s-${t[0]}" data-s="${t[0]}" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Valor"><span class="u note">${t[2]}</span>`,'')).join('')
-    +st.extra.map(x=>fila('x'+x.id,!x.off,x.emb?tr(x.name):x.name,`<input class="v" id="tv-${x.id}" data-xv="${x.id}" value="${esc(x.val)}" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Valor"><select class="u" id="tu-${x.id}" data-xu="${x.id}" aria-label="Cómo se calcula">${UN.map(u=>`<option value="${u[0]}" ${u[0]===x.type?'selected':''}>${u[2]?SM()+' fijos':u[1]}</option>`).join('')}</select>`,`<button data-dx="${x.id}" aria-label="Borrar impuesto">×</button>`)).join('');
+    +st.extra.map(x=>fila('x'+x.id,!x.off,x.emb||x.axs?tr(x.name):x.name,`<input class="v" id="tv-${x.id}" data-xv="${x.id}" value="${esc(x.val)}" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Valor"><select class="u" id="tu-${x.id}" data-xu="${x.id}" aria-label="Cómo se calcula">${UN.map(u=>`<option value="${u[0]}" ${u[0]===x.type?'selected':''}>${u[2]?SM()+' fijos':u[1]}</option>`).join('')}</select>`,`<button data-dx="${x.id}" aria-label="Borrar impuesto">×</button>`)).join('');
   document.querySelectorAll('[data-s]').forEach(e=>e.value=st.s[e.dataset.s]);
   $('persons').innerHTML=st.persons.map(p=>`<span class="per" style="--c:${pcol(p.id)}"><input id="p-${p.id}" aria-label="Nombre" data-p="${p.id}" value="${esc(tr(p.name))}">${st.persons.length>1?`<button data-dp="${p.id}" aria-label="Quitar a ${esc(p.name)}">×</button>`:''}</span>`).join('')+'<button data-ap>+ Persona</button>';
   $('items').innerHTML=st.items.map(it=>`<div class="item" id="it-${it.id}" style="--c:${pcol(it.person)}"><div class="nope" id="no-${it.id}"></div>
@@ -1960,7 +2000,7 @@ function render(){
     <div class="f"><label>Cantidad<span class="step"><button data-q="-1" data-id="${it.id}" aria-label="Uno menos">−</button><input id="i-${it.id}-qty" type="number" inputmode="numeric" min="0" step="1" data-id="${it.id}" data-f="qty" value="${esc(it.qty)}"><button data-q="1" data-id="${it.id}" aria-label="Uno más">+</button></span></label>
     ${num(it,'price','Precio c/u ('+(it.cur==='usd'?'US$':'¥')+')','0')}${num(it,'weight','Peso c/u (g)','0')}${num(it,'ship','Envío interno ('+(it.cur==='usd'?'US$':'¥')+')','0')}</div>
     ${st.persons.length>1?`<div class="row" role="group" aria-label="Para quién es">${st.persons.map(p=>`<button class="pp" style="--c:${pcol(p.id)}" data-who="${p.id}" data-id="${it.id}" aria-pressed="${p.id===it.person}">${esc(p.name||'Sin nombre')}</button>`).join('')}</div>`:''}
-    <div class="row" style="justify-content:space-between"><div class="res" id="res-${it.id}"></div><div class="row"><button data-later="${it.id}">Guardar para después</button><button data-dup="${it.id}">Duplicar</button><button data-del="${it.id}">Quitar</button></div></div></div>`).join('')||'<p class="item">La caja está vacía. Tocá una prenda de arriba para empezar.</p>';
+    ${axHtml(it)}<div class="row" style="justify-content:space-between"><div class="res" id="res-${it.id}"></div><div class="row"><button data-later="${it.id}">Guardar para después</button><button data-dup="${it.id}">Duplicar</button><button data-del="${it.id}">Quitar</button></div></div></div>`).join('')||'<p class="item">La caja está vacía. Tocá una prenda de arriba para empezar.</p>';
   historial();
   lists();document.querySelectorAll('#agBox [data-g]').forEach(e=>e.value=get(e.dataset.g)??'');listaChk();pintaEmb();compute();
 }
@@ -2053,7 +2093,7 @@ function rapido(){
   document.body.classList.toggle('rapido',modo==='rapido');document.querySelectorAll('[data-mo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mo===modo));
   $('rapido').hidden=modo!=='rapido';if(modo!=='rapido')return;
   const hay=st.items.length>0;$('rqIni').hidden=hay;['rqBox','rqRes','rqAho'].forEach(i=>$(i).hidden=!hay);
-  $('rqList').innerHTML=st.items.map(it=>`<div class="rq">${svg(typ(it),'ico')}<b>${esc(lab(it))}</b><span class="cs" id="rr-${it.id}"></span><div class="ed"><label>Precio c/u (${it.cur==='usd'?'US$':'¥'})<input id="r-${it.id}-p" class="${n(it.price)?'':'falta'}" type="number" inputmode="decimal" min="0" step="any" data-id="${it.id}" data-f="price" value="${esc(it.price)}"></label><label>Peso c/u (g)<input id="r-${it.id}-w" class="${W(it)?'':'falta'}" type="number" inputmode="decimal" min="0" step="any" data-id="${it.id}" data-f="weight" value="${esc(it.weight)}"></label><span class="step"><button data-q="-1" data-id="${it.id}" aria-label="Uno menos">−</button><b style="min-width:30px;text-align:center;align-self:center">${n(it.qty)}</b><button data-q="1" data-id="${it.id}" aria-label="Uno más">+</button></span><button data-del="${it.id}">Quitar</button></div></div>`).join('');
+  $('rqList').innerHTML=st.items.map(it=>`<div class="rq">${svg(typ(it),'ico')}<b>${esc(lab(it))}</b><span class="cs" id="rr-${it.id}"></span><div class="ed"><label>Precio c/u (${it.cur==='usd'?'US$':'¥'})<input id="r-${it.id}-p" class="${n(it.price)?'':'falta'}" type="number" inputmode="decimal" min="0" step="any" data-id="${it.id}" data-f="price" value="${esc(it.price)}"></label><label>Peso c/u (g)<input id="r-${it.id}-w" class="${W(it)?'':'falta'}" type="number" inputmode="decimal" min="0" step="any" data-id="${it.id}" data-f="weight" value="${esc(it.weight)}"></label><span class="step"><button data-q="-1" data-id="${it.id}" aria-label="Uno menos">−</button><b style="min-width:30px;text-align:center;align-self:center">${n(it.qty)}</b><button data-q="1" data-id="${it.id}" aria-label="Uno más">+</button></span><button data-del="${it.id}">Quitar</button></div>${axHtml(it)}</div>`).join('');
 }
 // Se llama en cada cuenta: reparte la plata en tres y busca cómo pagar menos
 function rapidoCuenta(){
@@ -2173,7 +2213,7 @@ const marca=d=>JSON.stringify([d.items,d.persons,d.extra,d.off,Object.keys(d.s).
 const cambio=()=>{const o=pedido();return!!o&&marca(st)!==marca(norm(o.data))};
 // Antes de pasar a otro pedido: nada se pierde ni se pisa. false = no se pudo guardar
 const resguardar=()=>{if(!st.items.length)return'';const o=pedido();return!o?guardar($('ordName').value.trim()):cambio()?guardar(o.name+t2(' (con cambios)',' (with changes)',' (com alterações)'),Date.now()):o.name};
-const nuevoPed=()=>{st.items=[];st.s.couponVal='';st.s.declarado='';st.oid=Date.now()+1;st.chk={};ponCot()};
+const nuevoPed=()=>{st.items=[];axAb.clear();st.s.couponVal='';st.s.declarado='';st.oid=Date.now()+1;st.chk={};ponCot()};
 const abrir=(o,copia)=>{if(!o)return;
   if(!copia&&o.id===st.oid){st.ui.tab='productos';save();render();return toast('Ya estás en «'+o.name+'».')}
   if(resguardar()===false)return toast('Este navegador no dejó guardar lo que tenías, así que no lo cambié.');
@@ -2207,16 +2247,23 @@ function historial(){
 const T_ok=t=>Object.hasOwn(T,t)?t:'otro';
 const change=f=>{snap();f();save();render()};
 $('presets').innerHTML=Object.entries(T).map(([k,t])=>`<button data-add="${k}">${svg(k,'ico')}${t[0]}</button>`).join('');
-// Embalaje: bolsa o caja, más protecciones. Los pesos son estimaciones propias que se pueden cambiar; el precio lo carga la persona
-const EMB=[['bolsa','Bolsa'],['caja','Caja de cartón']],PRO=[['agua','Protección contra el agua'],['esq','Protector de esquinas'],['burb','Plástico con burbujas'],['prio','Empaque prioritario'],['reh','Rehearsal: lo arman y lo pesan antes']];
-// Sin peso cargado, la caja se estima según lo que lleva: en paquetes reales de 9 a 12 kg sumó entre 310 y 580 g
-const pCaja=()=>{const kg=st.items.reduce((a,i)=>a+W(i)*n(i.qty),0)/1000;return Math.round(Math.min(600,Math.max(250,300+(kg-3)*25))/10)*10},pEmb=k=>k==='caja'&&st.emb.w.caja===''?pCaja():n(st.emb.w[k]);
-const calcEmb=()=>{const E=st.emb,on=PRO.filter(p=>E.x[p[0]]).map(p=>p[0]);if(E.b!=='otro')st.s.packG=(E.b?pEmb(E.b):0)+on.reduce((a,k)=>a+n(E.w[k]),0);
-  const $$=+on.reduce((a,k)=>a+n(E.p[k]),0).toFixed(2),i=st.extra.findIndex(x=>x.emb);if(!$$){if(i>=0)st.extra.splice(i,1)}else if(i>=0)st.extra[i].val=$$;else st.extra.push({id:st.nextId++,name:'Extras de embalaje',val:$$,type:'usd',emb:1})};
-const pintaEmb=()=>{const E=st.emb,c=(a,k,l,v)=>`<label>${l}<input ${a}="${k}" type="number" inputmode="decimal" min="0" step="any" value="${esc(v)}" placeholder="${k==='caja'?pCaja():0}"></label>`;
-  document.querySelectorAll('.embU').forEach((e,q)=>{const ab=e.querySelector('details')?.open??PRO.some(p=>E.x[p[0]]);e.innerHTML=`<h3>¿En qué te lo mandan?</h3><div class="row">${EMB.map(b=>`<button data-emb="${b[0]}" class="${E.b===b[0]?'main':''}" aria-pressed="${E.b===b[0]}">${b[1]}</button>`).join('')}</div>${E.b&&E.b!=='otro'?`<div style="max-width:300px;margin-top:10px">${c('data-ew',E.b,'Peso del embalaje elegido (g)',E.w[E.b])}</div>`:E.b?'':'<p class="note" style="margin-top:8px">Elegí bolsa o caja para sumar el peso del embalaje.</p>'}
-    <details ${ab?'open':''}><summary>Protecciones extra</summary><div style="display:grid;gap:12px">${PRO.map(p=>`<div><label style="display:flex;gap:12px;align-items:center;min-height:44px;color:var(--ink);font-size:16px"><input type="checkbox" id="em-${q}-${p[0]}" data-ex="${p[0]}" ${E.x[p[0]]?'checked':''} style="width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--ink)"><span>${p[1]}</span></label>${E.x[p[0]]?`<div class="two">${c('data-ew',p[0],'Suma (g)',E.w[p[0]])}${c('data-ep',p[0],'Cuesta (US$)',E.p[p[0]]??'')}</div>`:''}</div>`).join('')}</div></details>
-    <p class="note" style="margin-top:8px">Bolsa, caja y burbujas salen de paquetes reales de CSSBuy a la Argentina, y los precios también. Lo del agua y las esquinas es estimado: copiá el precio que te muestre CSSBuy. Pedir que saquen las cajas de los productos («Drop boxes») salió gratis y baja el peso. Con el «Rehearsal» arman el paquete y lo pesan antes de que pagues el envío.</p>`})};
+// Agregados por producto: precios de CSSBuy en US$ del 25/12/2026
+const AXS=[['logo','Foto del logo',.15],['mat','Foto del material',.15],['etiq','Foto de la etiqueta y el talle',.3],['hd','Set de control en HD',.45],['foto','Foto a pedido',.15],['video','Video',.9],['med','Medir el producto',.6],['horma','Horma para zapatillas',.75],['aire','Columna de aire',.9],['caja','Caja protectora',.75]],axAb=new Set;
+const axU=v=>'US$ '+v.toLocaleString(LOC(),{minimumFractionDigits:2}),axDe=it=>AXS.filter(a=>it.ax?.[a[0]]);
+const calcAx=()=>{const q=st.items.some(i=>axDe(i).length),v=+st.items.reduce((a,i)=>a+(n(i.qty)?axDe(i).reduce((x,y)=>x+y[2],0):0),0).toFixed(2),k=st.extra.findIndex(x=>x.axs);if(!q){if(k>=0)st.extra.splice(k,1)}else if(k>=0)st.extra[k].val=v;else st.extra.push({id:st.nextId++,name:'Servicios por producto',val:v,type:'usd',axs:1})};
+const axHtml=it=>`<details class="axd" data-axd="${it.id}" ${axAb.has(it.id)?'open':''}><summary>Agregados: fotos, medidas, video${axDe(it).length?`<b> (${axDe(it).length})</b>`:''}</summary><div class="row" style="gap:8px">${AXS.map(a=>`<button data-ax="${a[0]}" data-id="${it.id}" class="${it.ax?.[a[0]]?'main':''}" aria-pressed="${!!it.ax?.[a[0]]}"><span>${a[1]}</span> <small>${axU(a[2])}</small></button>`).join('')}</div><p class="note" style="margin-top:8px">Son pagos; algunas fotos comunes ya vienen gratis. La horma, la columna de aire y la caja protectora pueden sumar peso, y CSSBuy no dice cuánto.</p></details>`;
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.axd;if(k)axAb[e.target.open?'add':'delete'](+k)},true);
+// Embalaje: bolsa o caja, más extras. Los pesos son estimaciones propias que se pueden cambiar; el precio lo carga la persona
+const EMB=[['bolsa','Bolsa'],['caja','Caja de cartón']],PRO=[['agua','Protección contra el agua',1,1],['esq','Protector de esquinas',1,1],['burb','Plástico con burbujas',1],['vac','Envasar al vacío (ocupa menos)',1],['seg','Seguro del envío (3% de lo que vale)'],['prio','Empaque prioritario'],['reh','Rehearsal: lo arman y lo pesan antes'],['etq','Etiqueta con el texto que quieras'],['fac','Factura impresa pegada']];
+// Sin peso cargado, la caja son los 400 g que estima CSSBuy, y algo más en envíos grandes: en paquetes reales de 9 a 12 kg sumó entre 310 y 580 g
+const pCaja=()=>{const kg=st.items.reduce((a,i)=>a+W(i)*n(i.qty),0)/1000;return Math.round(Math.min(600,Math.max(400,300+(kg-3)*25))/10)*10},pEmb=k=>k==='caja'&&st.emb.w.caja===''?pCaja():n(st.emb.w[k]);
+const enUso=p=>st.emb.x[p[0]]&&(!p[3]||st.emb.b==='caja'),pSeg=()=>+(st.items.reduce((a,i)=>a+(n(i.price)*n(i.qty)+n(i.ship))/(i.cur==='usd'?1:n(st.s.rate)||1),0)*.03).toFixed(2),pPro=k=>k==='seg'&&st.emb.p.seg===''?pSeg():n(st.emb.p[k]);
+const calcEmb=()=>{const E=st.emb,on=PRO.filter(enUso).map(p=>p[0]);if(E.b!=='otro')st.s.packG=(E.b?pEmb(E.b):0)+on.reduce((a,k)=>a+n(E.w[k]),0);
+  const $$=+on.reduce((a,k)=>a+pPro(k),0).toFixed(2),i=st.extra.findIndex(x=>x.emb);if(!on.length){if(i>=0)st.extra.splice(i,1)}else if(i>=0)st.extra[i].val=$$;else st.extra.push({id:st.nextId++,name:'Extras del envío',val:$$,type:'usd',emb:1})};
+const pintaEmb=()=>{const E=st.emb,c=(a,k,l,v)=>`<label>${l}<input ${a}="${k}" type="number" inputmode="decimal" min="0" step="any" value="${esc(v)}" placeholder="${k==='caja'?pCaja():k==='seg'?pSeg():0}"></label>`;
+  document.querySelectorAll('.embU').forEach((e,q)=>{const ab=e.querySelector('details')?.open??PRO.some(enUso);e.innerHTML=`<h3>¿En qué te lo mandan?</h3><div class="row">${EMB.map(b=>`<button data-emb="${b[0]}" class="${E.b===b[0]?'main':''}" aria-pressed="${E.b===b[0]}">${b[1]}</button>`).join('')}</div>${E.b&&E.b!=='otro'?`<div style="max-width:300px;margin-top:10px">${c('data-ew',E.b,'Peso del embalaje elegido (g)',E.w[E.b])}</div>`:E.b?'':'<p class="note" style="margin-top:8px">Elegí bolsa o caja para sumar el peso del embalaje.</p>'}
+    <details ${ab?'open':''}><summary>Extras del envío</summary>${E.b==='caja'?'':'<p class="note" style="margin-bottom:6px">Con caja también podés sumar protección contra el agua y de esquinas.</p>'}<div style="display:grid;gap:12px">${PRO.filter(p=>!p[3]||E.b==='caja').map(p=>`<div><label style="display:flex;gap:12px;align-items:center;min-height:44px;color:var(--ink);font-size:16px"><input type="checkbox" id="em-${q}-${p[0]}" data-ex="${p[0]}" ${E.x[p[0]]?'checked':''} style="width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--ink)"><span>${p[1]}</span></label>${E.x[p[0]]?`<div class="two">${p[2]?c('data-ew',p[0],'Suma (g)',E.w[p[0]]):''}${c('data-ep',p[0],'Cuesta (US$)',E.p[p[0]]??'')}</div>`:''}</div>`).join('')}</div></details>
+    <p class="note" style="margin-top:8px">Pesos y precios de CSSBuy del 25/12/2026; el peso final se sabe cuando arman el paquete. En envíos reales de 9 a 12 kg, la caja sumó entre 310 y 580 g. Es gratis pedir que saquen las bolsitas y las cajas de los productos, y baja el peso.</p>`})};
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.ex){change(()=>{st.emb.x[d.ex]=e.target.checked?1:0;if(st.emb.b==='otro')st.emb.b='';calcEmb()});$(e.target.id)?.focus()}else if(d.ew||d.ep){const q=st.extra.length;st.emb[d.ew?'w':'p'][d.ew||d.ep]=e.target.value;calcEmb();save();if(st.extra.length!==q){const x=e.target,k=d.ew?'ew':'ep',v=d.ew||d.ep,i=[...document.querySelectorAll(`[data-${k}="${v}"]`)].indexOf(x);render();const y=document.querySelectorAll(`[data-${k}="${v}"]`)[i];if(y){y.focus();const t=y.value;y.value='';y.value=t}}else compute()}else if(d.s==='packG'){st.emb.b='otro';st.emb.x={};calcEmb();save();pintaEmb();compute()}});
 $('coupons').innerHTML=[0,5,10,15,20].map(g=>`<button data-cup="${g}">${g?g+'%':'Sin cupón'}</button>`).join('');
 document.addEventListener('click',e=>{
@@ -2231,6 +2278,7 @@ document.addEventListener('click',e=>{
   else if(d.del){change(()=>st.items=st.items.filter(x=>x.id!=d.del));toast('Producto quitado. Podés deshacerlo arriba.')}
   else if('ap'in d)change(()=>st.persons.push({id:st.nextId++,name:'Persona '+(st.persons.length+1)}));
   else if(d.dp)change(()=>{st.persons=st.persons.filter(p=>p.id!=d.dp);st.items.forEach(i=>{if(i.person==d.dp)i.person=st.persons[0].id})});
+  else if(d.ax)change(()=>{it.ax={...it.ax,[d.ax]:it.ax?.[d.ax]?0:1}});
   else if(d.emb)change(()=>{st.emb.b=st.emb.b===d.emb?'':d.emb;calcEmb()});
   else if(d.sw){const[g,k]=d.sw.split(':');if(!act(g,k))change(()=>sw(g,k))}
   else if(d.nb||d.ns)change(()=>{const N=red(),c=d.nb||N.c||'spot',e=d.ns?+d.ns:N.e||0;st.s.redP=c==='spot'?.1:'';st.s.red=+(e+(c==='p2p'?.07:0)).toFixed(2);delete st.off.red})
@@ -2250,7 +2298,7 @@ document.addEventListener('click',e=>{
   else if(d.vx){change(()=>st.ventas.splice(+d.vx,1));toast('Venta borrada. Podés deshacerlo arriba.')}
   else if(d.k){selK=+d.k;split()}
   else if('nx'in d){let id;change(()=>{id=st.nextId++;st.extra.push({id,name:'',val:'',type:'pct'})});$('tn-x'+id).focus()}
-  else if(d.dx){change(()=>{if(st.extra.find(x=>x.id==d.dx)?.emb)st.emb.p={};st.extra=st.extra.filter(x=>x.id!=d.dx)});toast('Impuesto borrado. Podés deshacerlo arriba.')}
+  else if(d.dx){change(()=>{const z=st.extra.find(x=>x.id==d.dx);if(z?.emb)st.emb.x={};if(z?.axs)st.items.forEach(i=>delete i.ax);st.extra=st.extra.filter(x=>x.id!=d.dx)});toast('Impuesto borrado. Podés deshacerlo arriba.')}
   else if('rt'in d){change(()=>{const x0=k=>otra()&&/^(iva|der|te|gestion|percep|red|redP)$/.test(k);TX.forEach(t=>st.s[t[0]]=x0(t[0])?'':t[0]==='serv'&&otra()?6:DEF.s[t[0]]??'');if(DEF.pay[st.s.pago])['percep','comis','comisF','red','redP'].forEach(k=>st.s[k]=x0(k)?'':DEF.pay[st.s.pago][k]??'');st.off={};st.names={}});toast('Valores originales. Los que agregaste vos siguen.')}
   else if(d.cup)change(()=>{st.s.couponType='pct';st.s.couponVal=+d.cup||''});
   else if(d.b){st.ui.band=+d.b;save();render()}
