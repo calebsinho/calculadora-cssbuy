@@ -8,7 +8,7 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   // Los precios en vivo no se guardan: sin internet la página usa el último y lo aclara.
-  if (/binance|cssbuy\.com$/.test(new URL(e.request.url).hostname)) return;
+  if (/binance|er-api|cssbuy\.com$/.test(new URL(e.request.url).hostname)) return;
   // 'no-cache' le pregunta al servidor si hay una versión nueva en vez de usar la guardada.
   const req = e.request.mode === 'navigate' ? new Request(e.request.url, { cache: 'no-cache' }) : e.request;
   e.respondWith(fetch(req).then(r => {
