@@ -54,7 +54,7 @@ header button{background:#ffffffb0;color:#111}header :focus-visible{outline-colo
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--soft)}
 nav .in{display:flex;gap:6px;padding-block:8px;overflow-x:auto}
 nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{background:var(--band);color:#111;font-weight:700}
-header{display:flow-root}.tg{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;padding:14px 18px;min-height:76px;border-radius:18px;background:#0a62ad;color:#fff;text-decoration:none;line-height:1.2;animation:late 2.4s ease-in-out infinite}
+.acbox{border:2px solid #b3261e;border-radius:14px;padding:12px 14px;margin:14px 0}.acbox p{margin:0 0 8px}.acbox p:last-child{margin:0}header{display:flow-root}.tg{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;padding:14px 18px;min-height:76px;border-radius:18px;background:#0a62ad;color:#fff;text-decoration:none;line-height:1.2;animation:late 2.4s ease-in-out infinite}
 .tg b{display:block;font-size:clamp(21px,5vw,30px);font-weight:800}.tg small{font-size:15px}.tg svg{width:44px;height:44px;flex:none;animation:vuela 2.4s ease-in-out infinite}
 .tg::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:translateX(-120%);animation:brillo 3.2s ease-in-out infinite}
 .tg:active{animation:none;transform:scale(.97)}
@@ -96,6 +96,7 @@ header{display:flow-root}.tg{position:relative;overflow:hidden;display:flex;alig
 </div></nav>
 
 <main class="in">
+<div id="acBox" class="acbox" role="status" hidden></div>
 <style>
 .pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .pre button{display:grid;justify-items:center;gap:2px;font-size:14px;line-height:1.2;padding:10px 4px}
@@ -242,6 +243,11 @@ const T={
  bolso:['Bolso',600,`<path ${P} d="M8 18H40L43 42H5Z"/><path fill="none" stroke="currentColor" stroke-width="3" d="M16 18Q16 7 24 7 32 7 32 18"/>`],
  otro:['Otro','',`<path ${P} d="M7 13H41V41H7Z"/><path ${L} d="M7 21H41M24 13V21"/>`]};
 const GUESS=[['zapas',/zapa|sneaker|skate|jordan|dunk/i],['campera',/campera|buzo|hoodie|jacket/i],['jean',/jean|pantal/i],['short',/short/i],['reloj',/reloj|shock|watch/i],['gorra',/gorra|cap\b/i],['bolso',/bolso|mochila|cartera/i],['manga',/manga larga/i],['remera',/remera|camiseta/i]];
+// Qué acepta cada línea a Argentina: cotizador de CSSBuy (tipos) y JadeShip (marcas), 25/12/2026
+const AC={sal:{no:['reloj'],marca:1},ems:{no:['zapas','bolso','reloj'],marca:0},eems:{no:['reloj'],marca:1}}, ACN={zapas:'zapatillas',bolso:'bolsos',reloj:'relojes',pila:'productos con batería',perfume:'perfumes'};
+const cat=it=>/perfume|colonia/i.test(it.name)?'perfume':/bater[ií]a|\bpilas?\b|power ?bank|auricular|airpods|parlante/i.test(it.name)?'pila':typ(it);
+const noLleva=k=>AC[k]?[...new Set(st.items.filter(i=>n(i.qty)>0).map(cat))].filter(c=>c==='pila'||c==='perfume'||AC[k].no.includes(c)):[];
+const lista=a=>a.map(c=>ACN[c]).join(', ').replace(/, ([^,]*)$/,' ni $1');
 const TX=[['serv','Servicio de CSSBuy','% de los productos'],['percep','Recargo de tarjeta','% de lo que pagás'],['comis','Comisión de pago','% de lo que pagás'],['comisF','Comisión fija','US$ por pago'],['red','Cargos de Binance','US$ por pago'],['iva','IVA','% (aduana)'],['der','Derechos de importación','% (aduana)'],['te','Tasa de estadística','% (aduana)'],['gestion','Gastos de correo','US$ fijos']];
 const UN=[['pct','% de lo que pagás'],['prod','% de los productos'],['usd','US$ fijos'],['ars','$ fijos']];
 const KD={pay:['pago',['dolar','percep','comis','comisF','red'],[['dolar','Dólar ($)'],['comis','Comisión (%)'],['comisF','Fijo por pago (US$)'],['red','Billetera o red (US$)'],['percep','Recargo (%)']],'cripto'],lines:['linea',['firstKg','addKg','addUnit','firstW','vol'],[['firstKg','Primer tramo (US$)'],['firstW','Peso del primer tramo (kg)'],['addKg','Kg adicional (US$)'],['addUnit','Se cobra cada (kg)'],['vol','Divisor por tamaño']],'sal']};
@@ -353,7 +359,10 @@ function extra(rows,grand,g,dolar){
   // líneas de envío
   $('lnName').textContent=kname('lines',s.linea);
   const L=Object.keys(st.lines).filter(k=>n(vals('lines',k).firstKg)).map(k=>[k,fleteOf(vals('lines',k),g)]).sort((a,b)=>a[1]-b[1]);
-  $('lnCmp').innerHTML=g>0?L.map((x,i)=>`<div class="sale"><span>${esc(kname('lines',x[0]))}${!i&&L.length>1?' (la más barata)':''}</span><b>${m(x[1])}${i?`<br><small>+${m(x[1]-L[0][1])}</small>`:''}</b></div>`).join('')+(L.length<2?'<p class="note" style="margin-top:8px">Cargá la tarifa de otra línea para comparar.</p>':''):'<p class="note">Agregá productos con peso para comparar.</p>';
+  const ok=L.filter(x=>!noLleva(x[0]).length&&(!AC[x[0]]||AC[x[0]].marca)),b0=ok[0];
+  $('lnCmp').innerHTML=(g>0?L.map(x=>{const A=AC[x[0]],no=noLleva(x[0]),d=b0?x[1]-b0[1]:0;return`<div class="sale"><span>${esc(kname('lines',x[0]))}${x===b0&&L.length>1?' (la más barata que sirve)':''}<br><small>${!A?'Consultá en CSSBuy qué acepta.':(A.marca?'Acepta marcas. ':'No acepta marcas. ')+'No lleva '+lista([...A.no,'pila','perfume'])+'.'}</small>${no.length?`<br><small class="warn">No sirve para tu caja: tenés ${lista(no).replace(' ni ',' y ')}.</small>`:''}</span><b>${m(x[1])}${ok.includes(x)&&d>0?`<br><small>+${m(d)}</small>`:''}</b></div>`}).join('')+(L.length<2?'<p class="note" style="margin-top:8px">Cargá la tarifa de otra línea para comparar.</p>':''):'<p class="note">Agregá productos con peso para comparar.</p>')+'<p class="note" style="margin-top:8px">Lo que acepta cada línea se revisó el 25/12/2026 y puede cambiar. Confirmalo con CSSBuy antes de pagar el envío.</p>';
+  const ln=s.linea,nl=noLleva(ln),mal=st.items.length&&AC[ln]&&(nl.length||!AC[ln].marca),alt=ok.find(x=>x[0]!==ln);$('acBox').hidden=!mal;
+  $('acBox').innerHTML=mal?`<p><b>${esc(kname('lines',ln))} no acepta ${[...nl.map(c=>ACN[c]),...(AC[ln].marca?[]:['productos de marca'])].join(', ').replace(/, ([^,]*)$/,' ni $1')}.</b></p>${alt?`<button data-sw="lines:${alt[0]}">Usar ${esc(kname('lines',alt[0]))}</button>`:'<p>Ninguna de tus líneas cargadas lleva todo. Sacá ese producto o preguntale a CSSBuy por otra línea.</p>'}`:'';
   // presupuesto
   const T=n(s.tope),tot=grand*dolar,over=tot-T;$('bdBox').hidden=!(T&&dolar);$('bdBar').style.width=(T?Math.min(100,tot/T*100):0)+'%';
   $('bdTxt').className=T&&dolar&&over>0?'warn':'';
