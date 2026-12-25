@@ -69,6 +69,14 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
 .tg::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:translateX(-120%);animation:brillo 3.2s ease-in-out infinite}
 .cv{background:var(--soft);border-radius:18px;padding:16px;display:grid;gap:10px}.cv h2{margin:0}.cv .go{flex:1 1 180px;background:#23700f;color:#fff;animation:late 1.6s ease-in-out infinite}.cv #cvCp{background:var(--bg)}
 .ord .cab{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ord .cab b{font-size:18px;overflow-wrap:anywhere}.ord .tt{text-align:right;flex:none}.ord ul{list-style:none;margin:0;padding:0}.ord li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1.5px solid var(--bg)}.ord li>span{flex:1;min-width:0;overflow-wrap:anywhere}.ord li a{color:inherit}.ord h3{margin:6px 0 0}.ord .fila{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.ord.act{outline:3px solid var(--band)}
+body.rapido nav,body.rapido .solo-c,body:not(.rapido) .solo-r{display:none!important}
+.modo{margin-top:12px}#ask{margin-top:12px;display:grid;gap:10px}#ask label{font-size:clamp(26px,6.500vw,40px);font-weight:800;line-height:1.1;color:#111}
+#ask textarea{font:500 19px/1.4 Rubik,system-ui,sans-serif;width:100%;border:3px solid #111;border-radius:18px;padding:14px 16px;background:#fff;color:#111;resize:none;field-sizing:content;min-height:86px;max-height:240px}#ask textarea::placeholder{color:#5f6168}
+#ask .row{flex-wrap:nowrap}#askGo{flex:1;background:#111;color:#fff;font-size:19px;font-weight:700;min-height:54px;border-radius:16px}#askMic{display:flex;align-items:center;gap:8px;min-height:54px;border-radius:16px;background:#fff;font-weight:700}#askMic svg{width:24px;height:24px}#askMic.on{background:#c62828;color:#fff;animation:late 1s infinite}#askTxt{font-weight:500}#askTxt:empty{display:none}
+.ejs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.ejs button{text-align:left;padding:14px 16px}
+.rq{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;padding:14px 0;border-bottom:1.5px solid var(--soft)}.rq>b{overflow-wrap:anywhere}.rq .cs{text-align:right;font-weight:700}.rq .ed{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:end}.rq .ed input{min-width:0}.rq .falta{border-color:#c62828;box-shadow:0 0 0 2px #c6282855}
+.tip{background:var(--soft);border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;animation:entra .45s backwards}.tip p{flex:1 1 220px}.tip .row{gap:6px}.tip button{background:var(--bg)}.tip button.main{background:var(--band)}.tip svg.ico{width:36px;height:36px;padding:3px;vertical-align:middle;margin-right:6px}
+@media(max-width:560px){.rq .ed{grid-template-columns:1fr 1fr}}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.par .tg{margin-top:0;gap:12px;padding-inline:12px}.reg.tk{background:#111;animation-delay:-.4s}@media(max-width:560px){.par .tg b{font-size:17px}.par .tg small{font-size:13px}.par .tg svg{width:28px;height:28px}}
 .reg{background:#23700f;min-height:64px;padding-block:10px;margin-top:10px;animation-delay:-1.2s}.reg b{font-size:clamp(19px,4.500vw,25px)}.reg svg{width:36px;height:36px;animation-delay:-1.2s}.reg::after{animation-delay:1.6s}
 .tg:active{animation:none;transform:scale(.97)}
@@ -82,7 +90,12 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
     <a class="tg reg" href="https://cssb.uy/2Ot4" target="_blank" rel="noopener noreferrer sponsored"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2.500 21a7.500 7.500 0 0 1 12-6M19 14v7M15.500 17.500h7"/></svg><span><b>Registrate en CSSBuy</b><small>Con mi link de invitación</small></span></a>
     <a class="tg reg tk" href="https://www.tiktok.com/@.repsfinder" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path fill="currentColor" d="M9.500 7.500v9l7-4.500z"/></svg><span><b>Seguime en TikTok</b><small>@.repsfinder</small></span></a>
     </div>
-    <div class="top"><h1>Calculadora de pedidos CSSBuy</h1><div class="row" id="swatches" role="group" aria-label="Color de la calculadora"></div></div>
+    <div class="top"><h1>Calculadora de pedidos CSSBuy</h1><div class="row solo-c" id="swatches" role="group" aria-label="Color de la calculadora"></div></div>
+    <div class="modo seg" role="group" aria-label="Modo"><button data-mo="rapido">Rápido</button><button data-mo="completo">Completo</button></div>
+    <form id="ask" class="solo-r" autocomplete="off"><label for="askIn">¿Qué querés traer de China?</label>
+      <textarea id="askIn" rows="2" enterkeyhint="go" aria-describedby="askTxt"></textarea>
+      <div class="row"><button type="submit" id="askGo">Calcular</button><button type="button" id="askMic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictar</span></button></div>
+      <p id="askTxt" role="status"></p></form>
     <div class="hero">
       <div class="money">
         <div>Total del pedido</div>
@@ -90,7 +103,7 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
         <div class="sec" id="tot2"></div>
         <div class="row">
           <div class="seg" role="group" aria-label="Moneda"><button id="curUsd">Dólares</button><button id="curArs">Pesos</button></div>
-          <button id="taxBtn" data-t="aduana">Impuestos</button>
+          <button id="taxBtn" class="solo-c" data-t="aduana">Impuestos</button>
           <button id="undo" disabled>Deshacer</button>
         </div>
       </div>
@@ -142,14 +155,19 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
 .res{font-size:15px}.res b{font-size:18px}
 .per{display:flex;align-items:center;gap:4px;background:var(--c);color:#111;border-radius:12px;padding:0 0 0 6px}.per input{border:0;background:none;width:120px;color:#111}.per button{background:none;color:#111;padding:0 12px}
 </style>
+<section id="rapido" class="gap" aria-label="Pedido rápido">
+  <div id="rqIni"><h2>Escribilo como se lo dirías a un amigo</h2><p style="margin-bottom:12px">Te digo cuánto te sale todo puesto en tu casa, con envío, impuestos y comisiones. Tocá un ejemplo:</p><div class="ejs"><button data-ej="2 remeras a 60 yuanes y unas zapatillas de 150">2 remeras a 60 yuanes y unas zapatillas de 150</button><button data-ej="campera 25 dólares, jean 90 yuanes">campera 25 dólares, jean 90 yuanes</button><button data-ej="3 camisetas de fútbol a 45 yuanes">3 camisetas de fútbol a 45 yuanes</button></div></div>
+  <div id="rqBox"><h2>Tu caja</h2><div id="rqList"></div></div>
+  <div id="rqRes"><h2>En qué se va la plata</h2><div class="bar" id="rqBar"></div><div id="rqPar" style="margin-top:8px"></div></div>
+  <div id="rqAho"><h2>Cómo sacarle más jugo</h2><div class="gap" id="rqTips" style="gap:10px"></div></div>
+</section>
 <section id="productos" class="gap" role="tabpanel" aria-labelledby="tab-productos">
   <form id="cv" class="cv" autocomplete="off"><h2>Pasá tu link a CSSBuy</h2>
     <label for="cvIn">Link de Weidian, 1688 o Taobao</label>
     <input id="cvIn" type="text" inputmode="url" placeholder="Pegá el link acá" aria-describedby="cvTxt">
     <p id="cvTxt" role="status" hidden></p>
     <div class="row" id="cvOk" hidden><a class="go" id="cvGo" target="_blank" rel="noopener noreferrer sponsored">Abrir en CSSBuy</a><button type="button" id="cvCp">Copiar link</button></div>
-    <div class="row" id="cvAd" hidden><select id="cvT" aria-label="Qué producto es" style="flex:1 1 140px;width:auto"></select><button type="button" id="cvAdd" style="flex:1 1 140px;background:var(--bg)">Sumar a mi caja</button></div>
-    <p class="note">El link lleva mi código de invitación: puedo ganar una comisión si comprás.</p></form>
+    <div class="row" id="cvAd" hidden><select id="cvT" aria-label="Qué producto es" style="flex:1 1 140px;width:auto"></select><button type="button" id="cvAdd" style="flex:1 1 140px;background:var(--bg)">Sumar a mi caja</button></div></form>
   <div><h2>Tocá para agregar</h2><div class="pre" id="presets"></div><p class="note" style="margin-top:8px">Cada botón carga un peso estimado. Cuando anotás pesos reales en Seguimiento, el botón pasa a usar tu promedio.</p></div>
   <div class="gap" id="items" style="gap:12px"></div>
   <details id="dsBox"><summary id="dsSum">Lista de deseos</summary><p id="dsTot" style="font-weight:500;margin:10px 0 12px"></p><button class="main" data-nd>+ Agregar deseo</button>
@@ -258,8 +276,8 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
   <h3 style="margin-top:18px">Compartir este pedido</h3><div class="row"><button data-sh="wa">WhatsApp</button><button data-sh="tg">Telegram</button><button data-sh="cp">Copiar link</button><button data-sh="im">Imagen para historias</button></div>
   <p class="note" style="margin-top:8px">El link lleva los productos, precios, pesos y links. No lleva nombres de personas, notas ni ventas.</p>
   <div id="imBox" hidden style="margin-top:14px"><img id="imPv" alt="Imagen del pedido para compartir" style="width:min(100%,260px);border-radius:16px;display:block"><div class="row" style="margin-top:10px"><button class="main" id="imSh">Compartir</button><a class="go" id="imDl" download="mi-pedido.png">Descargar</a><button id="imX">Cerrar</button></div></div></div>
-  <label class="row" style="display:flex;flex-wrap:nowrap;color:var(--ink);font-size:16px"><input type="checkbox" id="vende" style="width:22px;min-height:22px;height:22px;flex:none">Mostrar herramientas para vender (Ventas y reventa)</label>
-  <div><h2>Copia de seguridad</h2><p id="bkInfo" style="margin-bottom:10px;font-weight:500"></p>
+  <label class="row solo-c" style="display:flex;flex-wrap:nowrap;color:var(--ink);font-size:16px"><input type="checkbox" id="vende" style="width:22px;min-height:22px;height:22px;flex:none">Mostrar herramientas para vender (Ventas y reventa)</label>
+  <div class="solo-c"><h2>Copia de seguridad</h2><p id="bkInfo" style="margin-bottom:10px;font-weight:500"></p>
     <div class="row"><button class="main" id="bkCopy">Copiar todos mis datos</button><button id="bkLoad">Restaurar</button></div>
     <label style="margin-top:12px">Código de la copia<textarea id="bkTxt" rows="4" spellcheck="false" autocomplete="off" placeholder="Para restaurar, pegá acá el texto de tu copia" style="font:14px/1.4 monospace;width:100%;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px"></textarea></label>
     <p class="note" style="margin-top:8px">Guardá ese texto en tus notas o mandátelo por WhatsApp. Incluye pedidos, ventas, compradores y deseos, así que no lo compartas. Al restaurar se reemplaza lo que tenés cargado.</p></div>
@@ -364,7 +382,7 @@ function compute(){
   const grand=sumV+net+taxes;
   calc={rows,grand,dolar,v:sumV,w:sumW};
   // encabezado
-  $('tot').textContent=m(grand);
+  sube.k++;$('tot').textContent=m(grand);
   $('tot2').textContent=dolar?(inArs()?usd(grand):ars(grand*dolar)):'Cargá el dólar para verlo en pesos';
   $('curUsd').setAttribute('aria-pressed',!inArs());$('curArs').setAttribute('aria-pressed',inArs());
   const cnt=sum('qty');$('boxKg').textContent=gr(g0);$('boxN').textContent=cnt?cnt+(cnt===1?' producto':' productos'):'vacía';
@@ -392,10 +410,11 @@ function compute(){
   const w=[];if(fob>3000)w.push('Superás el tope de USD 3.000 por envío.');if(s.useFranq&&exc>0)w.push(`Te pasás de la franquicia por ${usd(exc)}: ese excedente paga derechos y tasa.`);
   rows.forEach(r=>{if(r.qty>3)w.push(`${lab(r.it)}: más de 3 iguales supera el máximo de ARCA para uso personal.`)});$('warns').textContent=w.join(' ');
   // cada producto
+  rows.forEach(r=>{const e=$('rr-'+r.it.id);if(e)e.textContent=n(r.it.price)?m(r.total):'Falta el precio'});
   rows.forEach(r=>{const e=$('res-'+r.it.id);if(e)e.innerHTML=`<b>${m(r.total)}</b> puesto en casa${r.qty>1?`, ${m(r.total/r.qty)} cada uno`:''}${n(r.it.real)?`<br><span class="note">Con peso real: ${gr(n(r.it.real))} c/u</span>`:''}<br><span class="note">Producto ${m(r.value)} + envío ${m(r.flete)} + aduana ${m(r.tax)}${r.rec>0?` + recargos ${m(r.rec)}`:''}</span>`});
   // resultado
   const parts=[['Productos y envío interno',sumV,'#8fd3ff'],['Envío internacional',net,'#ffb27a'],...TX.map((t,i)=>[nm(t[0]),amt[t[0]],['#ffd0b0','#b4e89c','#7fd8c8','#a9c4ff','#ffd24a','#ffe27a','#f9b3da','#ff9d9d','#cbbdff'][i],t[0]]),...xs.map((o,i)=>[o.x.name||'Otro impuesto',o.v,['#d5d5da','#e6c79c'][i%2],'x'+o.x.id])].filter(p=>p[1]>0);
-  calc.parts=parts;calc.g=g0;
+  calc.parts=parts;calc.g=g0;calc.net=net;calc.pays=cmp;rapidoCuenta();
   $('stack').innerHTML=parts.map(p=>`<i style="width:${p[1]/grand*100}%;background:${p[2]};opacity:${hi&&hi!==(p[3]||p[0])?.25:1}"></i>`).join('');
   $('brk').innerHTML=parts.map(p=>`<button data-h="${p[3]||p[0]}" aria-pressed="${hi===(p[3]||p[0])}"><i style="background:${p[2]}"></i><span>${esc(p[0])}${hi===(p[3]||p[0])?`: ${Math.round(p[1]/grand*100)}% del total`:''}</span><b>${m(p[1])}</b></button>`).join('')||'<p class="note">Agregá un producto para ver el desglose.</p>';
   $('split').innerHTML=st.persons.map(p=>{const its=rows.filter(r=>r.it.person===p.id),t=its.reduce((a,r)=>a+r.total,0);return`<div class="pc" style="--c:${pcol(p.id)}">${esc(p.name||'Sin nombre')}<strong>${m(t)}</strong>${dolar?(inArs()?usd(t):ars(t*dolar)):''}<ul>${its.map(r=>`<li>${esc(lab(r.it))}${r.qty>1?' x'+r.qty:''}: ${m(r.total)}</li>`).join('')||'<li>Sin productos</li>'}</ul></div>`}).join('');
@@ -513,13 +532,13 @@ $('cvIn').oninput=()=>{const t=$('cvIn').value.trim(),x=t&&leeLink(t),e=$('cvTxt
   else if(t)e.textContent=/youshop10|qr\.1688|tb\.cn|m\.1688\.com\/[a-z]|v\.weidian/i.test(t)?'Es un link corto. Abrilo en el navegador, esperá que cargue el producto y copiá el link largo de arriba.':'No encontré un producto en ese link. Tiene que ser de un producto de Weidian, 1688 o Taobao, no de la tienda.'};
 $('cv').onsubmit=e=>{e.preventDefault();if(!$('cvOk').hidden)$('cvGo').click()};
 $('cvCp').onclick=async()=>{try{await navigator.clipboard.writeText($('cvGo').href);toast('Link copiado.')}catch(e){$('cvIn').value=$('cvGo').href;$('cvIn').select();toast('Mantené apretado el link para copiarlo.')}};
-let boxSig='';
+let boxSig='';const nuevos=new Set;
 function drawBox(rows){
   const all=rows.flatMap(r=>Array(Math.min(12,Math.floor(r.qty))).fill(r.it)).slice(0,12);
   const col=i=>st.persons.length>1?pcol(i.person):T[typ(i)][3];const sig=all.map(i=>i.id+typ(i)+col(i)).join();if(sig===boxSig)return;boxSig=sig;
   const N=all.length,front=Math.min(N,6);
   $('boxItems').innerHTML=all.map((it,i)=>{const back=i>=6,c=back?N-6:front,j=back?i-6:i,x=180+(j-(c-1)/2)*(c>4?37:46)-32,y=back?24:74+(j%2)*8;
-    return{back,h:`<g transform="translate(${x} ${y}) rotate(${(i*37%21)-10} 32 32) scale(1.4)"><g class="${it.id===fresh?'drop':''}"><g class="bob" style="animation-delay:-${i*.4}s" color="${col(it)}">${T[typ(it)][2]}</g></g></g>`}}).sort((a,b)=>b.back-a.back).map(o=>o.h).join('');if(fresh!=null){const b=$('box');b.classList.remove('hit');b.getBoundingClientRect();b.classList.add('hit')}fresh=null;
+    return{back,h:`<g transform="translate(${x} ${y}) rotate(${(i*37%21)-10} 32 32) scale(1.4)"><g class="${it.id===fresh||nuevos.has(it.id)?'drop':''}" style="animation-delay:${nuevos.has(it.id)?.1+i*.09:.38}s"><g class="bob" style="animation-delay:-${i*.4}s" color="${col(it)}">${T[typ(it)][2]}</g></g></g>`}}).sort((a,b)=>b.back-a.back).map(o=>o.h).join('');if(fresh!=null||nuevos.size){const b=$('box');nuevos.clear();b.classList.remove('hit');b.getBoundingClientRect();b.classList.add('hit')}fresh=null;
 }
 const num=(it,f,l,ph)=>`<label>${l}<input id="i-${it.id}-${f}" type="number" inputmode="decimal" min="0" step="any" data-id="${it.id}" data-f="${f}" value="${esc(it[f])}" placeholder="${ph}"></label>`;
 function render(){
@@ -527,7 +546,7 @@ function render(){
   $('swatches').innerHTML=BANDS.map((b,i)=>`<button class="sw" data-b="${i}" aria-pressed="${i===st.ui.band}" aria-label="${b[0]}" title="${b[0]}" style="background:${b[1]}"></button>`).join('');
   const vd=vende();$('vende').checked=vd;$('tab-ventas').hidden=$('revBox').hidden=!vd;if(!$('tab-'+st.ui.tab)||st.ui.tab==='ventas'&&!vd)st.ui.tab='productos';
   $('dsSum').textContent=`Lista de deseos (${st.deseos.length})`;
-  document.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.t===st.ui.tab;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on});
+  document.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.t===st.ui.tab;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on||modo==='rapido'});rapido();
   const tr=(k,on,name,mid,del)=>`<div class="tx" id="tr-${k}"><input type="checkbox" id="tc-${k}" data-on="${k}" ${on?'checked':''} aria-label="Contar ${esc(name)}"><input class="nm" id="tn-${k}" data-nm="${k}" value="${esc(name)}" aria-label="Nombre del impuesto" placeholder="Nombre">${mid}<b id="ta-${k}"></b>${del}</div>`;
   $('taxList').innerHTML=TX.map(t=>tr(t[0],!st.off[t[0]],nm(t[0]),`<input class="v" id="s-${t[0]}" data-s="${t[0]}" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Valor"><span class="u note">${t[2]}</span>`,'')).join('')
     +st.extra.map(x=>tr('x'+x.id,!x.off,x.name,`<input class="v" id="tv-${x.id}" data-xv="${x.id}" value="${esc(x.val)}" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Valor"><select class="u" id="tu-${x.id}" data-xu="${x.id}" aria-label="Cómo se calcula">${UN.map(u=>`<option value="${u[0]}" ${u[0]===x.type?'selected':''}>${u[1]}</option>`).join('')}</select>`,`<button data-dx="${x.id}" aria-label="Borrar impuesto">×</button>`)).join('');
@@ -568,6 +587,108 @@ const traeCot=async todo=>{if(cotE==='...')return;cotE='...';$('cotBt').disabled
   if(todo)toast(a||b?'Precios actualizados.':'No pude traer los precios. Probá de nuevo.')};
 $('cotBt').onclick=()=>traeCot(1);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(cot.t||0)>6e5)traeCot()});
+// Entiende un pedido escrito o dictado en castellano. No usa internet: todo pasa en el navegador.
+const NUMP={un:1,una:1,uno:1,unos:1,unas:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,docena:12};
+const PRODS=[['manga','(?:remeras?|camisetas?)?\\s*(?:de\\s+)?mangas?\\s+largas?'],['remera','remer(?:a|as|on|ones)|camisetas?|musculosas?|playeras?|chombas?|camisas?'],['campera','camperas?|buzos?|hoodies?|puffers?|sweaters?|sueters?|pulover(?:es)?|chaquetas?|rompevientos?'],['jean','jeans?|pantalon(?:es)?|joggers?|joggings?|babuchas?|calzas?'],['short','shorts?|bermudas?|mallas?'],['zapas','zapas?|zapatillas?|sneakers?|tenis|botas?|botines|ojotas|crocs|pantuflas?|zapatos?'],['reloj','reloj(?:es)?'],['gorra','gorr(?:a|as|o|os)|pilusos?'],['bolso','bolsos?|mochilas?|carteras?|rinoneras?|morral(?:es)?'],
+  ['otro','perfumes?|colonias?',450],['otro','medias?',60],['otro','cintos?|cinturon(?:es)?',200],['otro','anteojos|lentes|gafas',80],['otro','billeteras?',150],['otro','llaveros?',50],['otro','auriculares|airpods',250],['otro','boxers?',70],['otro','collar(?:es)?|cadenas?|cadenitas?|pulseras?|anillos?',40],['otro','fundas?',50]].map(p=>[p[0],new RegExp('(?<![a-z0-9])(?:'+p[1]+')(?![a-z0-9])','g'),p[2]]);
+const COMUN=/^(remeras?|remerones|zapas?|zapatillas?|camperas?|jeans?|shorts?|reloj(es)?|gorras?|bolsos?)$/;
+const sinT=t=>[...t].map(c=>{const d=c.normalize('NFD')[0].toLowerCase();return d.length===c.length?d:c}).join('');
+const cifra=x=>parseFloat(/^\d{1,3}(\.\d{3})+$/.test(x)?x.replace(/\./g,''):x.replace(',','.'));
+function leeTexto(txt,dolar){
+  const urls=[],R={items:[],quita:[],vaciar:false,tope:0,no:[]};
+  const t=txt.replace(/https?:\/\/\S+/gi,u=>{urls.push(u);return` §${urls.length-1}§ `}).normalize('NFC');
+  const cl=t.split(/\n|;|\+|,(?!\d)|\.(?!\d)|\s+(?:y|e|más|mas|tambien|también)\s+/i).map(c=>c.trim()).filter(Boolean);
+  const nums=(z,desde=0)=>[...z.matchAll(/(u\$s|us\$|usd|¥|\$)?\s*(?<![\d.,a-z§])(\d+(?:[.,]\d+)*)\s*(mil(?![a-z])|k(?![a-z]))?\s*(yuanes|yuan|rmb|cny|¥|usdt|usd|dolares|dolar|us\$|u\$s|pesos|ars|mangos|lucas?|kilos?|kgs?|gramos?|grs?|g)?(?![a-z0-9§])/g)].map(m=>{
+    const pre=z.slice(0,m.index),u=(m[4]||'')+(m[1]||''),x=cifra(m[2])*(m[3]?1000:1),o={i:m.index+desde,f:m.index+desde+m[0].length,x};
+    if(/^(kilo|kg)/.test(m[4]||''))o.g=x*1000;else if(/^g/.test(m[4]||''))o.g=x;
+    else if(/yuan|rmb|cny|¥/.test(u))o.c='cny';else if(/luca/.test(u)){o.c='ars';o.x=x*1000}else if(/pesos|ars|mangos/.test(u)||m[3]&&!/usd|dolar|\$/.test(u))o.c='ars';else if(/usd|dolar|us\$|u\$s/.test(u))o.c='usd';else if(u==='$')o.c=x>=1000?'ars':'usd';
+    const p=pre.match(/(?:^|\s)(a|por|de|en|sale|salen|cuesta|cuestan|vale|valen|total|son|=|:|talles?|tallas?|numero|nro|x)\s*$/);if(p){o.p=p[1];if(!/^(talle|talla|numero|nro)/.test(p[1]))o.i-=p[0].length}
+    if(/(^|\s)(talles?|tallas?|numero|nro)\s*$/.test(pre))o.talle=1;return o});
+  const poneP=(it,o)=>{if(o.c==='ars'){if(!dolar)return;it.price=+(o.x/dolar).toFixed(2);it.cur='usd'}else{it.price=o.x;it.cur=o.c||'cny'}};
+  let ult=null;
+  for(const c of cl){
+    const z=sinT(c),lk=[...z.matchAll(/§(\d+)§/g)].map(m=>urls[m[1]]);
+    const H=[];for(const[ty,re,w]of PRODS)for(const m of z.matchAll(re)){const i=m.index+(m[0].length-m[0].trimStart().length),f=m.index+m[0].length;if(!H.some(h=>i<h.f&&f>h.i))H.push({ty,w,i,f})}
+    H.sort((a,b)=>a.i-b.i);
+    if(/^(?:no\s+quiero|saca\w*|quita\w*|borra\w*|elimina\w*)(?![a-z])/.test(z)){if(/tod[oa]/.test(z))R.vaciar=true;else if(H.length)R.quita.push(...H.map(h=>h.ty));else R.no.push(c);continue}
+    const N=nums(z);
+    if(!H.length&&/(tengo|presupuesto|gastar|hasta|maximo)/.test(z)&&N.some(o=>!o.g)){const o=N.find(o=>!o.g);R.tope=Math.round(o.c==='usd'?o.x*dolar:o.x);continue}
+    if(!H.length){
+      const pal=z.replace(/§\d+§/g,'').replace(/[^a-z\s]/g,' ').split(/\s+/).filter(p=>p.length>2&&!/^(cada|una|uno|yuanes|yuan|dolares|dolar|pesos|gramos|kilos?|usd|usdt|rmb|por|sale|salen|cuesta|cuestan|con|para|envio|total|son|hola|quiero|comprar|traer|lucas?|mil|mangos|ars|cny|grs?|kgs?)$/.test(p));
+      const pr=N.find(o=>!o.g&&!o.talle),gr=N.find(o=>o.g);
+      if(ult&&!pal.length){if(pr&&ult.price==='')poneP(ult,pr);if(gr)ult.weight=gr.g;if(lk[0]&&!ult.link)ult.link=lk[0];if(!pr&&!gr&&!lk[0])R.no.push(c);continue}
+      if(ult&&ult.price===''&&pal.length&&pal.every(p=>/^(negr|blanc|roj|azul|verde|gris|rosa|amarill|marron|beige|celeste|violeta|bord)/.test(p))){ult.name=((ult.name||T[ult.type][0])+' y '+c.replace(/\s+(a|por|de)?\s*[\d¥$].*$/,'')).slice(0,60);if(pr)poneP(ult,pr);if(gr)ult.weight=gr.g;continue}
+      if(ult&&pal.length&&!pr&&!lk[0]&&pal.length<=2&&!N.length){ult.name=((ult.name||'')+(ult.name?' y ':'')+c).slice(0,60);continue}
+      if(!pal.length&&!lk[0]||pal.length&&!pr&&!lk[0]){R.no.push(c);continue}
+      H.push({ty:'otro',i:0,f:0,libre:1});
+    }
+    let fin=0;
+    H.forEach((h,k)=>{
+      const it={type:h.ty,name:'',qty:1,price:'',cur:'cny',weight:h.w||'',link:k===0&&lk[0]||''},ant=z.slice(fin,h.i);
+      if(!h.libre){const q=ant.match(/(?:^|\s)(\d{1,3}|[a-z]+)\s+(?:pares?\s+(?:de\s+)?|de\s+)?$/)||ant.match(/^(\d{1,3}|[a-z]+)\s+(?:pares?\s+(?:de\s+)?)$/);if(q){const v=/^\d/.test(q[1])?+q[1]:NUMP[q[1]];if(v&&(k===0||H[k-1].ok||nums(ant).length>1))it.qty=v}}
+      const sig=H[k+1];let lim=z.length;
+      if(sig){lim=sig.i;const q=z.slice(h.f,sig.i).match(/(?:^|\s)(\d{1,3}|[a-z]+)\s+(?:pares?\s+(?:de\s+)?|de\s+)?$/);if(q&&(/^\d/.test(q[1])||NUMP[q[1]])){const cola=h.f+q.index,hay=nums(z.slice(h.f,cola)).some(o=>!o.g&&!o.talle);if(hay||NUMP[q[1]])lim=cola}}
+      const seg=z.slice(h.f,lim),C=nums(seg,h.f),xq=seg.match(/(?:^|\s)x\s?(\d{1,3})(?!\d)/);if(xq)it.qty=+xq[1];
+      if(h.libre){const q=z.match(/^(\d{1,2})\s+(?!yuan|dolar|usd|pesos)[a-z]/)||(m=>m&&NUMP[m[1]]?[0,NUMP[m[1]]]:null)(z.match(/^([a-z]+)\s/));if(q&&C.length>(/^\d/.test(z)?1:0))it.qty=+q[1]}
+      const V=C.filter(o=>!o.g&&!o.talle&&!(o.p==='x')&&!(h.libre&&o.i===0&&C.length>1)),pr=V.find(o=>o.c)||V.find(o=>o.p&&o.p!=='de'&&!(o.x>=1950&&o.x<=2035))||V.filter(o=>o.p&&!(o.x>=1950&&o.x<=2035)).pop()||V.filter(o=>!(o.x>=1950&&o.x<=2035)).pop(),gr=C.find(o=>o.g);
+      if(pr){poneP(it,pr);h.ok=1;if(/en\s+total/.test(seg)&&it.qty>1&&it.price!=='')it.price=+(it.price/it.qty).toFixed(2)}if(gr)it.weight=gr.g;
+      let nm='';const cor=[pr,gr].filter(Boolean).sort((a,b)=>a.i-b.i);let p=h.i;for(const o of cor){if(o.i>p)nm+=c.slice(p,o.i)+' ';p=Math.max(p,o.f)}nm+=c.slice(p,lim);
+      nm=nm.replace(/§\d+§/g,' ').replace(/(^|\s)x\s?\d{1,3}(?!\d)/gi,' ').replace(/(^|\s)(c\/u|cada un[oa]|en total|yuanes|dólares|dolares|pesos)(?=\s|$)/gi,' ').replace(/\s+/g,' ').trim().replace(/^(quiero|traer|comprar|un|una|unos|unas|el|la|los|las|\d{1,2})\s+/i,'').replace(/(\s+(de|a|por|en|que|sale|salen|con|cuesta|cuestan|vale|valen|cada))+$/i,'').replace(/[,.:=\-\s]+$/,'');
+      if(COMUN.test(sinT(nm)))nm='';else if(h.ty==='manga'&&/^(remeras? |camisetas? )?(de )?mangas? largas?$/.test(sinT(nm)))nm='';it.name=(nm?nm[0].toUpperCase()+nm.slice(1):'').slice(0,60);
+      if(h.libre&&!it.name&&!it.link)return R.no.push(c);
+      fin=lim;R.items.push(it);ult=it});
+  }
+  return R}
+
+const MK='cssbuy-calc-modo';let modo=read(MK)==='completo'?'completo':'rapido',rqT;
+const ponModo=k=>{modo=k;write(MK,k);render()};
+const con=(p,f)=>{const o=st.s;st.s={...o,...p};try{return f()}finally{st.s=o}};
+const LLEGA={sal:'20 a 60 días',ems:'12 a 30 días',eems:'10 a 30 días'};
+function rapido(){
+  document.body.classList.toggle('rapido',modo==='rapido');document.querySelectorAll('[data-mo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mo===modo));
+  $('rapido').hidden=modo!=='rapido';if(modo!=='rapido')return;
+  const hay=st.items.length>0;$('rqIni').hidden=hay;['rqBox','rqRes','rqAho'].forEach(i=>$(i).hidden=!hay);
+  $('rqList').innerHTML=st.items.map(it=>`<div class="rq">${svg(typ(it),'ico')}<b>${esc(lab(it))}</b><span class="cs" id="rr-${it.id}"></span><div class="ed"><label>Precio c/u (${it.cur==='usd'?'US$':'¥'})<input id="r-${it.id}-p" class="${n(it.price)?'':'falta'}" type="number" inputmode="decimal" min="0" step="any" data-id="${it.id}" data-f="price" value="${esc(it.price)}"></label><label>Peso c/u (g)<input id="r-${it.id}-w" class="${W(it)?'':'falta'}" type="number" inputmode="decimal" min="0" step="any" data-id="${it.id}" data-f="weight" value="${esc(it.weight)}"></label><span class="step"><button data-q="-1" data-id="${it.id}" aria-label="Uno menos">−</button><b style="min-width:30px;text-align:center;align-self:center">${n(it.qty)}</b><button data-q="1" data-id="${it.id}" aria-label="Uno más">+</button></span><button data-del="${it.id}">Quitar</button></div></div>`).join('');
+}
+// Se llama en cada cuenta: reparte la plata en tres y busca cómo pagar menos
+function rapidoCuenta(){
+  if(modo!=='rapido'||!st.items.length)return;const G=calc.grand||1,rec=calc.parts.filter(p=>['serv','percep','comis','comisF','red'].includes(p[3])||String(p[3]).startsWith('x')).reduce((a,p)=>a+p[1],0),P=[['Productos',calc.v,'#8fd3ff'],[`Envío (${kname('lines',st.s.linea)}${LLEGA[st.s.linea]?', '+LLEGA[st.s.linea]:''})`,calc.net,'#ffb27a'],['Impuestos de aduana',G-calc.v-calc.net-rec,'#b4e89c'],[`Comisiones y pago con ${kname('pay',st.s.pago)}`,rec,'#ffe27a']];
+  $('rqBar').innerHTML=P.map(p=>`<i style="width:${Math.max(0,p[1]/G*100)}%;background:${p[2]}"></i>`).join('');
+  $('rqPar').innerHTML=P.map(p=>`<div class="sale"><span><i style="display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:8px;background:${p[2]}"></i>${esc(p[0])}</span><b>${m(p[1])}</b></div>`).join('');
+  clearTimeout(rqT);rqT=setTimeout(consejos,180);
+}
+function consejos(){
+  if(modo!=='rapido'||!calc)return;const s=st.s,D=n(s.dolar),H=[],falta=st.items.some(i=>!n(i.price)||!W(i)),tip=(t,b)=>H.push(`<div class="tip" style="animation-delay:${H.length*.08}s"><p>${t}</p>${b}</div>`);
+  if(falta){$('rqTips').innerHTML='<p class="note">Completá los precios y pesos marcados en rojo, y te digo cómo pagar menos.</p>';return}
+  const w=calc.w,v=calc.v;
+  const ln=Object.keys(st.lines).filter(k=>!act('lines',k)&&AC[k]?.marca&&!noLleva(k).length&&n(vals('lines',k).firstKg)).map(k=>{const L=vals('lines',k);return[k,con(Object.fromEntries(KD.lines[1].map(f=>[f,L[f]])),()=>cuesta(v,w))]}).sort((a,b)=>a[1]-b[1])[0];
+  if(ln&&calc.grand-ln[1]>1)tip(`<b>Ahorrás ${m(calc.grand-ln[1])}</b> mandándolo por ${esc(kname('lines',ln[0]))}.${LLEGA[ln[0]]?` Tarda ${LLEGA[ln[0]]}.`:''}`,`<button class="main" data-sw="lines:${ln[0]}">Cambiar envío</button>`);
+  const pg=calc.pays||[],yo=pg.find(p=>p[0]===s.pago);if(yo&&pg[0]&&pg[0][0]!==s.pago&&yo[1]-pg[0][1]>D)tip(`<b>Ahorrás ${ars(yo[1]-pg[0][1])}</b> pagando con ${esc(kname('pay',pg[0][0]))}.`,`<button class="main" data-sw="pay:${pg[0][0]}">Cambiar pago</button>`);
+  const R=plan().res,b=R.reduce((a,x)=>!a||x.bad<a.bad||x.bad===a.bad&&x.cost<a.cost-.005?x:a,null);
+  if(b&&b.k>1&&(R[0].bad||R[0].cost-b.cost>1))tip(R[0].bad?`En un solo envío te pasás del tope. Conviene dividirlo en ${b.k}.`:`<b>Ahorrás ${m(R[0].cost-b.cost)}</b> dividiéndolo en ${b.k} envíos.`,'<button class="main" data-t="dividir">Ver cómo dividirlo</button>');
+  const kg=calc.g/1000,fw=n(s.firstW)||1,u=n(s.addUnit)||1,left=(fw+(kg<=fw?0:Math.ceil((kg-fw)/u-1e-9)*u))*1000-calc.g;
+  const en=Object.keys(T).filter(k=>est(k)&&est(k)<=left&&!(AC[s.linea]?.no||[]).includes(k)).sort((a,b)=>est(b)-est(a)).slice(0,3);
+  if(left>=100&&en.length&&!vol(s))tip(`Te entran <b>${gr(left)} más sin pagar más envío</b>. Por ejemplo:`,`<div class="row">${en.map(k=>`<button data-add="${k}">${svg(k,'ico')}${T[k][0]}</button>`).join('')}</div>`);
+  const uno=st.items.length===1&&n(st.items[0].qty)===1,l=con({},()=>cuesta(v*2,w*2));if(uno&&l<calc.grand*1.8)tip(`Si traés dos en vez de uno, cada uno baja de ${m(calc.grand)} a <b>${m(l/2)}</b>, porque comparten el envío.`,`<button class="main" data-q="1" data-id="${st.items[0].id}">Que sean dos</button>`);
+  $('rqTips').innerHTML=H.join('')||'<p>Con lo que tenés cargado, ya es la forma más barata.</p>';
+}
+const sube=(a,b)=>{const e=$('tot');if(matchMedia('(prefers-reduced-motion:reduce)').matches||a===b)return;const t0=performance.now(),k=++sube.k,f=t=>{if(k!==sube.k)return;const x=Math.min(1,(t-t0)/900),y=1-(1-x)**3;e.textContent=m(a+(b-a)*y);if(x<1)requestAnimationFrame(f);else e.textContent=m(calc.grand)};requestAnimationFrame(f)};sube.k=0;
+const dice=i=>{const q=n(i.qty),t=typ(i),l=lab(i).toLowerCase();return i.name||t==='otro'?q+' '+l:t==='zapas'?q+(q===1?' par':' pares')+' de zapatillas':q+' '+(q===1?l:t==='reloj'?'relojes':t==='jean'||t==='short'||/[aeo]$/.test(l)?t==='manga'?'remeras manga larga':l+'s':l)};
+const preguntar=txt=>{
+  const R=leeTexto(txt,n(st.s.dolar)),A=$('askTxt'),antes=calc?calc.grand:0;
+  if(!R.items.length&&!R.quita.length&&!R.vaciar&&!R.tope){A.textContent='No lo entendí. Probá así: «2 remeras a 60 yuanes y un jean de 90».';return false}
+  const ids=[];
+  change(()=>{if(R.vaciar)st.items=[];R.quita.forEach(q=>{let i=st.items.map(typ).lastIndexOf(q);if(i>=0)st.items.splice(i,1)});if(R.tope)st.s.tope=R.tope;
+    R.items.forEach(i=>{const l=i.link&&leeLink(i.link),id=st.nextId++;ids.push(id);nuevos.add(id);st.items.push({id,type:i.type,name:i.name,qty:i.qty,price:i.price,weight:i.weight||est(i.type)||'',ship:'',cur:i.cur,person:st.persons[0].id,link:l?cssLink(l):i.link})})});
+  const N=st.items.filter(i=>ids.includes(i.id)),sp=N.filter(i=>!n(i.price)).length,sw=N.filter(i=>!W(i)).length;
+  A.textContent=[N.length?`Anoté ${N.map(i=>`${dice(i)}${n(i.price)?` a ${i.cur==='usd'?usd(n(i.price)):'¥ '+n(i.price).toLocaleString('es-AR')}`:''}`).join(', ')}.`:'',sp?`Falta ${sp===1?'un precio':sp+' precios'}: completalo abajo.`:'',sw?'Falta el peso de algo.':N.length?'El peso es estimado.':'',R.quita.length||R.vaciar?'Lo saqué de la caja.':'',R.tope?`Presupuesto: ${ars(R.tope)}. ${n(st.s.dolar)&&st.items.length?calc.grand*n(st.s.dolar)<=R.tope?`Te sobran ${ars(R.tope-calc.grand*n(st.s.dolar))}.`:`Te pasás por ${ars(calc.grand*n(st.s.dolar)-R.tope)}.`:''}`:'',R.no.length?`No entendí «${R.no.join('», «').slice(0,80)}».`:''].filter(Boolean).join(' ');
+  sube(antes,calc.grand);$('tot').scrollIntoView({block:'center',behavior:'smooth'});return true};
+$('ask').onsubmit=e=>{e.preventDefault();const t=$('askIn').value.trim();if(!t)return $('askIn').focus();if(preguntar(t)){$('askIn').value='';$('askIn').blur()}};
+$('askIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('ask').requestSubmit()}};
+{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('askMic');let r=null;if(SR){b.hidden=false;b.onclick=()=>{if(r)return r.stop();let ok=false;r=new SR;r.lang='es-AR';r.interimResults=true;b.classList.add('on');b.lastElementChild.textContent='Escuchando';
+  r.onresult=e=>{ok=true;$('askIn').value=[...e.results].map(x=>x[0].transcript).join(' ')};r.onerror=e=>{if(e.error!=='aborted'&&e.error!=='no-speech')toast('No pude usar el micrófono. Fijate el permiso del navegador.')};
+  r.onend=()=>{r=null;b.classList.remove('on');b.lastElementChild.textContent='Dictar';if(ok)$('ask').requestSubmit()};try{r.start()}catch(x){r.onend()}}}}
+{const E=['2 remeras a 60 yuanes y un jean de 90','zapatillas 150 yuanes, buzo 25 dólares','tengo 200 mil pesos','una mochila de 80 y dos gorras a 15','o pegá un link de Weidian o 1688'],a=$('askIn');let i=0,j=0;a.placeholder=E[0];if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(document.hidden||modo!=='rapido'||a.value||document.activeElement===a)return;j++;if(j>E[i].length+28){j=0;i=(i+1)%E.length}a.placeholder=E[i].slice(0,Math.max(1,j))},60)}
 const SITIO='https://calebsinho.github.io/calculadora-cssbuy/', VK='cssbuy-calc-vende';
 const vende=()=>{const v=read(VK);return v==null?st.ventas.length>0:!!v};
 $('vende').onchange=e=>{write(VK,e.target.checked?1:0);render()};
@@ -596,7 +717,7 @@ const leePed=h=>{try{const t=h.match(/^#p=([\w-]{4,60000})$/)[1],d=JSON.parse(ne
   const I=d[1].slice(0,100).filter(Array.isArray).map(a=>({type:T_ok(a[0]),name:String(a[1]||'').slice(0,80),qty:Math.max(1,Math.min(999,Math.floor(n(a[2])))),price:n(a[3])||'',weight:n(a[4])||'',ship:n(a[5])||'',cur:a[6]===1?'usd':'cny',link:/^https?:\/\//i.test(a[7])?String(a[7]).slice(0,600):''}));return I.length?{name:String(d[0]||'').slice(0,60),items:I}:null}catch(e){return null}};
 let rec=null;
 const verRec=()=>{if(!location.hash.startsWith('#p='))return;rec=leePed(location.hash);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-  $('shBox').hidden=false;const q=rec?rec.items.reduce((a,i)=>a+i.qty,0):0;
+  $('shBox').hidden=false;setTimeout(()=>$('shBox').scrollIntoView({block:'center',behavior:'smooth'}),400);const q=rec?rec.items.reduce((a,i)=>a+i.qty,0):0;
   $('shBox').innerHTML=rec?`<b style="font-size:18px">Te compartieron ${rec.name?`«${esc(rec.name)}»`:'un pedido'}: ${q} ${q===1?'producto':'productos'}</b><p class="note">${rec.items.slice(0,6).map(i=>esc(i.name||T[i.type][0])+(i.qty>1?' x'+i.qty:'')).join(', ')}${rec.items.length>6?' y más':''}.${st.items.length?' Lo que tenés ahora queda guardado en Historial.':''}</p><div class="row"><button class="main" data-rc="1">Abrir pedido</button><button data-rc="0">No, gracias</button></div>`:'<b>Ese link de pedido está incompleto. Pedí que te lo manden de nuevo.</b><div class="row"><button data-rc="0">Cerrar</button></div>'};
 const abreRec=si=>{$('shBox').hidden=true;if(!si||!rec)return;const R=rec;rec=null;if(resguardar()===false)return toast('Este navegador no dejó guardar lo que tenías, así que no lo cambié.');
   change(()=>{nuevoPed();const p=st.persons[0].id;st.items=R.items.map(i=>({...i,id:st.nextId++,person:p}));st.ui.tab='productos'});lastO=st.oid;$('ordName').value=R.name;toast('Pedido abierto. El total usa los precios de hoy.')};
@@ -694,8 +815,10 @@ document.addEventListener('click',e=>{
   else if('rt'in d){change(()=>{TX.forEach(t=>st.s[t[0]]=DEF.s[t[0]]??'');if(DEF.pay[st.s.pago])['percep','comis','comisF','red','redP'].forEach(k=>st.s[k]=DEF.pay[st.s.pago][k]??'');st.off={};st.names={}});toast('Valores originales. Los que agregaste vos siguen.')}
   else if(d.cup)change(()=>{st.s.couponType='pct';st.s.couponVal=+d.cup||''});
   else if(d.b){st.ui.band=+d.b;save();render()}
-  else if(d.t){st.ui.tab=d.t;save();render();const t=$('tab-'+d.t),p=t.parentNode;p.scrollLeft=t.offsetLeft-p.offsetLeft-60}
+  else if(d.t){if(modo!=='completo'){modo='completo';write(MK,modo);if(d.t!=='rapido')toast('Pasaste al modo Completo. Arriba podés volver al Rápido.')}st.ui.tab=d.t;save();render();const t=$('tab-'+d.t),p=t.parentNode;p.scrollLeft=t.offsetLeft-p.offsetLeft-60}
   else if(d.h){hi=hi===d.h?null:d.h;compute()}
+  else if(d.mo)ponModo(d.mo);
+  else if(d.ej){$('askIn').value='';preguntar(d.ej)}
   else if(d.sh)compartir(d.sh);
   else if(d.rc)abreRec(+d.rc);
   else if(d.ver){verO=verO==d.ver?null:+d.ver;historial()}
