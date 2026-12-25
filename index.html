@@ -68,6 +68,7 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
 .tg b{display:block;font-size:clamp(21px,5vw,30px);font-weight:800}.tg small{font-size:15px}.tg svg{width:44px;height:44px;flex:none;animation:vuela 2.4s ease-in-out infinite}
 .tg::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:translateX(-120%);animation:brillo 3.2s ease-in-out infinite}
 .cv{background:var(--soft);border-radius:18px;padding:16px;display:grid;gap:10px}.cv h2{margin:0}.cv .go{flex:1 1 180px;background:#23700f;color:#fff;animation:late 1.6s ease-in-out infinite}.cv #cvCp{background:var(--bg)}
+.ord .cab{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ord .cab b{font-size:18px;overflow-wrap:anywhere}.ord .tt{text-align:right;flex:none}.ord ul{list-style:none;margin:0;padding:0}.ord li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1.5px solid var(--bg)}.ord li>span{flex:1;min-width:0;overflow-wrap:anywhere}.ord li a{color:inherit}.ord h3{margin:6px 0 0}.ord .fila{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.ord.act{outline:3px solid var(--band)}
 .reg{background:#23700f;min-height:64px;padding-block:10px;margin-top:10px;animation-delay:-1.2s}.reg b{font-size:clamp(19px,4.500vw,25px)}.reg svg{width:36px;height:36px;animation-delay:-1.2s}.reg::after{animation-delay:1.6s}
 .tg:active{animation:none;transform:scale(.97)}
 @keyframes late{50%{transform:scale(1.018)}}@keyframes vuela{50%{transform:translate(5px,-5px) rotate(-8deg)}}@keyframes brillo{60%,100%{transform:translateX(400%)}}
@@ -76,7 +77,7 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
 <header>
   <div class="in">
     <a class="tg" href="https://t.me/Ofertasreps" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 3 2 10.8l6 2.3L18.500 5.800 10.300 14.300 10 20.500l3.200-3.700 4.900 3.700z"/></svg><span><b>Sumate a Reps Finds</b><small>Ofertas y finds todos los días en Telegram</small></span></a>
-    <a class="tg reg" href="https://cssb.uy/2Ot4" target="_blank" rel="noopener noreferrer sponsored"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2.500 21a7.500 7.500 0 0 1 12-6M19 14v7M15.500 17.500h7"/></svg><span><b>Registrate en CSSBuy</b><small>Con mi link de invitación (gano una comisión)</small></span></a>
+    <a class="tg reg" href="https://cssb.uy/2Ot4" target="_blank" rel="noopener noreferrer sponsored"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2.500 21a7.500 7.500 0 0 1 12-6M19 14v7M15.500 17.500h7"/></svg><span><b>Registrate en CSSBuy</b><small>Con mi link de invitación</small></span></a>
     <div class="top"><h1>Calculadora de pedidos CSSBuy</h1><div class="row" id="swatches" role="group" aria-label="Color de la calculadora"></div></div>
     <div class="hero">
       <div class="money">
@@ -115,7 +116,7 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
   </div>
 </header>
 <nav><div class="in" role="tablist" id="tabs">
-  <button role="tab" id="tab-productos" data-t="productos">Productos</button><button role="tab" id="tab-envio" data-t="envio">Envío</button><button role="tab" id="tab-aduana" data-t="aduana">Impuestos</button><button role="tab" id="tab-resultado" data-t="resultado">Resultado</button><button role="tab" id="tab-dividir" data-t="dividir">Dividir</button><button role="tab" id="tab-seguir" data-t="seguir">Seguimiento</button><button role="tab" id="tab-ventas" data-t="ventas">Ventas</button><button role="tab" id="tab-deseos" data-t="deseos">Deseos</button>
+  <button role="tab" id="tab-productos" data-t="productos">Productos</button><button role="tab" id="tab-historial" data-t="historial">Historial</button><button role="tab" id="tab-envio" data-t="envio">Envío</button><button role="tab" id="tab-aduana" data-t="aduana">Impuestos</button><button role="tab" id="tab-resultado" data-t="resultado">Resultado</button><button role="tab" id="tab-dividir" data-t="dividir">Dividir</button><button role="tab" id="tab-seguir" data-t="seguir">Seguimiento</button><button role="tab" id="tab-ventas" data-t="ventas">Ventas</button><button role="tab" id="tab-deseos" data-t="deseos">Deseos</button>
 </div></nav>
 
 <main class="in">
@@ -156,6 +157,9 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
     <label>Pagos o recargas que hacés<input id="s-pagos" type="number" inputmode="numeric" min="1" step="1" data-s="pagos"></label></div><div id="netBox" style="margin-top:14px"><h3>Cargos de Binance</h3><div class="row"><button data-net="0.07">Solo cargar (US$ 0,07)</button><button data-net="0.08">Cargar y enviar por BEP20 (US$ 0,08)</button><button data-net="2.07">Cargar y enviar por TRC20 (US$ 2,07)</button></div><p class="note" style="margin-top:8px">Cargar es comprar USDT con pesos en Binance P2P. Enviar se suma solo si mandás los USDT a una dirección: usá la red exacta que te indique la pantalla de pago, porque por otra podés perder la plata. Son valores de referencia de 2026: mirá el exacto en Binance antes de confirmar y cambialo en Impuestos.</p></div><p class="note" style="margin-top:8px">Valores de referencia del 24/12/2026: cripto $1.750, oficial $1.655. Actualizalos el día que pagues: el botón de CSSBuy abre tu billetera, donde figura cuántos yuanes te dan por dólar.</p></div>
 </section>
 
+<section id="historial" class="gap" role="tabpanel" aria-labelledby="tab-historial">
+  <div><h2>Historial de pedidos</h2><p id="hiTxt" style="margin-bottom:14px"></p><div class="gap" id="saved" style="gap:12px"></div></div>
+</section>
 <section id="envio" class="gap" role="tabpanel" aria-labelledby="tab-envio">
   <div><h2>Envío con <span id="lnName"></span></h2><div class="bar"><i id="kgBar"></i></div><p id="kgTxt" style="margin-top:8px;font-weight:500"></p></div>
   <div class="grid">
@@ -244,8 +248,8 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 </section>
 
 <section class="gap" style="border-top:1.5px solid var(--soft);margin-top:24px;padding-bottom:90px">
-  <div><h2>Mis pedidos</h2><div class="row"><input id="ordName" aria-label="Nombre del pedido" placeholder="Nombre, ej: pedido de enero" style="flex:1 1 200px;width:auto"><button class="main" id="saveOrd">Guardar pedido</button><button id="reset">Empezar uno nuevo</button></div>
-  <div class="row" id="saved" style="margin-top:12px"></div><p class="note" style="margin-top:8px">Se guardan solo en este navegador.</p></div>
+  <div><h2 id="ordH">Este pedido</h2><div class="row"><input id="ordName" aria-label="Nombre del pedido" placeholder="Nombre, ej: pedido de enero" style="flex:1 1 200px;width:auto"><button class="main" id="saveOrd">Guardar pedido</button><button id="reset">Empezar uno nuevo</button><button data-t="historial" id="verHi">Ver historial</button></div>
+  <p class="note" id="ordTxt" style="margin-top:8px"></p></div>
   <div><h2>Copia de seguridad</h2><p id="bkInfo" style="margin-bottom:10px;font-weight:500"></p>
     <div class="row"><button class="main" id="bkCopy">Copiar todos mis datos</button><button id="bkLoad">Restaurar</button></div>
     <label style="margin-top:12px">Código de la copia<textarea id="bkTxt" rows="4" spellcheck="false" autocomplete="off" placeholder="Para restaurar, pegá acá el texto de tu copia" style="font:14px/1.4 monospace;width:100%;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px"></textarea></label>
@@ -314,7 +318,8 @@ const norm=(o,live)=>{const d=clone(DEF);if(!o||!o.s)return d;
   for(const g of['pay','lines'])for(const k in d[g])x[g][k]={...d[g][k],...x[g][k]};
   return x};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let st=norm(read(KEY),1), orders=read(OKEY)||[], hist=[], hi=null, calc=null, fresh=null, tt;
+let st=norm(read(KEY),1), orders=read(OKEY)||[], hist=[], verO=null, lastO, hi=null, calc=null, fresh=null, tt;
+st.oid=st.oid||Date.now();
 const save=()=>write(KEY,st), snap=()=>{hist.push(JSON.stringify(st));if(hist.length>30)hist.shift();$('undo').disabled=false};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const usd=v=>(v<0?'−':'')+'US$ '+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -375,6 +380,7 @@ function compute(){
   rows.forEach(r=>{const e=$('res-'+r.it.id);if(e)e.innerHTML=`<b>${m(r.total)}</b> puesto en casa${r.qty>1?`, ${m(r.total/r.qty)} cada uno`:''}${n(r.it.real)?`<br><span class="note">Con peso real: ${gr(n(r.it.real))} c/u</span>`:''}<br><span class="note">Producto ${m(r.value)} + envío ${m(r.flete)} + aduana ${m(r.tax)}${r.rec>0?` + recargos ${m(r.rec)}`:''}</span>`});
   // resultado
   const parts=[['Productos y envío interno',sumV,'#8fd3ff'],['Envío internacional',net,'#ffb27a'],...TX.map((t,i)=>[nm(t[0]),amt[t[0]],['#ffd0b0','#b4e89c','#7fd8c8','#a9c4ff','#ffd24a','#ffe27a','#f9b3da','#ff9d9d','#cbbdff'][i],t[0]]),...xs.map((o,i)=>[o.x.name||'Otro impuesto',o.v,['#d5d5da','#e6c79c'][i%2],'x'+o.x.id])].filter(p=>p[1]>0);
+  calc.parts=parts;calc.g=g0;
   $('stack').innerHTML=parts.map(p=>`<i style="width:${p[1]/grand*100}%;background:${p[2]};opacity:${hi&&hi!==(p[3]||p[0])?.25:1}"></i>`).join('');
   $('brk').innerHTML=parts.map(p=>`<button data-h="${p[3]||p[0]}" aria-pressed="${hi===(p[3]||p[0])}"><i style="background:${p[2]}"></i><span>${esc(p[0])}${hi===(p[3]||p[0])?`: ${Math.round(p[1]/grand*100)}% del total`:''}</span><b>${m(p[1])}</b></button>`).join('')||'<p class="note">Agregá un producto para ver el desglose.</p>';
   $('split').innerHTML=st.persons.map(p=>{const its=rows.filter(r=>r.it.person===p.id),t=its.reduce((a,r)=>a+r.total,0);return`<div class="pc" style="--c:${pcol(p.id)}">${esc(p.name||'Sin nombre')}<strong>${m(t)}</strong>${dolar?(inArs()?usd(t):ars(t*dolar)):''}<ul>${its.map(r=>`<li>${esc(lab(r.it))}${r.qty>1?' x'+r.qty:''}: ${m(r.total)}</li>`).join('')||'<li>Sin productos</li>'}</ul></div>`}).join('');
@@ -516,7 +522,7 @@ function render(){
     ${num(it,'price','Precio c/u ('+(it.cur==='usd'?'US$':'¥')+')','0')}${num(it,'weight','Peso c/u (g)','0')}${num(it,'ship','Envío interno ('+(it.cur==='usd'?'US$':'¥')+')','0')}</div>
     ${st.persons.length>1?`<div class="row" role="group" aria-label="Para quién es">${st.persons.map(p=>`<button class="pp" style="--c:${pcol(p.id)}" data-who="${p.id}" data-id="${it.id}" aria-pressed="${p.id===it.person}">${esc(p.name||'Sin nombre')}</button>`).join('')}</div>`:''}
     <div class="row" style="justify-content:space-between"><div class="res" id="res-${it.id}"></div><div class="row"><button data-later="${it.id}">Guardar para después</button><button data-dup="${it.id}">Duplicar</button><button data-del="${it.id}">Quitar</button></div></div></div>`).join('')||'<p class="item">La caja está vacía. Tocá una prenda de arriba para empezar.</p>';
-  $('saved').innerHTML=orders.map(o=>`<span class="row" style="gap:2px"><button data-lo="${o.id}">${esc(o.name)}</button><button data-xo="${o.id}" aria-label="Borrar ${esc(o.name)}">×</button></span>`).join('');
+  historial();
   lists();compute();
 }
 const vuela=(b,t)=>{
@@ -528,6 +534,38 @@ const vuela=(b,t)=>{
   e.animate([{transform:'none',opacity:1},{transform:`translate(${x*.5}px,${y*.5-50}px) scale(1.6) rotate(180deg)`,opacity:1,offset:.55},{transform:`translate(${x}px,${y}px) scale(1.1) rotate(360deg)`,opacity:0}],{duration:520,easing:'ease-in-out'}).onfinish=()=>e.remove();
   $('tot').animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:350,delay:480});
 };
+// Historial: cada pedido guarda sus datos y una foto de los precios de ese momento
+const pedido=()=>orders.find(o=>o.id===st.oid);
+const foto=()=>({total:calc.grand,dolar:calc.dolar,g:calc.g,linea:kname('lines',st.s.linea),pago:kname('pay',st.s.pago),parts:calc.parts.map(p=>[p[0],p[1]]),
+  items:calc.rows.map(r=>({n:lab(r.it),t:typ(r.it),q:r.qty,p:n(r.it.price),c:r.it.cur==='usd'?'usd':'cny',w:r.w,v:r.total,l:r.it.link||'',e:n(r.it.estado),who:st.persons.length>1?st.persons.find(p=>p.id===r.it.person)?.name||'':''}))});
+const fotoDe=o=>{const c=st;st={...norm(o.data),ui:c.ui};try{compute();return foto()}finally{st=c;compute()}};
+const guardar=(name,id=st.oid)=>{const{ui,ventas,envios,deseos,reales,...data}=clone(st),i=orders.findIndex(o=>o.id===id),a=[...orders],o={id,name:name||orders[i]?.name||'Pedido '+(orders.length+1),data:{...data,oid:id},res:foto()};if(i<0)a.push(o);else a[i]=o;if(!write(OKEY,a))return false;orders=a;return o.name};
+const marca=d=>JSON.stringify([d.items,d.persons,d.extra,d.off,Object.keys(d.s).sort().map(k=>[k,String(d.s[k])])]);
+const cambio=()=>{const o=pedido();return!!o&&marca(st)!==marca(norm(o.data))};
+// Antes de pasar a otro pedido: nada se pierde ni se pisa. false = no se pudo guardar
+const resguardar=()=>{if(!st.items.length)return'';const o=pedido();return!o?guardar($('ordName').value.trim()):cambio()?guardar(o.name+' (con cambios)',Date.now()):o.name};
+const nuevoPed=()=>{st.items=[];st.s.couponVal='';st.s.declarado='';st.oid=Date.now()+1};
+const abrir=(o,copia)=>{if(!o)return;
+  if(!copia&&o.id===st.oid){st.ui.tab='productos';save();render();return toast('Ya estás en «'+o.name+'».')}
+  if(resguardar()===false)return toast('Este navegador no dejó guardar lo que tenías, así que no lo cambié.');
+  change(()=>{const c=st,x=norm(o.data);st={...x,oid:copia?Date.now()+1:o.id,ui:{...c.ui,tab:'productos'},ventas:c.ventas,envios:c.envios,deseos:c.deseos,reales:c.reales,pay:{...c.pay,...x.pay},lines:{...c.lines,...x.lines},nextId:Math.max(c.nextId,x.nextId)}});
+  scrollTo({top:0});toast(copia?`Pedido nuevo con lo mismo que «${o.name}».`:'Abriste «'+o.name+'».')};
+function historial(){
+  const act=pedido(),cb=act&&cambio();
+  if(lastO!==st.oid){lastO=st.oid;$('ordName').value=act?act.name:''}
+  $('saveOrd').textContent=act?'Guardar cambios':'Guardar pedido';$('verHi').textContent=`Ver historial (${orders.length})`;$('verHi').hidden=st.ui.tab==='historial';
+  $('ordTxt').textContent=act?`Estás en «${act.name}»${cb?', con cambios sin guardar':', guardado en el historial'}.`:'Al empezar uno nuevo, este pasa solo al historial. Se guardan solo en este navegador.';
+  if(st.ui.tab!=='historial')return;
+  let falta=0;orders.forEach(o=>{if(!o.res)try{o.res=fotoDe(o);falta=1}catch(e){}});if(falta)write(OKEY,orders);
+  const L=orders.filter(o=>o.res).sort((a,b)=>b.id-a.id),T=L.reduce((a,o)=>a+o.res.total,0);
+  $('hiTxt').textContent=L.length?`${L.length} ${L.length===1?'pedido guardado':'pedidos guardados'} por ${usd(T)} en total. Tocá uno para ver todo.`:'';
+  $('saved').innerHTML=L.map(o=>{const R=o.res,ab=verO===o.id,q=R.items.reduce((a,i)=>a+i.q,0),pe=v=>R.dolar?ars(v*R.dolar):'';
+    return`<div class="card ord ${o.id===st.oid?'act':''}"><div class="cab"><div><b>${esc(o.name)}</b><br><span class="note">${new Date(o.id).toLocaleDateString('es-AR')} · ${q} ${q===1?'producto':'productos'} · ${gr(R.g)}${o.id===st.oid?' · abierto ahora':''}</span></div><div class="tt"><b>${usd(R.total)}</b><br><span class="note">${pe(R.total)}</span></div></div>
+    ${ab?`<div><h3>Productos</h3><ul>${R.items.map(i=>`<li>${svg(T_ok(i.t),'ico')}<span><b>${esc(i.n)}</b>${i.q!==1?' x'+i.q:''}${i.who?' · '+esc(i.who):''}<br><span class="note">${i.c==='usd'?usd(i.p):'¥ '+i.p.toLocaleString('es-AR')} c/u · ${gr(i.w)} · ${ES[i.e]||ES[0]}</span>${/^https?:\/\//i.test(i.l)?`<br><a href="${esc(i.l)}" target="_blank" rel="noopener noreferrer">Ver producto</a>`:''}</span><b>${usd(i.v)}</b></li>`).join('')}</ul>
+    <h3>Desglose</h3>${R.parts.map(p=>`<div class="fila"><span>${esc(p[0])}</span><b>${usd(p[1])}</b></div>`).join('')}<p class="note">Envío: ${esc(R.linea)}. Pago: ${esc(R.pago)}${R.dolar?`, con el dólar a ${ars(R.dolar)}`:''}. Los montos son los del día que lo guardaste.</p></div>`:''}
+    <div class="row"><button class="main" data-ver="${o.id}" aria-expanded="${ab}">${ab?'Ocultar':'Ver todo'}</button><button data-lo="${o.id}">Abrir y editar</button><button data-rep="${o.id}">Repetir pedido</button><button data-xo="${o.id}" aria-label="Borrar ${esc(o.name)}">Borrar</button></div></div>`}).join('')||'<p class="item">Todavía no hay pedidos. Armá uno en Productos y tocá «Guardar pedido».</p>';
+}
+const T_ok=t=>T[t]?t:'otro';
 const change=f=>{snap();f();save();render()};
 $('presets').innerHTML=Object.entries(T).map(([k,t])=>`<button data-add="${k}">${svg(k,'ico')}${t[0]}</button>`).join('');
 $('packs').innerHTML=[0,100,200,400].map(g=>`<button data-pack="${g}">${g?'+'+g+' g':'Sin caja'}</button>`).join('');
@@ -569,8 +607,10 @@ document.addEventListener('click',e=>{
   else if(d.b){st.ui.band=+d.b;save();render()}
   else if(d.t){st.ui.tab=d.t;save();render();const t=$('tab-'+d.t),p=t.parentNode;p.scrollLeft=t.offsetLeft-p.offsetLeft-60}
   else if(d.h){hi=hi===d.h?null:d.h;compute()}
-  else if(d.lo){const o=orders.find(x=>x.id==d.lo);change(()=>{const c=st,x=norm(o.data);st={...x,ui:c.ui,ventas:c.ventas,envios:c.envios,deseos:c.deseos,reales:c.reales,pay:{...c.pay,...x.pay},lines:{...c.lines,...x.lines},nextId:Math.max(c.nextId,x.nextId)}});toast('Abriste «'+o.name+'».')}
-  else if(d.xo){if(d.sure){orders=orders.filter(x=>x.id!=d.xo);write(OKEY,orders);render()}else{d.sure=1;b.textContent='¿Borrar?';setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent='×'}},3000)}}
+  else if(d.ver){verO=verO==d.ver?null:+d.ver;historial()}
+  else if(d.lo)abrir(orders.find(x=>x.id==d.lo))
+  else if(d.rep)abrir(orders.find(x=>x.id==d.rep),1)
+  else if(d.xo){if(d.sure){orders=orders.filter(x=>x.id!=d.xo);write(OKEY,orders);render()}else{d.sure=1;b.textContent='¿Borrar?';setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent='Borrar'}},3000)}}
 });
 document.addEventListener('input',e=>{const x=e.target,d=x.dataset;
   const ex=k=>st.extra.find(o=>'x'+o.id===k);
@@ -587,15 +627,15 @@ $('undo').onclick=()=>{const cur=JSON.stringify(st);let p;do p=hist.pop();while(
 $('curUsd').onclick=()=>{st.ui.cur='usd';save();compute()};
 $('curArs').onclick=()=>{st.ui.cur='ars';save();if(n(st.s.dolar))compute();else{st.ui.tab='productos';render();$('s-dolar').focus();toast('Cargá primero a cuánto está el dólar.')}};
 $('fr1').onclick=()=>change(()=>st.s.useFranq=true);$('fr0').onclick=()=>change(()=>st.s.useFranq=false);
-$('saveOrd').onclick=()=>{if(!st.items.length)return toast('Agregá al menos un producto.');const name=$('ordName').value.trim()||'Pedido del '+new Date().toLocaleDateString('es-AR'),{ui,ventas,envios,deseos,reales,...data}=clone(st);orders.push({id:Date.now(),name,data});const ok=write(OKEY,orders);$('ordName').value='';render();toast(ok?'Pedido guardado.':'Este navegador no dejó guardarlo.')};
-$('reset').onclick=()=>{change(()=>{st.items=[];st.s.couponVal='';st.s.declarado=''});toast('Caja vacía. Si fue sin querer, tocá Deshacer.')};
+$('saveOrd').onclick=()=>{if(!st.items.length)return toast('Agregá al menos un producto.');const nuevo=!pedido(),ok=guardar($('ordName').value.trim());lastO=0;save();render();toast(!ok?'Este navegador no dejó guardarlo.':nuevo?'Pedido guardado. Está en Historial.':'Cambios guardados.')};
+$('reset').onclick=()=>{if(!st.items.length&&!pedido())return toast('Ya estás en un pedido nuevo.');const q=resguardar();if(q===false)return toast('Este navegador no dejó guardar el pedido, así que no lo borré.');change(nuevoPed);st.ui.tab='productos';save();render();toast(q?`«${q}» quedó en Historial. Empezás uno nuevo.`:'Empezás un pedido nuevo.')};
 $('copy').onclick=async()=>{const{rows,grand,dolar}=calc,two=v=>usd(v)+(dolar?' = '+ars(v*dolar):'');let t='Pedido CSSBuy\n';
   st.persons.forEach(p=>{const its=rows.filter(r=>r.it.person===p.id);if(its.length)t+=`\n*${p.name||'Sin nombre'}*: ${two(its.reduce((a,r)=>a+r.total,0))}\n`+its.map(r=>`  • ${lab(r.it)}${r.qty>1?' x'+r.qty:''}: ${usd(r.total)}\n`).join('')});
   t+=`\nTotal: ${two(grand)}`;try{await navigator.clipboard.writeText(t);toast('Copiado. Pegalo en WhatsApp.')}catch(e){toast('No se pudo copiar en este navegador.')}};
 const BK='cssbuy-calc-copia';
 const bkInfo=()=>{const t=read(BK),d=t?Math.floor((Date.now()-t)/864e5):0;$('bkInfo').textContent=t?`Última copia: ${new Date(t).toLocaleDateString('es-AR')}${d>13?`, hace ${d} días. Conviene hacer otra.`:'.'}`:'Todavía no hiciste ninguna copia en este navegador.'};
 // deja solo datos con la forma esperada antes de usarlos
-const clean=o=>{const x=norm(o,1),num=v=>Number.isFinite(+v)?+v:st.nextId++,arr=a=>(Array.isArray(a)?a:[]).filter(i=>i&&typeof i==='object');
+const clean=o=>{const x=norm(o,1);x.oid=+x.oid||Date.now();const y=0,num=v=>Number.isFinite(+v)?+v:st.nextId++,arr=a=>(Array.isArray(a)?a:[]).filter(i=>i&&typeof i==='object');
   for(const k of['persons','items','extra','ventas','envios','deseos'])x[k]=arr(x[k]).map(i=>({...i,id:num(i.id)}));
   if(!x.persons.length)x.persons=clone(DEF.persons);
   for(const k of['items','deseos'])x[k].forEach(i=>{i.person=x.persons.some(p=>p.id===i.person)?i.person:x.persons[0].id;i.cur=i.cur==='usd'?'usd':'cny'});
@@ -611,7 +651,7 @@ let sure=0;$('bkLoad').onclick=e=>{const b=e.currentTarget;let o;try{o=JSON.pars
   try{const x=clean(o.st),R=(Array.isArray(o.orders)?o.orders:[]).filter(q=>q&&q.data&&q.data.s).map(q=>({id:+q.id||Date.now(),name:String(q.name),data:(({ui,ventas,envios,deseos,reales,...z})=>z)(clean(q.data))}));
     snap();st=x;orders=[...orders.filter(q=>!R.some(z=>z.id===q.id)),...R];const ok=write(OKEY,orders)&&save()!==false;$('bkTxt').value='';render();toast(ok?'Datos restaurados.':'Se cargaron, pero este navegador no los guarda.')}catch(x){toast('No se pudo restaurar esa copia.')}};
 bkInfo();
-const hot=window.claude?.hot, start=d=>{if(d&&d.s)st=norm(d,1);render()};
+const hot=window.claude?.hot, start=d=>{if(d&&d.s)st=norm(d,1);st.oid=st.oid||Date.now();render()};
 hot?.snapshot?.(()=>st);
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
