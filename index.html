@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de pedidos CSSBuy</title>
+<meta name="claude:search" content="Calculadora interactiva de pedidos por agente de compras CSSBuy. Se agregan prendas con botones, con precio en yuanes o dólares, se ven caer en una caja dibujada, y calcula envío SAL por kilo, aduana argentina, impuestos editables, comparación de formas de pago como cripto, Wise, PIX, Alipay y tarjeta, cómo dividir la compra en varios envíos, comparación de líneas, presupuesto, seguimiento, control de ventas, lista de deseos y copia de seguridad, total en dólares y pesos, cuánto paga cada persona y precio de reventa. Colores claros a elección, pestañas y pedidos guardados.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9fdcff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CSSBuy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--band:#9fdcff;--ink:light-dark(#111,#f3f3f3);--bg:light-dark(#fff,#17181a);--soft:light-dark(#efeff1,#25272a);--line:light-dark(#8b8b92,#73767c);--mut:light-dark(#55555c,#b3b5ba);--warn:light-dark(#8a3b00,#ffc48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+h1{font-size:20px;font-weight:700;margin:0;line-height:1.2}h2{font-size:24px;line-height:1.1;margin:0 0 14px}h3{font-size:17px;margin:0 0 10px}
+p{margin:0;max-width:70ch}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:8px 14px;background:var(--soft);cursor:pointer;font-weight:500;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(.94)}button:active{transform:scale(.94)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.main{background:var(--band);color:#111;font-weight:700}
+input,select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut);align-content:end}label input,label select{color:var(--ink);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.note{font-size:14px;color:var(--mut)}.warn{font-size:15px;color:var(--warn);font-weight:500}
+section{padding-block:26px 10px}.gap{display:grid;gap:22px}
+.bar{height:22px;border-radius:11px;background:var(--soft);overflow:hidden;display:flex}.bar i{display:block;height:100%;transition:width .35s;background:var(--band)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#111;transition:background .3s}
+header .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:14px}
+header button{background:#ffffffb0;color:#111}header :focus-visible{outline-color:#111}
+.sw{width:32px;min-height:32px;padding:0;border-radius:50%;border:2px solid #111}.sw[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px #111}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end}
+.hero svg{width:100%;max-height:300px;display:block}
+.money{padding-block:20px 26px}
+.tot{font-size:clamp(34px,7vw,60px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.sec{font-size:20px;font-weight:500;margin-bottom:14px}
+.seg{display:inline-flex;background:#ffffff80;border-radius:12px}.seg button{background:none}.seg button[aria-pressed=true]{background:#111;color:#fff}
+.drop{animation:drop .5s cubic-bezier(.3,1.5,.6,1)}
+@keyframes drop{from{transform:translateY(-120px);opacity:0}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--soft)}
+nav .in{display:flex;gap:6px;padding-block:8px;overflow-x:auto}
+nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{background:var(--band);color:#111;font-weight:700}
+@media(max-width:560px){.hero{grid-template-columns:1fr;gap:0}.hero svg{max-height:210px}.money{padding-block:14px 0}nav .in{gap:2px;padding-inline:10px}nav button{padding-inline:6px;font-size:14px}}
+</style>
+<header>
+  <div class="in">
+    <div class="top"><h1>Calculadora de pedidos CSSBuy</h1><div class="row" id="swatches" role="group" aria-label="Color de la calculadora"></div></div>
+    <div class="hero">
+      <div class="money">
+        <div>Total del pedido</div>
+        <div class="tot" id="tot">US$ 0.00</div>
+        <div class="sec" id="tot2"></div>
+        <div class="row">
+          <div class="seg" role="group" aria-label="Moneda"><button id="curUsd">Dólares</button><button id="curArs">Pesos</button></div>
+          <button id="taxBtn" data-t="aduana">Impuestos</button>
+          <button id="undo" disabled>Deshacer</button>
+        </div>
+      </div>
+      <svg viewBox="0 0 360 270" role="img" aria-label="Caja con los productos del pedido">
+        <ellipse cx="180" cy="256" rx="140" ry="10" fill="#0002"/>
+        <path d="M62 142 L96 116 H264 L298 142Z" fill="#8a5a2b"/>
+        <g id="boxItems"></g>
+        <path d="M62 142H298V250Q298 256 292 256H68Q62 256 62 250Z" fill="#dda866"/>
+        <path d="M240 142H298V250Q298 256 292 256H240Z" fill="#c98f4c"/>
+        <path d="M62 142 L24 170 L70 178 L96 142Z" fill="#efc187"/><path d="M298 142 L336 170 L290 178 L264 142Z" fill="#e2ae6c"/>
+        <path d="M166 142H194V182L187 176 180 182 173 176 166 182Z" fill="#fff" opacity=".75"/>
+        <rect x="96" y="192" width="128" height="46" rx="4" fill="#fff"/>
+        <text id="boxKg" x="160" y="213" text-anchor="middle" font-size="18" font-weight="700" fill="#111">0 g</text>
+        <text id="boxN" x="160" y="230" text-anchor="middle" font-size="13" fill="#333">vacía</text>
+      </svg>
+    </div>
+  </div>
+</header>
+<nav><div class="in" role="tablist" id="tabs">
+  <button role="tab" id="tab-productos" data-t="productos">Productos</button><button role="tab" id="tab-envio" data-t="envio">Envío</button><button role="tab" id="tab-aduana" data-t="aduana">Impuestos</button><button role="tab" id="tab-resultado" data-t="resultado">Resultado</button><button role="tab" id="tab-dividir" data-t="dividir">Dividir</button><button role="tab" id="tab-seguir" data-t="seguir">Seguimiento</button><button role="tab" id="tab-ventas" data-t="ventas">Ventas</button><button role="tab" id="tab-deseos" data-t="deseos">Deseos</button>
+</div></nav>
+
+<main class="in">
+<style>
+.pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.pre button{display:grid;justify-items:center;gap:2px;font-size:14px;line-height:1.2;padding:10px 4px}
+.pre svg{width:42px;height:42px;color:#111}.ico{background:var(--c,var(--band));border-radius:12px;color:#111;padding:5px;width:50px;height:50px;flex:none}
+.item{background:var(--soft);border-radius:16px;padding:14px;display:grid;gap:12px}
+.item .hd{display:flex;gap:10px;align-items:center}.item .hd input{font-weight:700}
+.item .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.item button{background:var(--bg)}
+.step{display:grid;grid-template-columns:44px 1fr 44px;gap:4px}.step input{text-align:center;padding-inline:2px}.step button{padding:0;font-size:20px}
+.item .cu[aria-pressed=true]{background:var(--band);color:#111;font-weight:700}
+.pp{border:2px solid transparent}.item .pp[aria-pressed=true]{background:var(--c);color:#111;border-color:var(--ink)}
+.res{font-size:15px}.res b{font-size:18px}
+.per{display:flex;align-items:center;gap:4px;background:var(--c);color:#111;border-radius:12px;padding:0 0 0 6px}.per input{border:0;background:none;width:120px;color:#111}.per button{background:none;color:#111;padding:0 12px}
+</style>
+<section id="productos" class="gap" role="tabpanel" aria-labelledby="tab-productos">
+  <div><h2>Tocá para agregar</h2><div class="pre" id="presets"></div><p class="note" style="margin-top:8px">Cada botón carga un peso estimado. Cuando anotás pesos reales en Seguimiento, el botón pasa a usar tu promedio.</p></div>
+  <div class="gap" id="items" style="gap:12px"></div>
+  <div><h3>Presupuesto máximo</h3><div class="grid"><label>Hasta cuánto querés gastar ($)<input id="s-tope" type="number" inputmode="decimal" min="0" step="1" data-s="tope" placeholder="ej: 200000"></label></div><div class="bar" id="bdBox" style="margin-top:12px"><i id="bdBar"></i></div><p id="bdTxt" style="margin-top:8px;font-weight:500"></p></div>
+  <div><h3>¿Quiénes compran?</h3><div class="row" id="persons"></div></div>
+  <div><h3>¿Cómo pagás?</h3><div class="row pays"></div></div>
+  <div><h3>Cotizaciones</h3><div class="grid">
+    <label>1 USD en yuanes (¥)<input id="s-rate" type="number" inputmode="decimal" min="0" step="0.001" data-s="rate"></label>
+    <label><span id="dolLbl"></span><input id="s-dolar" type="number" inputmode="decimal" min="0" step="1" data-s="dolar" placeholder="Cotización de hoy"></label>
+    <label>Pagos o recargas que hacés<input id="s-pagos" type="number" inputmode="numeric" min="1" step="1" data-s="pagos"></label></div><p class="note" style="margin-top:8px">Valores de referencia del 24/12/2026: cripto $1.750, oficial $1.655. Actualizalos el día que pagues.</p></div>
+</section>
+
+<section id="envio" class="gap" role="tabpanel" aria-labelledby="tab-envio">
+  <div><h2>Envío con <span id="lnName"></span></h2><div class="bar"><i id="kgBar"></i></div><p id="kgTxt" style="margin-top:8px;font-weight:500"></p></div>
+  <div class="grid">
+    <label>Peso de la caja (g)<input id="s-packG" type="number" inputmode="decimal" min="0" step="1" data-s="packG"></label></div>
+  <div><h2>Comparar líneas de envío</h2><div id="lnCmp"></div>
+    <details style="margin-top:12px" open><summary>Modificar líneas y tarifas</summary><div class="grid ed" id="ed-lines"></div><button class="main" data-nk="lines">+ Agregar línea</button></details>
+    <p class="note" style="margin-top:8px">Tarifas de CSSBuy a Argentina revisadas el 25/12/2026 en JadeShip. Confirmalas en CSSBuy antes de pagar. Cada línea tiene sus propias restricciones de productos. La comparación es solo del flete, sin tiempos de entrega.</p></div>
+  <div><h3>Caja o embalaje</h3><div class="row" id="packs"></div></div>
+  <div><h3>Tamaño del paquete (peso volumétrico)</h3><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label>Largo (cm)<input id="s-bl" type="number" inputmode="decimal" min="0" step="any" data-s="bl"></label><label>Ancho (cm)<input id="s-bw" type="number" inputmode="decimal" min="0" step="any" data-s="bw"></label><label>Alto (cm)<input id="s-bh" type="number" inputmode="decimal" min="0" step="any" data-s="bh"></label></div>
+    <p id="volTxt" style="margin-top:8px;font-weight:500"></p><p class="note" style="margin-top:8px">Solo cuenta en líneas que cobran por tamaño. Si CSSBuy dice «Volumetric Ratio 8000», poné 8000 en «Divisor por tamaño» de esa línea. Si dice «Actual Weight», dejalo vacío. En Dividir, el tamaño se reparte según el peso.</p></div>
+  <div><h3>Cupón de envío</h3><div class="row" id="coupons" style="margin-bottom:12px"></div><div class="grid">
+    <label>Tipo<select id="s-couponType" data-s="couponType"><option value="usd">Monto fijo (USD)</option><option value="pct">Porcentaje (%)</option></select></label>
+    <label>Valor<input id="s-couponVal" type="number" inputmode="decimal" min="0" step="0.01" data-s="couponVal" placeholder="0"></label></div></div>
+</section>
+
+<section id="aduana" class="gap" role="tabpanel" aria-labelledby="tab-aduana">
+  <div><h2>Impuestos y recargos: <span id="taxTot" style="white-space:nowrap"></span></h2>
+    <p class="note" style="margin-bottom:12px">Cambiá el nombre o el valor de cualquiera, destildalo para no contarlo o sumá los tuyos. El servicio de CSSBuy es el 6% del producto más el envío interno, según su página de costos (revisada el 25/12/2026).</p>
+    <div id="taxList"></div><div class="row" style="margin-top:12px"><button class="main" data-nx>+ Agregar impuesto</button><button data-rt>Volver a los valores originales</button></div><p id="taxPct" style="margin-top:12px;font-weight:500"></p></div>
+  <div><h2>¿Con qué conviene pagar?</h2><div class="row pays"></div><div id="payCmp" style="margin-top:12px"></div>
+    <details style="margin-top:12px"><summary>Modificar formas de pago</summary><div class="grid ed" id="ed-pay"></div><button class="main" data-nk="pay">+ Agregar forma de pago</button></details>
+    <p class="note" style="margin-top:8px">Cada forma de pago guarda su propio dólar, recargo y comisión. Todo se puede cambiar. Las comisiones salen de la pantalla de pago de CSSBuy del 25/12/2026; la de tarjeta no figuraba. En PIX, los R$ 0,30 fijos van como US$ 0,05 aproximados. Con cripto poné el precio al que comprás el USDT; no se suma el 30%. Con tarjeta cargá el dólar oficial, porque el 30% se suma aparte; en algunos casos se puede pedir la devolución a ARCA. Si Wise, PIX o Alipay te suman algún recargo, cargalo arriba.</p></div>
+  <div><h2>Aduana argentina</h2><div class="row" style="margin-bottom:14px"><button id="fr1">Uso la franquicia</button><button id="fr0">No la uso</button></div>
+    <div class="bar"><i id="frBar"></i></div><p id="frTxt" style="margin-top:8px;font-weight:500"></p><p class="warn" id="warns" style="margin-top:8px"></p></div>
+  <div class="grid">
+    <label>Franquicia (USD FOB)<input id="s-franq" type="number" inputmode="decimal" min="0" step="1" data-s="franq"></label>
+    <label>Valor FOB, si difiere del calculado (USD)<input id="s-declarado" type="number" inputmode="decimal" min="0" step="0.01" data-s="declarado" placeholder="Vacío: usa el calculado"></label></div>
+  <p class="note">Revisado el 25/12/2026 (Decreto 604/2026), para uso personal, sin fin comercial y hasta 3 unidades iguales: franquicia de USD 400 FOB por envío, hasta 5 envíos por año, tope USD 3.000. Dentro de la franquicia se paga solo IVA sobre producto y flete. Lo que excede paga además derechos y tasa de estadística. El 20% de derechos es una estimación: depende del producto.</p>
+</section>
+
+<style>
+.brk button{display:grid;grid-template-columns:18px 1fr auto;gap:10px;width:100%;text-align:start;align-items:center;background:none;border-radius:8px}.brk button[aria-pressed=true]{background:var(--soft)}.brk i{width:18px;height:18px;border-radius:5px}
+#stack{height:46px;border-radius:12px}#stack i{transition:width .35s,opacity .2s}
+.pc{background:var(--c);color:#111;border-radius:16px;padding:16px}.pc strong{display:block;font-size:28px;line-height:1.15}.pc ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+input[type=range]{padding:0;border:0;accent-color:var(--ink);background:none}
+.tx{display:grid;grid-template-columns:28px minmax(0,1fr) 92px 150px 110px 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1.5px solid var(--soft)}
+.tx [type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--ink)}.tx b{text-align:end}.tx.off{opacity:.55}.tx button{padding:0}
+@media(max-width:640px){.tx{grid-template-columns:28px 84px minmax(0,1fr) auto}.tx .nm{grid-column:2/4}.tx b{grid-column:4;grid-row:1;justify-self:end;white-space:nowrap}.tx button{width:44px;justify-self:end}.tx .v{grid-column:2}.tx .u{grid-column:3}}
+.sale{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1.5px solid var(--soft)}
+</style>
+<section id="resultado" class="gap" role="tabpanel" aria-labelledby="tab-resultado">
+  <div><h2>¿En qué se va la plata?</h2><div class="bar" id="stack"></div><div class="brk" id="brk" style="margin-top:10px"></div></div>
+  <div><h2>Cuánto paga cada uno</h2><div class="grid" id="split"></div>
+    <div class="row" style="margin-top:14px"><button class="main" id="copy">Copiar para WhatsApp</button></div></div>
+  <div><h2>¿Conviene o lo compro acá?</h2><p class="note">Poné cuánto sale cada uno en Argentina.</p><div id="local"></div><p id="localTot" style="margin-top:10px;font-weight:700"></p></div>
+  <div><h2>¿Y si lo revendés?</h2><label for="s-margen">Ganancia sobre el costo: <span id="mgTxt"></span></label><input id="s-margen" type="range" min="0" max="150" step="5" data-s="margen"><div id="sales"></div><p id="saleTot" style="margin-top:10px;font-weight:700"></p></div>
+</section>
+
+<style>.opt{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:start;background:none}.opt[aria-pressed=true]{background:var(--soft)}.opt .bar{height:16px}.opt b{text-align:end}.opt small{display:block;font-size:13px;font-weight:500}</style>
+<section id="dividir" class="gap" role="tabpanel" aria-labelledby="tab-dividir">
+  <div><h2 id="spH">¿En cuántos envíos conviene?</h2><p id="spWhy"></p></div>
+  <div id="spOpts"></div>
+  <div class="grid" id="spBoxes"></div>
+  <p class="warn" id="spWarn"></p>
+  <div class="grid">
+    <label>Franquicias por año<input id="s-anual" type="number" inputmode="numeric" min="0" step="1" data-s="anual"></label>
+    <label>Máximo por envío (kg, opcional)<input id="s-maxKg" type="number" inputmode="decimal" min="0" step="0.1" data-s="maxKg" placeholder="Sin límite"></label></div>
+  <div><h2>Franquicias usadas este año</h2><p id="frCnt" style="font-weight:500;margin-bottom:10px"></p><div id="envios"></div><button class="main" data-nenv style="margin-top:12px">+ Anotar envío usado</button></div>
+  <p class="note">Prueba repartir todos los productos en hasta 5 envíos y suma flete, impuestos, forma de pago y recargos de cada uno. Los gastos fijos se cuentan una vez por envío y el cupón en dólares, una sola vez. Cada envío extra suma un pago más y usa una franquicia.</p>
+</section>
+
+<style>
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}.ed{margin:4px 0 12px}
+.card{background:var(--soft);border-radius:16px;padding:14px;display:grid;gap:10px;align-content:start}.card button{background:var(--bg)}.card button.main{background:var(--band)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card .hd{display:flex;gap:8px}.card .hd input{font-weight:700}
+.est{display:flex;flex-wrap:wrap;gap:6px}.est button{font-size:14px;padding:6px 10px}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--soft)}.loc p{grid-column:1/3;font-size:15px}
+.env{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:8px;padding:6px 0}.env button{padding:0}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kp div{background:var(--soft);border-radius:16px;padding:14px}.kp strong{display:block;font-size:24px;line-height:1.2}.kp .hi{background:var(--band);color:#111}
+a.btn{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:500}
+</style>
+<section id="seguir" class="gap" role="tabpanel" aria-labelledby="tab-seguir">
+  <div><h2 id="sgH">Seguimiento</h2><div class="bar"><i id="sgBar"></i></div></div>
+  <div><h3>Pasar todos a</h3><div class="est" id="sgAll"></div></div>
+  <div class="grid" id="sgList" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div>
+</section>
+<section id="deseos" class="gap" role="tabpanel" aria-labelledby="tab-deseos">
+  <div><h2>Lista de deseos</h2><p id="dsTot" style="font-weight:500;margin-bottom:12px"></p><button class="main" data-nd>+ Agregar deseo</button></div>
+  <div class="grid" id="dsList" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div>
+</section>
+<section id="ventas" class="gap" role="tabpanel" aria-labelledby="tab-ventas">
+  <div><h2>Control de ventas</h2><div class="kp" id="vtK"></div></div>
+  <div><h3>Anotar una venta</h3><p class="note" style="margin-bottom:10px">Tocá el producto que vendiste. Carga el costo y el precio sugerido; después cambiás lo que quieras.</p><div class="row" id="vtNew"></div></div>
+  <div class="grid" id="vtList" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div>
+</section>
+
+<section class="gap" style="border-top:1.5px solid var(--soft);margin-top:24px;padding-bottom:90px">
+  <div><h2>Mis pedidos</h2><div class="row"><input id="ordName" aria-label="Nombre del pedido" placeholder="Nombre, ej: pedido de enero" style="flex:1 1 200px;width:auto"><button class="main" id="saveOrd">Guardar pedido</button><button id="reset">Empezar uno nuevo</button></div>
+  <div class="row" id="saved" style="margin-top:12px"></div><p class="note" style="margin-top:8px">Se guardan solo en este navegador.</p></div>
+  <div><h2>Copia de seguridad</h2><p id="bkInfo" style="margin-bottom:10px;font-weight:500"></p>
+    <div class="row"><button class="main" id="bkCopy">Copiar todos mis datos</button><button id="bkLoad">Restaurar</button></div>
+    <label style="margin-top:12px">Código de la copia<textarea id="bkTxt" rows="4" spellcheck="false" autocomplete="off" placeholder="Para restaurar, pegá acá el texto de tu copia" style="font:14px/1.4 monospace;width:100%;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px"></textarea></label>
+    <p class="note" style="margin-top:8px">Guardá ese texto en tus notas o mandátelo por WhatsApp. Incluye pedidos, ventas, compradores y deseos, así que no lo compartas. Al restaurar se reemplaza lo que tenés cargado.</p></div>
+</section>
+</main>
+<div id="toast" role="status" hidden style="position:fixed;z-index:9;bottom:18px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border:1.5px solid #fff;padding:12px 18px;border-radius:12px;max-width:90vw"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), KEY='cssbuy-calc-v1', OKEY='cssbuy-calc-pedidos';
+const DEF={s:{rate:6.668,dolar:1750,serv:6,firstKg:26.24,addKg:10.95,addUnit:1,packG:0,couponType:'usd',couponVal:'',useFranq:true,franq:400,iva:21,der:20,te:3,gestion:'',declarado:'',pago:'cripto',anual:5,tope:'',linea:'sal',firstW:1,vol:'',bl:'',bw:'',bh:'',maxKg:'',pagos:1,percep:'',comis:1.5,comisF:.6,margen:40},persons:[{id:1,name:'Persona 1'}],items:[],nextId:2,off:{},names:{},extra:[],lines:{sal:{name:'China Post SAL',firstKg:26.24,addKg:10.95,addUnit:1,firstW:1},ems:{name:'EMS (HZ)',firstKg:25.49,addKg:16.5,addUnit:.5,firstW:.5},eems:{name:'E-EMS (BJ)',firstKg:32.99,addKg:26.99,addUnit:.1,firstW:.5}},ventas:[],envios:[],deseos:[],reales:{},v:2,pay:{cripto:{name:'Cripto',dolar:1750,percep:'',comis:1.5,comisF:.6},wise:{name:'Wise',dolar:'',percep:'',comis:.3,comisF:''},pix:{name:'PIX',dolar:'',percep:'',comis:1.5,comisF:.05},alipay:{name:'Alipay',dolar:'',percep:'',comis:4,comisF:''},tarjeta:{name:'Tarjeta',dolar:1655,percep:30,comis:'',comisF:''}},ui:{cur:'usd',tab:'productos',band:0}};
+const BANDS=[['Celeste','#9fdcff'],['Amarillo','#ffe066'],['Coral','#ffb199'],['Menta','#a9ecc4'],['Rosa','#ffc2dd'],['Gris','#d5d5da']];
+const PC=['#ffb27a','#8fd3ff','#ffe27a','#b4e89c','#f9b3da','#cbbdff'];
+const P='fill="currentColor"', L='fill="none" stroke="#fff" stroke-width="2"';
+const LONG='M16 8L8 13 4 37 11 38 14 24V41H34V24L37 38 44 37 40 13 32 8Q24 15 16 8Z';
+const T={
+ remera:['Remera',200,`<path ${P} d="M16 8L5 14 10 24 14 22V41H34V22L38 24 43 14 32 8Q24 15 16 8Z"/>`],
+ manga:['Manga larga',260,`<path ${P} d="${LONG}"/>`],
+ campera:['Campera',800,`<path ${P} d="${LONG}"/><path ${L} d="M24 13V41M17 32H20M28 32H31"/>`],
+ jean:['Jean',700,`<path ${P} d="M14 7H34L38 42H28L24 20 20 42H10Z"/><path ${L} d="M14 12H34"/>`],
+ short:['Short',250,`<path ${P} d="M12 10H36L42 35H27L24 23 21 35H6Z"/><path ${L} d="M12 15H36"/>`],
+ zapas:['Zapatillas',1100,`<path ${P} d="M5 14Q11 19 18 13L29 24Q43 26 43 34V38H5Z"/><path ${L} d="M5 34H43M19 21L23 17M23 25L27 21"/>`],
+ reloj:['Reloj',150,`<path ${P} d="M17 3H31V14H17ZM17 34H31V45H17Z"/><circle ${P} cx="24" cy="24" r="13"/><path ${L} d="M24 16V24L30 27"/>`],
+ gorra:['Gorra',120,`<path ${P} d="M7 31Q7 12 23 12 37 12 38 27 46 28 46 34 28 27 7 31Z"/>`],
+ bolso:['Bolso',600,`<path ${P} d="M8 18H40L43 42H5Z"/><path fill="none" stroke="currentColor" stroke-width="3" d="M16 18Q16 7 24 7 32 7 32 18"/>`],
+ otro:['Otro','',`<path ${P} d="M7 13H41V41H7Z"/><path ${L} d="M7 21H41M24 13V21"/>`]};
+const GUESS=[['zapas',/zapa|sneaker|skate|jordan|dunk/i],['campera',/campera|buzo|hoodie|jacket/i],['jean',/jean|pantal/i],['short',/short/i],['reloj',/reloj|shock|watch/i],['gorra',/gorra|cap\b/i],['bolso',/bolso|mochila|cartera/i],['manga',/manga larga/i],['remera',/remera|camiseta/i]];
+const TX=[['serv','Servicio de CSSBuy','% de los productos'],['percep','Recargo de tarjeta','% de lo que pagás'],['comis','Comisión de pago','% de lo que pagás'],['comisF','Comisión fija','US$ por pago'],['iva','IVA','% (aduana)'],['der','Derechos de importación','% (aduana)'],['te','Tasa de estadística','% (aduana)'],['gestion','Gastos de correo','US$ fijos']];
+const UN=[['pct','% de lo que pagás'],['prod','% de los productos'],['usd','US$ fijos'],['ars','$ fijos']];
+const KD={pay:['pago',['dolar','percep','comis','comisF'],[['dolar','Dólar ($)'],['comis','Comisión (%)'],['comisF','Fijo por pago (US$)'],['percep','Recargo (%)']],'cripto'],lines:['linea',['firstKg','addKg','addUnit','firstW','vol'],[['firstKg','Primer tramo (US$)'],['firstW','Peso del primer tramo (kg)'],['addKg','Kg adicional (US$)'],['addUnit','Se cobra cada (kg)'],['vol','Divisor por tamaño']],'sal']};
+const ES=['Por comprar','Comprado','En depósito','Enviado','Llegó'];
+const act=(g,k)=>st.s[KD[g][0]]===k, vals=(g,k)=>act(g,k)?st.s:st[g][k], path=(g,k,f)=>act(g,k)?'s.'+f:g+'.'+k+'.'+f, kname=(g,k)=>st[g][k]?.name||'Sin nombre';
+const sw=(g,k)=>{const[c,F]=KD[g],old=st[g][st.s[c]];if(old)F.forEach(f=>old[f]=st.s[f]);F.forEach(f=>st.s[f]=st[g][k][f]);st.s[c]=k};
+const get=p=>p.split('.').reduce((o,k)=>o?.[k],st), put=(p,v)=>{const a=p.split('.'),l=a.pop();a.reduce((o,k)=>o[k],st)[l]=v};
+const used=()=>st.envios.filter(e=>String(e.date).slice(0,4)===today().slice(0,4)).length;
+const W=it=>n(it.real)||n(it.weight);
+const est=t=>{const a=Object.values(st.reales).filter(x=>x.t===t&&n(x.w));return a.length?Math.round(a.reduce((x,y)=>x+n(y.w),0)/a.length):T[t][1]};
+const vol=o=>{const s=st.s,d=n(o.vol);return d?n(s.bl)*n(s.bw)*n(s.bh)/d*1000:0};
+const fleteOf=(o,gr)=>{const g=gr>0?Math.max(gr,vol(o)):0,kg=g/1000,fw=n(o.firstW)||1,u=n(o.addUnit)||1;return kg<=0?0:n(o.firstKg)+(kg<=fw?0:Math.ceil((kg-fw)/u-1e-9))*n(o.addKg)*u};
+const typ=it=>T[it.type]?it.type:(GUESS.find(g=>g[1].test(it.name||''))||['otro'])[0];
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const n=v=>{const x=parseFloat(v);return isFinite(x)?Math.max(0,x):0};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const norm=(o,live)=>{const d=clone(DEF);if(!o||!o.s)return d;
+  const x={...d,...clone(o),s:{...d.s,...o.s},ui:{...d.ui,...o.ui}};
+  if(!o.s.pago){ // datos de antes de elegir forma de pago
+    if(n(o.s.percep)>0){x.pay.tarjeta={dolar:o.s.dolar,percep:o.s.percep,comis:o.s.comis,comisF:''};if(!live)x.s.pago='tarjeta'}
+    else x.pay.tarjeta.dolar=o.s.dolar;
+    if(live)Object.assign(x.s,{percep:'',comis:1.5,comisF:.6});else x.s.comisF=''}
+  if(!o.envios&&o.s.quedan!=null)x.envios=Array.from({length:Math.max(0,5-Math.floor(n(o.s.quedan)))},(_,i)=>({id:'q'+i,date:today(),name:'Cargado antes'}));
+  if(o.v!==2){ // valores revisados el 25/12/2026: solo cambia lo que seguía sin tocar
+    if(live){const S=x.s,e=x.lines.ems||{},up=(q,k,a,b)=>{if(q[k]===''||q[k]==null||+q[k]===a)q[k]=b};
+      up(S,'rate',6.652,6.668);if(S.linea==='sal'){up(S,'firstKg',26.31,26.24);up(S,'addKg',10.97,10.95)}else{const l=x.lines.sal;up(l,'firstKg',26.31,26.24);up(l,'addKg',10.97,10.95)}
+      if(!n(e.firstKg)&&S.linea!=='ems')x.lines.ems={...d.lines.ems};
+      const P=k=>S.pago===k?S:(x.pay[k]=x.pay[k]||{});for(const[k,v]of[['cripto',1750],['tarjeta',1655]])if(!n(P(k).dolar))P(k).dolar=v;
+    }else x.s.serv='';
+    x.v=2}
+  for(const g of['pay','lines'])for(const k in d[g])x[g][k]={...d[g][k],...x[g][k]};
+  return x};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let st=norm(read(KEY),1), orders=read(OKEY)||[], hist=[], hi=null, calc=null, fresh=null, tt;
+const save=()=>write(KEY,st), snap=()=>{hist.push(JSON.stringify(st));if(hist.length>30)hist.shift();$('undo').disabled=false};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const usd=v=>(v<0?'−':'')+'US$ '+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ars=v=>(v<0?'−':'')+'$ '+Math.abs(Math.round(v)).toLocaleString('es-AR');
+const inArs=()=>st.ui.cur==='ars'&&n(st.s.dolar)>0;
+const m=v=>inArs()?ars(v*n(st.s.dolar)):usd(v);
+const gr=g=>g>=1000?(g/1000).toLocaleString('es-AR',{maximumFractionDigits:2})+' kg':Math.round(g)+' g';
+const rt=k=>st.off[k]?0:n(st.s[k]), nm=k=>st.names[k]||TX.find(t=>t[0]===k)[1];
+const lab=it=>it.name||T[typ(it)][0];
+const pcol=id=>PC[Math.max(0,st.persons.findIndex(p=>p.id===id))%PC.length];
+const svg=(t,c='')=>`<svg class="${c}" viewBox="0 0 48 48" aria-hidden="true">${T[t][2]}</svg>`;
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)};
+
+function compute(){
+  const s=st.s, rate=n(s.rate)||1, dolar=n(s.dolar);
+  const rows=st.items.map(it=>{const qty=n(it.qty);return{it,qty,value:(n(it.price)*qty+n(it.ship))/(it.cur==='usd'?1:rate),w:W(it)*qty}});
+  const sum=k=>rows.reduce((a,r)=>a+r[k],0), sumV=sum('value'), sumW=sum('w');
+  const g0=sumW+(sumW>0?n(s.packG):0), g=g0>0?Math.max(g0,vol(s)):0, kg=g/1000, unit=n(s.addUnit)||1;
+  const fw=n(s.firstW)||1, ext=kg<=fw?0:Math.ceil((kg-fw)/unit-1e-9), flete=kg>0?n(s.firstKg)+ext*n(s.addKg)*unit:0;
+  const desc=Math.min(s.couponType==='pct'?flete*n(s.couponVal)/100:n(s.couponVal),flete), net=flete-desc;
+  const fob=rows.length?(n(s.declarado)||sumV):0, exc=s.useFranq?Math.max(0,fob-n(s.franq)):fob;
+  const der=exc*rt('der')/100, te=exc*rt('te')/100, iva=(fob+net+der+te)*rt('iva')/100, gest=rows.length?rt('gestion'):0;
+  const pagos=Math.max(1,Math.floor(n(s.pagos))), srv=sumV*rt('serv')/100, com=(sumV+net+srv)*rt('comis')/100, comF=rows.length?rt('comisF')*pagos:0, per=(sumV+net+srv+com+comF)*rt('percep')/100;
+  const xs=st.extra.map(x=>({x,v:x.off||!rows.length?0:x.type==='pct'?(sumV+net)*n(x.val)/100:x.type==='prod'?sumV*n(x.val)/100:x.type==='usd'?n(x.val):dolar?n(x.val)/dolar:0}));
+  const rec=srv+com+comF+per+xs.reduce((a,o)=>a+o.v,0), taxes=der+te+iva+gest+rec;
+  rows.forEach(r=>{const a=sumV>0?r.value/sumV:1/rows.length,b=sumW>0?r.w/sumW:a;r.flete=net*b;r.tax=(der+te)*a+(fob*a+r.flete+(der+te)*a)*rt('iva')/100+gest*a;r.rec=(sumV>0?srv*r.value/sumV:0)+(sumV+net>0?(rec-srv)*(r.value+r.flete)/(sumV+net):(rec-srv)/rows.length);r.total=r.value+r.flete+r.tax+r.rec});
+  const grand=sumV+net+taxes;
+  calc={rows,grand,dolar};
+  // encabezado
+  $('tot').textContent=m(grand);
+  $('tot2').textContent=dolar?(inArs()?usd(grand):ars(grand*dolar)):'Cargá el dólar para verlo en pesos';
+  $('curUsd').setAttribute('aria-pressed',!inArs());$('curArs').setAttribute('aria-pressed',inArs());
+  const cnt=sum('qty');$('boxKg').textContent=gr(g0);$('boxN').textContent=cnt?cnt+(cnt===1?' producto':' productos'):'vacía';
+  drawBox(rows);
+  // impuestos
+  $('taxBtn').textContent='Impuestos: '+m(taxes);$('taxTot').textContent=m(taxes);
+  const amt={serv:srv,percep:per,comis:com,comisF:comF,iva,der,te,gestion:gest};
+  TX.forEach(t=>{$('ta-'+t[0]).textContent=m(amt[t[0]]);$('tr-'+t[0]).classList.toggle('off',!!st.off[t[0]])});
+  xs.forEach(o=>{$('ta-x'+o.x.id).textContent=o.x.type==='ars'&&!dolar&&n(o.x.val)?'Falta el dólar':m(o.v);$('tr-x'+o.x.id).classList.toggle('off',!!o.x.off)});
+  $('taxPct').textContent=taxes>0?`Son el ${Math.round(taxes/grand*100)}% de todo lo que pagás.`:'';
+  $('dolLbl').textContent=s.pago==='cripto'?'1 dólar cripto (USDT) en pesos ($)':s.pago==='tarjeta'?'1 dólar oficial en pesos ($)':'1 dólar en pesos pagando con '+kname('pay',s.pago);
+  const inPesos=p=>{const d=n(p.dolar),b=sumV+net+srv,c=b*(st.off.comis?0:n(p.comis))/100+(st.off.comisF?0:n(p.comisF)*pagos),q=(b+c)*(st.off.percep?0:n(p.percep))/100;return d&&b?(b+der+te+iva+gest+c+q)*d+xs.reduce((a,o)=>a+(o.x.type==='ars'?(o.x.off?0:n(o.x.val)):o.v*d),0):0};
+  const cmp=Object.keys(st.pay).map(k=>[k,inPesos(vals('pay',k))]).filter(x=>x[1]).sort((a,b)=>a[1]-b[1]);
+  $('payCmp').innerHTML=cmp.map((x,i)=>`<div class="sale"><span>${esc(kname('pay',x[0]))}${i||cmp.length<2?'':' (la más barata)'}</span><b>${ars(x[1])}${i?`<br><small>+${ars(x[1]-cmp[0][1])}</small>`:''}</b></div>`).join('')+(cmp.length<2?'<p class="note" style="margin-top:8px">Para comparar, cargá productos y el dólar de cada forma de pago en «Modificar formas de pago».</p>':'');
+  later();extra(rows,grand,g0,dolar);
+  // envío
+  const cap=(fw+ext*unit)*1000, left=cap-g;
+  $('kgBar').style.width=(kg>0?Math.min(100,g/cap*100):0)+'%';
+  $('kgTxt').textContent=kg>0?`${g>g0?`Te cobran por tamaño: ${gr(g)} en vez de los ${gr(g0)} que pesa. `:''}${gr(g)} de ${gr(cap)} pagados. Envío: ${m(net)}${desc>0?` (con ${m(desc)} de cupón)`:''}. ${left<1?'Estás justo en el límite':'Te entran '+gr(left)+' más sin pagar otro tramo'}; el siguiente suma ${m(n(s.addKg)*unit)}.`:'Agregá productos con su peso para calcular el envío.';
+  // aduana
+  $('fr1').className=s.useFranq?'main':'';$('fr0').className=s.useFranq?'':'main';$('fr1').setAttribute('aria-pressed',!!s.useFranq);$('fr0').setAttribute('aria-pressed',!s.useFranq);
+  $('frBar').style.width=(n(s.franq)?Math.min(100,fob/n(s.franq)*100):0)+'%';
+  $('frTxt').textContent=s.useFranq?`Usás ${usd(fob)} de los ${usd(n(s.franq))} de franquicia. Aduana total: ${m(der+te+iva+gest)}.`:`Todo el valor paga derechos y tasa. Aduana total: ${m(der+te+iva+gest)}.`;
+  const w=[];if(fob>3000)w.push('Superás el tope de USD 3.000 por envío.');if(s.useFranq&&exc>0)w.push(`Te pasás de la franquicia por ${usd(exc)}: ese excedente paga derechos y tasa.`);
+  rows.forEach(r=>{if(r.qty>3)w.push(`${lab(r.it)}: más de 3 iguales supera el máximo de ARCA para uso personal.`)});$('warns').textContent=w.join(' ');
+  // cada producto
+  rows.forEach(r=>{const e=$('res-'+r.it.id);if(e)e.innerHTML=`<b>${m(r.total)}</b> puesto en casa${r.qty>1?`, ${m(r.total/r.qty)} cada uno`:''}${n(r.it.real)?`<br><span class="note">Con peso real: ${gr(n(r.it.real))} c/u</span>`:''}<br><span class="note">Producto ${m(r.value)} + envío ${m(r.flete)} + aduana ${m(r.tax)}${r.rec>0?` + recargos ${m(r.rec)}`:''}</span>`});
+  // resultado
+  const parts=[['Productos y envío interno',sumV,'#8fd3ff'],['Envío internacional',net,'#ffb27a'],...TX.map((t,i)=>[nm(t[0]),amt[t[0]],['#ffd0b0','#b4e89c','#7fd8c8','#a9c4ff','#ffe27a','#f9b3da','#ff9d9d','#cbbdff'][i],t[0]]),...xs.map((o,i)=>[o.x.name||'Otro impuesto',o.v,['#d5d5da','#e6c79c'][i%2],'x'+o.x.id])].filter(p=>p[1]>0);
+  $('stack').innerHTML=parts.map(p=>`<i style="width:${p[1]/grand*100}%;background:${p[2]};opacity:${hi&&hi!==(p[3]||p[0])?.25:1}"></i>`).join('');
+  $('brk').innerHTML=parts.map(p=>`<button data-h="${p[3]||p[0]}" aria-pressed="${hi===(p[3]||p[0])}"><i style="background:${p[2]}"></i><span>${esc(p[0])}${hi===(p[3]||p[0])?`: ${Math.round(p[1]/grand*100)}% del total`:''}</span><b>${m(p[1])}</b></button>`).join('')||'<p class="note">Agregá un producto para ver el desglose.</p>';
+  $('split').innerHTML=st.persons.map(p=>{const its=rows.filter(r=>r.it.person===p.id),t=its.reduce((a,r)=>a+r.total,0);return`<div class="pc" style="--c:${pcol(p.id)}">${esc(p.name||'Sin nombre')}<strong>${m(t)}</strong>${dolar?(inArs()?usd(t):ars(t*dolar)):''}<ul>${its.map(r=>`<li>${esc(lab(r.it))}${r.qty>1?' x'+r.qty:''}: ${m(r.total)}</li>`).join('')||'<li>Sin productos</li>'}</ul></div>`}).join('');
+  const k=1+n(s.margen)/100;$('mgTxt').textContent=n(s.margen)+'%';
+  $('sales').innerHTML=rows.filter(r=>r.qty>0).map(r=>`<div class="sale"><span>${esc(lab(r.it))}</span><b>${m(r.total/r.qty*k)}${r.qty>1?' c/u':''}</b></div>`).join('');
+  $('saleTot').textContent=grand>0?`Cobrás ${m(grand*k)} y ganás ${m(grand*(k-1))}.`:'';
+}
+function extra(rows,grand,g,dolar){
+  const s=st.s,cc=n(s.bl)*n(s.bw)*n(s.bh);
+  $('volTxt').textContent=!cc?'':!n(s.vol)?`${kname('lines',s.linea)} está cargada por peso real: el tamaño no cambia el precio.`:`Peso por tamaño: ${gr(vol(s))}. ${vol(s)>g?'Es mayor que el real, así que se cobra este.':'Es menor que el real, así que se cobra el peso real.'}`;
+  st.items.forEach(it=>{const e=$('wr-'+it.id);if(!e)return;const R=n(it.real),E=n(it.weight),d=R-E;e.textContent=!R?'':!E?`Se usa el peso real: ${gr(R)}.`:!d?'Pesó justo lo estimado.':`Pesó ${gr(Math.abs(d))} ${d>0?'más':'menos'} que lo estimado (${d>0?'+':'−'}${Math.round(Math.abs(d)/E*100)}%). El flete ya usa el real.`});
+  const D=st.deseos,ds=D.reduce((a,i)=>a+(n(i.price)*(n(i.qty)||1)+n(i.ship))/(i.cur==='usd'?1:n(s.rate)||1),0);$('dsTot').textContent=D.length?`${D.length} guardado${D.length>1?'s':''} por ${m(ds)}, sin envío ni impuestos. No suman al pedido.`:'Guardá acá lo que te gusta sin sumarlo al pedido.';
+  // líneas de envío
+  $('lnName').textContent=kname('lines',s.linea);
+  const L=Object.keys(st.lines).filter(k=>n(vals('lines',k).firstKg)).map(k=>[k,fleteOf(vals('lines',k),g)]).sort((a,b)=>a[1]-b[1]);
+  $('lnCmp').innerHTML=g>0?L.map((x,i)=>`<div class="sale"><span>${esc(kname('lines',x[0]))}${!i&&L.length>1?' (la más barata)':''}</span><b>${m(x[1])}${i?`<br><small>+${m(x[1]-L[0][1])}</small>`:''}</b></div>`).join('')+(L.length<2?'<p class="note" style="margin-top:8px">Cargá la tarifa de otra línea para comparar.</p>':''):'<p class="note">Agregá productos con peso para comparar.</p>';
+  // presupuesto
+  const T=n(s.tope),tot=grand*dolar,over=tot-T;$('bdBox').hidden=!(T&&dolar);$('bdBar').style.width=(T?Math.min(100,tot/T*100):0)+'%';
+  $('bdTxt').className=T&&dolar&&over>0?'warn':'';
+  if(!T)$('bdTxt').textContent='';else if(!dolar)$('bdTxt').textContent='Cargá el dólar para comparar con tu presupuesto.';
+  else if(over<=0)$('bdTxt').textContent=`Vas gastando ${ars(tot)}. Te quedan ${ars(-over)}.`;
+  else{const c=rows.filter(r=>r.total*dolar>=over).sort((a,b)=>a.total-b.total)[0];$('bdTxt').textContent=`Te pasás por ${ars(over)}. ${c?`Si sacás ${lab(c.it)}${c.qty>1?' (x'+c.qty+')':''}, bajás unos ${ars(c.total*dolar)}.`:'Vas a tener que sacar más de un producto.'}`}
+  // comprar acá
+  let sv=0,cnt=0;rows.forEach(r=>{const e=$('lo-'+r.it.id);if(!e)return;const L=n(r.it.local),u=r.qty?r.total/r.qty*dolar:0;
+    if(!L||!u){e.textContent=dolar?(u?`Traerlo sale ${ars(u)} c/u.`:'Falta el precio.'):'Cargá el dólar para comparar.';return}
+    const d=L-u;sv+=d*r.qty;cnt++;e.textContent=d>=0?`Conviene traerlo: ${ars(u)} contra ${ars(L)}. Ahorrás ${ars(d)} (${Math.round(d/L*100)}%).`:`Conviene comprarlo acá: traerlo sale ${ars(-d)} más.`});
+  $('localTot').textContent=cnt?(sv>=0?`En total ahorrás ${ars(sv)} trayéndolo.`:`En total gastás ${ars(-sv)} de más trayéndolo.`):'';
+  // franquicias y seguimiento
+  const us=used(),an=Math.floor(n(s.anual));$('frCnt').textContent=`Usaste ${us} de ${an}. Te quedan ${Math.max(0,an-us)} en ${today().slice(0,4)}.`;
+  const I=st.items,done=I.filter(i=>n(i.estado)===4).length;$('sgH').textContent=I.length?`Llegaron ${done} de ${I.length} productos`:'Todavía no hay productos para seguir';
+  $('sgBar').style.width=(I.length?I.reduce((a,i)=>a+n(i.estado),0)/(I.length*4)*100:0)+'%';
+  // ventas
+  let co=0,de=0,ga=0;st.ventas.forEach((v,i)=>{const t=n(v.price)*n(v.qty),w=t-n(v.cost)*n(v.qty);v.paid?co+=t:de+=t;ga+=w;const e=$('vg-'+i);if(e)e.textContent=w>=0?`Ganás ${ars(w)}`:`Perdés ${ars(-w)}`});
+  $('vtK').innerHTML=[['Ganancia total',ga,'hi'],['Ya cobraste',co,''],['Te deben',de,'']].map(x=>`<div class="${x[2]}">${x[0]}<strong>${ars(x[1])}</strong></div>`).join('');
+}
+const gi=(p,l,t='number',ph='0')=>`<label>${l}<input id="g-${p.replace(/\./g,'-')}" data-g="${p}" type="${t}" ${t==='number'?'inputmode="decimal" min="0" step="any"':''} value="${esc(get(p))}" placeholder="${ph}"></label>`;
+function lists(){
+  for(const g of['pay','lines'])$('ed-'+g).innerHTML=Object.keys(st[g]).map(k=>`<div class="card"><div class="hd"><input id="nm-${g}-${k}" data-g="${g}.${k}.name" value="${esc(st[g][k].name)}" aria-label="Nombre" placeholder="Nombre"><button data-sw="${g}:${k}" class="${act(g,k)?'main':''}" aria-pressed="${act(g,k)}">${act(g,k)?'En uso':'Usar'}</button></div><div class="two">${KD[g][2].map(f=>gi(path(g,k,f[0]),f[1])).join('')}</div>${DEF[g][k]?'':`<button data-kx="${g}:${k}">Borrar</button>`}</div>`).join('');
+  document.querySelectorAll('.pays').forEach(e=>e.innerHTML=Object.keys(st.pay).map(k=>`<button data-sw="pay:${k}" class="${act('pay',k)?'main':''}" aria-pressed="${act('pay',k)}">${esc(kname('pay',k))}</button>`).join(''));
+  $('local').innerHTML=st.items.map((it,i)=>`<div class="loc"><b>${esc(lab(it))}</b><input id="g-items-${i}-local" data-g="items.${i}.local" type="number" inputmode="decimal" min="0" step="any" value="${esc(it.local)}" placeholder="$ acá" aria-label="Precio en Argentina de ${esc(lab(it))}"><p id="lo-${it.id}"></p></div>`).join('')||'<p class="note">Agregá productos para comparar.</p>';
+  $('sgAll').innerHTML=ES.map((e,i)=>`<button data-all="${i}">${e}</button>`).join('');
+  $('sgList').innerHTML=st.items.map((it,i)=>{const ok=/^https?:\/\//i.test(it.link||'');return`<div class="card" style="--c:${pcol(it.person)}"><div class="hd" style="align-items:center">${svg(typ(it),'ico')}<b>${esc(lab(it))}${n(it.qty)>1?' x'+n(it.qty):''}</b></div><div class="est">${ES.map((e,j)=>`<button data-es="${j}" data-id="${it.id}" class="${n(it.estado)===j?'main':''}" aria-pressed="${n(it.estado)===j}">${e}</button>`).join('')}</div>${gi(`items.${i}.real`,'Peso real en el depósito, c/u (g)')}<p class="note" id="wr-${it.id}"></p>${gi(`items.${i}.link`,'Link del vendedor','url','https://')}<a class="btn" id="lk-${i}" target="_blank" rel="noopener noreferrer" ${ok?`href="${esc(it.link)}"`:'hidden'}>Abrir link</a>${gi(`items.${i}.track`,'Número de seguimiento','text','')}${gi(`items.${i}.nota`,'Nota','text','')}</div>`}).join('');
+  $('envios').innerHTML=st.envios.map((e,i)=>`<div class="env"><input type="date" id="g-env-${i}-d" data-g="envios.${i}.date" value="${esc(e.date)}" aria-label="Fecha del envío"><input id="g-env-${i}-n" data-g="envios.${i}.name" value="${esc(e.name)}" placeholder="Qué trajiste" aria-label="Descripción"><button data-xenv="${i}" aria-label="Borrar envío">×</button></div>`).join('');
+  $('dsList').innerHTML=st.deseos.map((it,i)=>{const ok=/^https?:\/\//i.test(it.link||''),c=it.cur==='usd'?'US$':'¥';return`<div class="card"><div class="hd"><input id="g-d${i}-n" data-g="deseos.${i}.name" value="${esc(it.name)}" aria-label="Producto deseado" placeholder="${T[typ(it)][0]==='Otro'?'Producto':T[typ(it)][0]}"><button data-dc="${i}" aria-label="Cambiar moneda, ahora ${c}">${c}</button></div><div class="two">${gi(`deseos.${i}.price`,'Precio ('+c+')')}${gi(`deseos.${i}.weight`,'Peso (g)')}</div>${gi(`deseos.${i}.link`,'Link','url','https://')}<a class="btn" id="dl-${i}" target="_blank" rel="noopener noreferrer" ${ok?`href="${esc(it.link)}"`:'hidden'}>Abrir link</a>${gi(`deseos.${i}.nota`,'Nota','text','Talle, color, vendedor')}<div class="row"><button class="main" data-dp2="${i}">Pasar al pedido</button><button data-dx2="${i}">Borrar</button></div></div>`}).join('');
+  $('vtNew').innerHTML=st.items.map(it=>`<button data-vt="${it.id}">+ ${esc(lab(it))}</button>`).join('')+'<button data-vt="0">+ Otra cosa</button>';
+  $('vtList').innerHTML=st.ventas.map((v,i)=>`<div class="card"><div class="hd"><input id="g-v${i}-n" data-g="ventas.${i}.name" value="${esc(v.name)}" aria-label="Producto vendido" placeholder="Producto"></div><div class="two">${gi(`ventas.${i}.price`,'Vendido a c/u ($)')}${gi(`ventas.${i}.cost`,'Te costó c/u ($)')}${gi(`ventas.${i}.qty`,'Cantidad')}${gi(`ventas.${i}.who`,'Comprador','text','Nombre')}${gi(`ventas.${i}.date`,'Fecha','date','')}</div><b id="vg-${i}"></b><div class="row"><button data-vp="${i}" class="${v.paid?'main':''}" aria-pressed="${!!v.paid}">${v.paid?'Pagado':'Te debe'}</button><button data-vx="${i}">Borrar</button></div></div>`).join('');
+}
+let selK=null, spT;
+const later=()=>{clearTimeout(spT);if(st.ui.tab==='dividir')spT=setTimeout(split,120)};
+function plan(){
+  const s=st.s,rate=n(s.rate)||1,dolar=n(s.dolar),U=[];
+  st.items.forEach(it=>{const q=Math.floor(n(it.qty)),c=it.cur==='usd'?1:rate;for(let i=0;i<q;i++)U.push({it,v:(n(it.price)+n(it.ship)/q)/c,w:W(it)})});
+  const N=U.length,tV=U.reduce((a,u)=>a+u.v,0),tW=U.reduce((a,u)=>a+u.w,0)||1,fs=n(s.declarado)&&tV?n(s.declarado)/tV:1,iva=rt('iva')/100,dt=(rt('der')+rt('te'))/100,unit=n(s.addUnit)||1,max=n(s.maxKg)*1000,quedan=s.useFranq?Math.max(0,Math.floor(n(s.anual))-used()):0;
+  const X=st.extra.filter(x=>!x.off),xp=X.filter(x=>x.type==='pct').reduce((a,x)=>a+n(x.val),0)/100,xv=X.filter(x=>x.type==='prod').reduce((a,x)=>a+n(x.val),0)/100,xf=X.reduce((a,x)=>a+(x.type==='usd'?n(x.val):x.type==='ars'&&dolar?n(x.val)/dolar:0),0);
+  const cf=rt('comisF')*(1+rt('percep')/100),pagos=Math.max(1,Math.floor(n(s.pagos))),com=rt('comis')/100,mul=(1+com)*(1+rt('percep')/100),rec=mul-1+xp,sv=rt('serv')/100*mul;
+  const box=(ids,first)=>{let V=0,G=0,rep=0;const c={};for(const i of ids){const u=U[i];V+=u.v;G+=u.w;if((c[u.it.id]=(c[u.it.id]||0)+1)>3)rep++}
+    const g0=G>0?G+n(s.packG):0,g=g0>0?Math.max(g0,vol(s)*G/tW):0,kg=g/1000,fw=n(s.firstW)||1,ext=kg<=fw?0:Math.ceil((kg-fw)/unit-1e-9);let fl=kg>0?n(s.firstKg)+ext*n(s.addKg)*unit:0;
+    fl-=s.couponType==='pct'?Math.min(fl,fl*n(s.couponVal)/100):first?Math.min(fl,n(s.couponVal)):0;
+    const F=V*fs,full=V+fl+F*dt+(F+fl+F*dt)*iva+rt('gestion')+(V+fl)*rec+V*sv+V*xv+xf+cf*(first?pagos:1);
+    return{V,g,F,rep,left:(fw+ext*unit)*1000-g,full,save:Math.min(F,n(s.franq))*dt*(1+iva),bad:(F>3000?1:0)+(max&&g>max?1:0)}};
+  const total=bs=>{const sv=bs.map(b=>b.save).sort((a,b)=>b-a).slice(0,quedan).reduce((a,b)=>a+b,0);return bs.reduce((a,b)=>a+b.full+b.bad*1e6+b.rep*.01,0)-sv};
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const solve=k=>{let best=null;
+    for(let t=0;t<(N>40?4:10);t++){
+      const bins=Array.from({length:k},()=>[]),ord=[...U.keys()].sort((a,b)=>t%2?U[b].w-U[a].w:U[b].v-U[a].v),sum=Array(k).fill(0);
+      if(t>1)for(let i=N-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
+      ord.forEach((u,i)=>{const b=i<k?i:t>1?Math.floor(rnd()*k):sum.indexOf(Math.min(...sum));bins[b].push(u);sum[b]+=t%2?U[u].w:U[u].v});
+      const bs=bins.map((b,i)=>box(b,!i));let cur=total(bs),go=k>1,it=0;
+      const tryIt=(a,b,na,nb)=>{const oa=bs[a],ob=bs[b];bs[a]=box(na,!a);bs[b]=box(nb,!b);const c=total(bs);if(c<cur-1e-7){cur=c;bins[a]=na;bins[b]=nb;return true}bs[a]=oa;bs[b]=ob;return false};
+      while(go&&it++<60){go=false;
+        for(let a=0;a<k;a++)for(let b=0;b<k;b++){if(a===b)continue;
+          for(const u of[...bins[a]])if(bins[a].length>1&&bins[a].includes(u)&&tryIt(a,b,bins[a].filter(x=>x!==u),[...bins[b],u]))go=true;
+          if(a<b&&N<=60)for(const u of[...bins[a]])for(const v of[...bins[b]])if(U[u].it!==U[v].it&&bins[a].includes(u)&&bins[b].includes(v)&&tryIt(a,b,[...bins[a].filter(x=>x!==u),v],[...bins[b].filter(x=>x!==v),u]))go=true}}
+      if(!best||cur<best.cur)best={cur,bins:bins.map(b=>[...b]),bs:[...bs]}}
+    const rank=best.bs.map((b,i)=>[b.save,i]).sort((a,b)=>b[0]-a[0]).slice(0,quedan).map(x=>x[1]);
+    const boxes=best.bs.map((b,i)=>{const c=new Map;best.bins[i].forEach(u=>c.set(U[u].it,(c.get(U[u].it)||0)+1));return{...b,fr:rank.includes(i),cost:b.full-(rank.includes(i)?b.save:0),its:[...c]}});
+    return{k,boxes,cost:boxes.reduce((a,b)=>a+b.cost,0),bad:boxes.reduce((a,b)=>a+b.bad,0)}};
+  return{N,quedan,res:N&&N<=150?Array.from({length:Math.min(5,N)},(_,i)=>solve(i+1)):[]};
+}
+const envs=k=>k===1?'1 envío':k+' envíos';
+function split(){
+  const{N,quedan,res}=plan();
+  if(!res.length){$('spH').textContent='¿En cuántos envíos conviene?';$('spWhy').textContent=N>150?'Hasta 150 productos por vez.':'Agregá tus productos con precio y peso, y acá ves cómo repartirlos.';$('spOpts').innerHTML=$('spBoxes').innerHTML=$('spWarn').textContent='';return}
+  const best=res.reduce((a,b)=>b.bad<a.bad||b.bad===a.bad&&b.cost<a.cost-.005?b:a),sel=res.find(x=>x.k===selK)||best,top=Math.max(...res.map(x=>x.cost)),one=res[0];
+  $('spH').textContent=`Te conviene mandar ${envs(best.k)}`;
+  $('spWhy').textContent=best.k===1?(res[1]?`Dividirlo en 2 te sale ${m(res[1].cost-one.cost)} más, porque volvés a pagar el primer kilo.`:'Con un solo producto no hay nada que dividir.'):one.bad?'En un solo envío te pasás del tope de valor o de peso.':`Ahorrás ${m(one.cost-best.cost)} contra mandar todo junto.`;
+  $('spOpts').innerHTML=res.map(x=>`<button class="opt" data-k="${x.k}" aria-pressed="${x===sel}"><span>${envs(x.k)}</span><span class="bar"><i style="width:${x.cost/top*100}%"></i></span><b>${m(x.cost)}<small>${x.bad?'Pasa el tope':x===best?'Más conveniente':'+'+m(Math.max(0,x.cost-best.cost))}</small></b></button>`).join('');
+  $('spBoxes').innerHTML=sel.boxes.map((b,i)=>`<div class="pc" style="--c:${PC[i]}">Envío ${i+1}<strong>${m(b.cost)}</strong>${gr(b.g)}, productos por ${usd(b.V)}<ul>${b.its.map(([it,q])=>`<li>${q>1?q+' x ':''}${esc(lab(it))}</li>`).join('')}</ul><p style="font-size:14px;margin-top:8px">${b.fr?(b.F>n(st.s.franq)?`Usa franquicia, pero se pasa por ${usd(b.F-n(st.s.franq))}.`:'Entra en la franquicia.'):'Sin franquicia: paga derechos y tasa.'}${b.g&&b.left>=1?` Le entran ${gr(b.left)} más por el mismo flete.`:''}</p></div>`).join('');
+  const w=[],mis=st.items.filter(i=>n(i.qty)>0&&(!n(i.price)||!W(i)));
+  if(mis.length)w.push('Falta precio o peso en: '+mis.map(lab).join(', ')+'. El resultado puede cambiar.');
+  if(sel.bad)w.push('Algún envío supera el tope de USD 3.000 o tu máximo de kilos.');
+  if(st.s.useFranq&&sel.k>quedan)w.push(`Te quedan ${quedan} franquicias y este plan usa ${sel.k} envíos.`);
+  if(sel.boxes.some(b=>b.rep))w.push('Hay más de 3 iguales en un envío: supera el máximo de ARCA para uso personal.');
+  $('spWarn').textContent=w.join(' ');
+}
+let boxSig='';
+function drawBox(rows){
+  const all=rows.flatMap(r=>Array(Math.min(12,Math.floor(r.qty))).fill(r.it)).slice(0,12);
+  const sig=all.map(i=>i.id+typ(i)+pcol(i.person)).join();if(sig===boxSig)return;boxSig=sig;
+  const N=all.length,front=Math.min(N,6);
+  $('boxItems').innerHTML=all.map((it,i)=>{const back=i>=6,c=back?N-6:front,j=back?i-6:i,x=180+(j-(c-1)/2)*(c>4?37:46)-32,y=back?28:78+(j%2)*8;
+    return{back,h:`<g transform="translate(${x} ${y}) rotate(${(i*37%21)-10} 32 32) scale(1.4)"><g class="${it.id===fresh?'drop':''}" color="${pcol(it.person)}" stroke="#111" stroke-width="1.6" stroke-linejoin="round">${T[typ(it)][2]}</g></g>`}}).sort((a,b)=>b.back-a.back).map(o=>o.h).join('');fresh=null;
+}
+const num=(it,f,l,ph)=>`<label>${l}<input id="i-${it.id}-${f}" type="number" inputmode="decimal" min="0" step="any" data-id="${it.id}" data-f="${f}" value="${esc(it[f])}" placeholder="${ph}"></label>`;
+function render(){
+  document.documentElement.style.setProperty('--band',(BANDS[st.ui.band]||BANDS[0])[1]);
+  $('swatches').innerHTML=BANDS.map((b,i)=>`<button class="sw" data-b="${i}" aria-pressed="${i===st.ui.band}" aria-label="${b[0]}" title="${b[0]}" style="background:${b[1]}"></button>`).join('');
+  document.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.t===st.ui.tab;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on});
+  const tr=(k,on,name,mid,del)=>`<div class="tx" id="tr-${k}"><input type="checkbox" id="tc-${k}" data-on="${k}" ${on?'checked':''} aria-label="Contar ${esc(name)}"><input class="nm" id="tn-${k}" data-nm="${k}" value="${esc(name)}" aria-label="Nombre del impuesto" placeholder="Nombre">${mid}<b id="ta-${k}"></b>${del}</div>`;
+  $('taxList').innerHTML=TX.map(t=>tr(t[0],!st.off[t[0]],nm(t[0]),`<input class="v" id="s-${t[0]}" data-s="${t[0]}" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Valor"><span class="u note">${t[2]}</span>`,'')).join('')
+    +st.extra.map(x=>tr('x'+x.id,!x.off,x.name,`<input class="v" id="tv-${x.id}" data-xv="${x.id}" value="${esc(x.val)}" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Valor"><select class="u" id="tu-${x.id}" data-xu="${x.id}" aria-label="Cómo se calcula">${UN.map(u=>`<option value="${u[0]}" ${u[0]===x.type?'selected':''}>${u[1]}</option>`).join('')}</select>`,`<button data-dx="${x.id}" aria-label="Borrar impuesto">×</button>`)).join('');
+  document.querySelectorAll('[data-s]').forEach(e=>e.value=st.s[e.dataset.s]);
+  $('persons').innerHTML=st.persons.map(p=>`<span class="per" style="--c:${pcol(p.id)}"><input id="p-${p.id}" aria-label="Nombre" data-p="${p.id}" value="${esc(p.name)}">${st.persons.length>1?`<button data-dp="${p.id}" aria-label="Quitar a ${esc(p.name)}">×</button>`:''}</span>`).join('')+'<button data-ap>+ Persona</button>';
+  $('items').innerHTML=st.items.map(it=>`<div class="item" style="--c:${pcol(it.person)}">
+    <div class="hd">${svg(typ(it),'ico')}<input id="i-${it.id}-name" aria-label="Nombre del producto" data-id="${it.id}" data-f="name" value="${esc(it.name)}" placeholder="${T[typ(it)][0]}"></div>
+    <div class="row" role="group" aria-label="Moneda del precio"><span class="note">Precio en</span>${[['cny','Yuanes ¥'],['usd','Dólares US$']].map(c=>`<button class="cu" data-cur="${c[0]}" data-id="${it.id}" aria-pressed="${(it.cur||'cny')===c[0]}">${c[1]}</button>`).join('')}</div>
+    <div class="f"><label>Cantidad<span class="step"><button data-q="-1" data-id="${it.id}" aria-label="Uno menos">−</button><input id="i-${it.id}-qty" type="number" inputmode="numeric" min="0" step="1" data-id="${it.id}" data-f="qty" value="${esc(it.qty)}"><button data-q="1" data-id="${it.id}" aria-label="Uno más">+</button></span></label>
+    ${num(it,'price','Precio c/u ('+(it.cur==='usd'?'US$':'¥')+')','0')}${num(it,'weight','Peso c/u (g)','0')}${num(it,'ship','Envío interno ('+(it.cur==='usd'?'US$':'¥')+')','0')}</div>
+    ${st.persons.length>1?`<div class="row" role="group" aria-label="Para quién es">${st.persons.map(p=>`<button class="pp" style="--c:${pcol(p.id)}" data-who="${p.id}" data-id="${it.id}" aria-pressed="${p.id===it.person}">${esc(p.name||'Sin nombre')}</button>`).join('')}</div>`:''}
+    <div class="row" style="justify-content:space-between"><div class="res" id="res-${it.id}"></div><div class="row"><button data-later="${it.id}">Guardar para después</button><button data-dup="${it.id}">Duplicar</button><button data-del="${it.id}">Quitar</button></div></div></div>`).join('')||'<p class="item">La caja está vacía. Tocá una prenda de arriba para empezar.</p>';
+  $('saved').innerHTML=orders.map(o=>`<span class="row" style="gap:2px"><button data-lo="${o.id}">${esc(o.name)}</button><button data-xo="${o.id}" aria-label="Borrar ${esc(o.name)}">×</button></span>`).join('');
+  lists();compute();
+}
+const change=f=>{snap();f();save();render()};
+$('presets').innerHTML=Object.entries(T).map(([k,t])=>`<button data-add="${k}">${svg(k,'ico')}${t[0]}</button>`).join('');
+$('packs').innerHTML=[0,100,200,400].map(g=>`<button data-pack="${g}">${g?'+'+g+' g':'Sin caja'}</button>`).join('');
+$('coupons').innerHTML=[0,5,10,15,20].map(g=>`<button data-cup="${g}">${g?g+'%':'Sin cupón'}</button>`).join('');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,it=st.items.find(i=>i.id==d.id);
+  // un botón dentro de <label> no debe mover el foco al input
+  if(b.closest('label'))e.preventDefault();
+  if(d.add)change(()=>{const id=fresh=st.nextId++,l=st.items[st.items.length-1];st.items.push({id,type:d.add,name:'',qty:1,price:'',weight:est(d.add),ship:'',cur:l&&l.cur||'cny',person:l?l.person:st.persons[0].id})}),toast(T[d.add][0]+' a la caja. Cargale el precio abajo.');
+  else if(d.q)change(()=>{it.qty=Math.max(1,n(it.qty)+ +d.q);if(+d.q>0)fresh=it.id});
+  else if(d.cur){if((it.cur||'cny')!==d.cur)change(()=>{const k=n(st.s.rate)||1,c=v=>v===''||v==null?'':+(d.cur==='usd'?n(v)/k:n(v)*k).toFixed(2);it.price=c(it.price);it.ship=c(it.ship);it.cur=d.cur})}
+  else if(d.who)change(()=>it.person=+d.who);
+  else if(d.dup)change(()=>{const i=st.items.findIndex(x=>x.id==d.dup),id=fresh=st.nextId++;st.items.splice(i+1,0,{...st.items[i],id})});
+  else if(d.del){change(()=>st.items=st.items.filter(x=>x.id!=d.del));toast('Producto quitado. Podés deshacerlo arriba.')}
+  else if('ap'in d)change(()=>st.persons.push({id:st.nextId++,name:'Persona '+(st.persons.length+1)}));
+  else if(d.dp)change(()=>{st.persons=st.persons.filter(p=>p.id!=d.dp);st.items.forEach(i=>{if(i.person==d.dp)i.person=st.persons[0].id})});
+  else if(d.pack)change(()=>st.s.packG=+d.pack);
+  else if(d.sw){const[g,k]=d.sw.split(':');if(!act(g,k))change(()=>sw(g,k))}
+  else if(d.nk)change(()=>{const g=d.nk,k='x'+st.nextId++;st[g][k]={name:'',...(g==='pay'?{dolar:'',percep:'',comis:'',comisF:''}:{firstKg:'',addKg:'',addUnit:1,firstW:1,vol:''})}}),$('nm-'+d.nk+'-'+Object.keys(st[d.nk]).pop()).focus();
+  else if(d.kx){const[g,k]=d.kx.split(':');change(()=>{if(act(g,k))sw(g,KD[g][3]);delete st[g][k]});toast('Borrado. Podés deshacerlo arriba.')}
+  else if(d.es)change(()=>it.estado=+d.es);
+  else if(d.all)change(()=>st.items.forEach(i=>i.estado=+d.all));
+  else if('nenv'in d)change(()=>st.envios.push({id:st.nextId++,date:today(),name:''}));
+  else if(d.xenv)change(()=>st.envios.splice(+d.xenv,1));
+  else if('nd'in d){change(()=>st.deseos.unshift({id:st.nextId++,name:'',qty:1,price:'',weight:'',ship:'',cur:'cny',link:'',nota:'',person:st.persons[0].id}));$('g-d0-n').focus()}
+  else if(d.dc)change(()=>{const i=st.deseos[d.dc],k=n(st.s.rate)||1,u=i.cur==='usd',c=v=>v===''||v==null?'':+(u?n(v)*k:n(v)/k).toFixed(2);i.price=c(i.price);i.ship=c(i.ship);i.cur=u?'cny':'usd'});
+  else if(d.dp2){change(()=>{const[i]=st.deseos.splice(+d.dp2,1);if(!st.persons.some(p=>p.id===i.person))i.person=st.persons[0].id;fresh=i.id;st.items.push(i)});toast('Ya está en el pedido, en la pestaña Productos.')}
+  else if(d.dx2){change(()=>st.deseos.splice(+d.dx2,1));toast('Borrado. Podés deshacerlo arriba.')}
+  else if(d.later){change(()=>{const k=st.items.findIndex(x=>x.id==d.later);st.deseos.unshift(...st.items.splice(k,1))});toast('Pasó a tu lista de deseos.')}
+  else if(d.vt){const R=calc.rows.find(x=>x.it.id==d.vt),c=R&&R.qty?Math.round(R.total/R.qty*calc.dolar):'';change(()=>st.ventas.unshift({id:st.nextId++,name:R?lab(R.it):'',qty:1,cost:c||'',price:c?Math.round(c*(1+n(st.s.margen)/100)):'',who:'',paid:false,date:today()}));toast('Venta anotada. Revisá el precio y el comprador.')}
+  else if(d.vp)change(()=>st.ventas[d.vp].paid=!st.ventas[d.vp].paid);
+  else if(d.vx){change(()=>st.ventas.splice(+d.vx,1));toast('Venta borrada. Podés deshacerlo arriba.')}
+  else if(d.k){selK=+d.k;split()}
+  else if('nx'in d){let id;change(()=>{id=st.nextId++;st.extra.push({id,name:'',val:'',type:'pct'})});$('tn-x'+id).focus()}
+  else if(d.dx){change(()=>st.extra=st.extra.filter(x=>x.id!=d.dx));toast('Impuesto borrado. Podés deshacerlo arriba.')}
+  else if('rt'in d){change(()=>{TX.forEach(t=>st.s[t[0]]=DEF.s[t[0]]??'');if(DEF.pay[st.s.pago])['percep','comis','comisF'].forEach(k=>st.s[k]=DEF.pay[st.s.pago][k]);st.off={};st.names={}});toast('Valores originales. Los que agregaste vos siguen.')}
+  else if(d.cup)change(()=>{st.s.couponType='pct';st.s.couponVal=+d.cup||''});
+  else if(d.b){st.ui.band=+d.b;save();render()}
+  else if(d.t){st.ui.tab=d.t;save();render();const t=$('tab-'+d.t),p=t.parentNode;p.scrollLeft=t.offsetLeft-p.offsetLeft-60}
+  else if(d.h){hi=hi===d.h?null:d.h;compute()}
+  else if(d.lo){const o=orders.find(x=>x.id==d.lo);change(()=>{const c=st,x=norm(o.data);st={...x,ui:c.ui,ventas:c.ventas,envios:c.envios,deseos:c.deseos,reales:c.reales,pay:{...c.pay,...x.pay},lines:{...c.lines,...x.lines},nextId:Math.max(c.nextId,x.nextId)}});toast('Abriste «'+o.name+'».')}
+  else if(d.xo){if(d.sure){orders=orders.filter(x=>x.id!=d.xo);write(OKEY,orders);render()}else{d.sure=1;b.textContent='¿Borrar?';setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent='×'}},3000)}}
+});
+document.addEventListener('input',e=>{const x=e.target,d=x.dataset;
+  const ex=k=>st.extra.find(o=>'x'+o.id===k);
+  if(d.on){const o=ex(d.on);if(o)o.off=!x.checked;else st.off[d.on]=!x.checked}
+  else if(d.nm){const o=ex(d.nm);if(o)o.name=x.value;else st.names[d.nm]=x.value}
+  else if(d.xv)ex('x'+d.xv).val=x.value;else if(d.xu)ex('x'+d.xu).type=x.value;
+  else if(d.g){put(d.g,x.value);const a=d.g.split('.');if(a[0]==='items'&&a[2]==='real'){const it=st.items[a[1]];if(n(x.value))st.reales[it.id]={t:typ(it),w:x.value};else delete st.reales[it.id]}if((a[0]==='items'||a[0]==='deseos')&&a[2]==='link'){const l=$((a[0]==='items'?'lk-':'dl-')+a[1]),ok=/^https?:\/\//i.test(x.value);l.hidden=!ok;if(ok)l.href=x.value}
+    if(a[2]==='name'&&a[0]==='pay')document.querySelectorAll('.pays [data-sw="pay:'+a[1]+'"]').forEach(b=>b.textContent=x.value||'Sin nombre')}
+  else if(d.s)st.s[d.s]=x.value;else if(d.f)st.items.find(i=>i.id==d.id)[d.f]=x.value;else if(d.p){st.persons.find(p=>p.id==d.p).name=x.value;document.querySelectorAll(`[data-who="${d.p}"]`).forEach(b=>b.textContent=x.value||'Sin nombre')}else return;
+  document.querySelectorAll('[data-s],[data-g]').forEach(e=>{if(e!==x){const v=get(e.dataset.g||'s.'+e.dataset.s)??'';if(e.value!=v)e.value=v}});
+  save();compute()});
+document.addEventListener('focusin',e=>{const d=e.target.dataset;if(d&&(d.s||d.g||d.f||d.p||d.on||d.nm||d.xv||d.xu)){const j=JSON.stringify(st);if(hist[hist.length-1]!==j)snap()}});
+$('undo').onclick=()=>{const cur=JSON.stringify(st);let p;do p=hist.pop();while(p===cur&&hist.length);if(p&&p!==cur){const ui=st.ui;st=norm(JSON.parse(p));st.ui=ui;save();render()}$('undo').disabled=!hist.length};
+$('curUsd').onclick=()=>{st.ui.cur='usd';save();compute()};
+$('curArs').onclick=()=>{st.ui.cur='ars';save();if(n(st.s.dolar))compute();else{st.ui.tab='productos';render();$('s-dolar').focus();toast('Cargá primero a cuánto está el dólar.')}};
+$('fr1').onclick=()=>change(()=>st.s.useFranq=true);$('fr0').onclick=()=>change(()=>st.s.useFranq=false);
+$('saveOrd').onclick=()=>{if(!st.items.length)return toast('Agregá al menos un producto.');const name=$('ordName').value.trim()||'Pedido del '+new Date().toLocaleDateString('es-AR'),{ui,ventas,envios,deseos,reales,...data}=clone(st);orders.push({id:Date.now(),name,data});const ok=write(OKEY,orders);$('ordName').value='';render();toast(ok?'Pedido guardado.':'Este navegador no dejó guardarlo.')};
+$('reset').onclick=()=>{change(()=>{st.items=[];st.s.couponVal='';st.s.declarado=''});toast('Caja vacía. Si fue sin querer, tocá Deshacer.')};
+$('copy').onclick=async()=>{const{rows,grand,dolar}=calc,two=v=>usd(v)+(dolar?' = '+ars(v*dolar):'');let t='Pedido CSSBuy\n';
+  st.persons.forEach(p=>{const its=rows.filter(r=>r.it.person===p.id);if(its.length)t+=`\n*${p.name||'Sin nombre'}*: ${two(its.reduce((a,r)=>a+r.total,0))}\n`+its.map(r=>`  • ${lab(r.it)}${r.qty>1?' x'+r.qty:''}: ${usd(r.total)}\n`).join('')});
+  t+=`\nTotal: ${two(grand)}`;try{await navigator.clipboard.writeText(t);toast('Copiado. Pegalo en WhatsApp.')}catch(e){toast('No se pudo copiar en este navegador.')}};
+const BK='cssbuy-calc-copia';
+const bkInfo=()=>{const t=read(BK),d=t?Math.floor((Date.now()-t)/864e5):0;$('bkInfo').textContent=t?`Última copia: ${new Date(t).toLocaleDateString('es-AR')}${d>13?`, hace ${d} días. Conviene hacer otra.`:'.'}`:'Todavía no hiciste ninguna copia en este navegador.'};
+// deja solo datos con la forma esperada antes de usarlos
+const clean=o=>{const x=norm(o,1),num=v=>Number.isFinite(+v)?+v:st.nextId++,arr=a=>(Array.isArray(a)?a:[]).filter(i=>i&&typeof i==='object');
+  for(const k of['persons','items','extra','ventas','envios','deseos'])x[k]=arr(x[k]).map(i=>({...i,id:num(i.id)}));
+  if(!x.persons.length)x.persons=clone(DEF.persons);
+  for(const k of['items','deseos'])x[k].forEach(i=>{i.person=x.persons.some(p=>p.id===i.person)?i.person:x.persons[0].id;i.cur=i.cur==='usd'?'usd':'cny'});
+  x.extra.forEach(e=>{if(!UN.some(u=>u[0]===e.type))e.type='pct'});
+  for(const g of['pay','lines']){for(const k in x[g])if(!/^\w+$/.test(k)||!x[g][k]||typeof x[g][k]!=='object')delete x[g][k];if(!x[g][x.s[KD[g][0]]])x.s[KD[g][0]]=KD[g][3]}
+  for(const k of['off','names','reales'])if(!x[k]||typeof x[k]!=='object')x[k]={};
+  x.ui={cur:x.ui.cur==='ars'?'ars':'usd',tab:'productos',band:BANDS[x.ui.band]?+x.ui.band:0};
+  x.nextId=Math.max(n(x.nextId),2,...['persons','items','extra','ventas','envios','deseos'].flatMap(k=>x[k].map(i=>i.id+1)));return x};
+$('bkCopy').onclick=async()=>{const t=JSON.stringify({app:'cssbuy-calc',fecha:today(),st,orders});$('bkTxt').value=t;try{await navigator.clipboard.writeText(t);write(BK,Date.now());bkInfo();toast('Copia hecha. Pegala en tus notas.')}catch(e){$('bkTxt').focus();$('bkTxt').select();toast('Copiá a mano el texto que quedó seleccionado.')}};
+let sure=0;$('bkLoad').onclick=e=>{const b=e.currentTarget;let o;try{o=JSON.parse($('bkTxt').value.trim())}catch(x){}
+  if(!o||o.app!=='cssbuy-calc'||!o.st||!o.st.s){$('bkTxt').focus();return toast($('bkTxt').value.trim()?'Ese texto no es una copia completa.':'Pegá primero el texto de tu copia.')}
+  if(!sure){sure=1;b.textContent='¿Reemplazar todo? Tocá de nuevo';setTimeout(()=>{sure=0;b.textContent='Restaurar'},4000);return}
+  try{const x=clean(o.st),R=(Array.isArray(o.orders)?o.orders:[]).filter(q=>q&&q.data&&q.data.s).map(q=>({id:+q.id||Date.now(),name:String(q.name),data:(({ui,ventas,envios,deseos,reales,...z})=>z)(clean(q.data))}));
+    snap();st=x;orders=[...orders.filter(q=>!R.some(z=>z.id===q.id)),...R];const ok=write(OKEY,orders)&&save()!==false;$('bkTxt').value='';render();toast(ok?'Datos restaurados.':'Se cargaron, pero este navegador no los guarda.')}catch(x){toast('No se pudo restaurar esa copia.')}};
+bkInfo();
+const hot=window.claude?.hot, start=d=>{if(d&&d.s)st=norm(d,1);render()};
+hot?.snapshot?.(()=>st);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
