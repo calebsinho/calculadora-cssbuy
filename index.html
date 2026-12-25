@@ -3,9 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de pedidos CSSBuy</title>
+<title>Calculadora CSSBuy Argentina: cuánto sale traer tu pedido de China</title>
 <meta name="claude:search" content="Calculadora interactiva de pedidos por agente de compras CSSBuy. Se agregan prendas con botones, con precio en yuanes o dólares, se ven caer en una caja dibujada, y calcula envío SAL por kilo, aduana argentina, impuestos editables, comparación de formas de pago como cripto, Wise, PIX, Alipay y tarjeta, cómo dividir la compra en varios envíos, comparación de líneas, presupuesto, seguimiento, control de ventas, lista de deseos y copia de seguridad, total en dólares y pesos, cuánto paga cada persona y precio de reventa. Colores claros a elección, pestañas y pedidos guardados.">
-<meta name="robots" content="noindex">
+<meta name="description" content="Calculá gratis cuánto te sale un pedido de CSSBuy a Argentina: productos en yuanes, envío, aduana, comisiones y dólar cripto. Escribilo o dictalo y te da el total puesto en tu casa.">
+<link rel="canonical" href="https://calebsinho.github.io/calculadora-cssbuy/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://calebsinho.github.io/calculadora-cssbuy/">
+<meta property="og:title" content="¿Cuánto te sale traerlo de China?">
+<meta property="og:description" content="Escribí tu pedido y te digo el total puesto en tu casa, con envío e impuestos. Gratis.">
+<meta property="og:image" content="https://calebsinho.github.io/calculadora-cssbuy/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una caja sonriente con ropa y el texto: ¿Cuánto te sale traerlo de China?">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#9fdcff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CSSBuy">
@@ -69,6 +80,8 @@ nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{backgrou
 .tg::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:translateX(-120%);animation:brillo 3.2s ease-in-out infinite}
 .cv{background:var(--soft);border-radius:18px;padding:16px;display:grid;gap:10px}.cv h2{margin:0}.cv .go{flex:1 1 180px;background:#23700f;color:#fff;animation:late 1.6s ease-in-out infinite}.cv #cvCp{background:var(--bg)}
 .ord .cab{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ord .cab b{font-size:18px;overflow-wrap:anywhere}.ord .tt{text-align:right;flex:none}.ord ul{list-style:none;margin:0;padding:0}.ord li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1.5px solid var(--bg)}.ord li>span{flex:1;min-width:0;overflow-wrap:anywhere}.ord li a{color:inherit}.ord h3{margin:6px 0 0}.ord .fila{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.ord.act{outline:3px solid var(--band)}
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:14px}.pasos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;column-gap:14px}.pasos li::before{content:counter(p);grid-row:1/3;width:44px;height:44px;border-radius:14px;background:var(--band);color:#111;font-weight:800;font-size:20px;display:grid;place-items:center}.pasos b{font-size:18px}.pasos p{margin:2px 0 0}.pasos a,.faq a{color:inherit;font-weight:700}
+.faq{display:grid;gap:8px}.faq details{background:var(--soft);border-radius:14px;padding:4px 16px}.faq summary{font-weight:700;padding:12px 0;min-height:44px}.faq p{margin:0 0 12px}
 body.rapido nav,body.rapido .solo-c,body:not(.rapido) .solo-r{display:none!important}
 .modo{margin-top:12px}#ask{margin-top:12px;display:grid;gap:10px}#ask label{font-size:clamp(26px,6.500vw,40px);font-weight:800;line-height:1.1;color:#111}
 #ask textarea{font:500 19px/1.4 Rubik,system-ui,sans-serif;width:100%;border:3px solid #111;border-radius:18px;padding:14px 16px;background:#fff;color:#111;resize:none;field-sizing:content;min-height:86px;max-height:240px}#ask textarea::placeholder{color:#5f6168}
@@ -156,9 +169,9 @@ body.rapido nav,body.rapido .solo-c,body:not(.rapido) .solo-r{display:none!impor
 .per{display:flex;align-items:center;gap:4px;background:var(--c);color:#111;border-radius:12px;padding:0 0 0 6px}.per input{border:0;background:none;width:120px;color:#111}.per button{background:none;color:#111;padding:0 12px}
 </style>
 <section id="rapido" class="gap" aria-label="Pedido rápido">
-  <div id="rqIni"><h2>Escribilo como se lo dirías a un amigo</h2><p style="margin-bottom:12px">Te digo cuánto te sale todo puesto en tu casa, con envío, impuestos y comisiones. Tocá un ejemplo:</p><div class="ejs"><button data-ej="2 remeras a 60 yuanes y unas zapatillas de 150">2 remeras a 60 yuanes y unas zapatillas de 150</button><button data-ej="campera 25 dólares, jean 90 yuanes">campera 25 dólares, jean 90 yuanes</button><button data-ej="3 camisetas de fútbol a 45 yuanes">3 camisetas de fútbol a 45 yuanes</button></div></div>
+  <div id="rqIni"><h2>Escribilo como se lo dirías a un amigo</h2><p style="margin-bottom:12px">Te digo cuánto te sale todo puesto en tu casa, con envío, impuestos y comisiones. Tocá un ejemplo:</p><div class="ejs"><button data-ej="2 remeras a 60 yuanes y unas zapatillas de 150">2 remeras a 60 yuanes y unas zapatillas de 150</button><button data-ej="campera 25 dólares, jean 90 yuanes">campera 25 dólares, jean 90 yuanes</button><button data-ej="3 camisetas de fútbol a 45 yuanes">3 camisetas de fútbol a 45 yuanes</button></div><button data-ay style="margin-top:14px">¿Nunca compraste? Mirá cómo se hace</button></div>
   <div id="rqBox"><h2>Tu caja</h2><div id="rqList"></div></div>
-  <div id="rqRes"><h2>En qué se va la plata</h2><div class="bar" id="rqBar"></div><div id="rqPar" style="margin-top:8px"></div></div>
+  <div id="rqRes"><h2>En qué se va la plata</h2><div class="bar" id="rqBar"></div><div id="rqPar" style="margin-top:8px"></div><p class="note" id="rqTasa" style="margin-top:10px"></p></div>
   <div id="rqAho"><h2>Cómo sacarle más jugo</h2><div class="gap" id="rqTips" style="gap:10px"></div></div>
 </section>
 <section id="productos" class="gap" role="tabpanel" aria-labelledby="tab-productos">
@@ -276,6 +289,9 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
   <h3 style="margin-top:18px">Compartir este pedido</h3><div class="row"><button data-sh="wa">WhatsApp</button><button data-sh="tg">Telegram</button><button data-sh="cp">Copiar link</button><button data-sh="im">Imagen para historias</button></div>
   <p class="note" style="margin-top:8px">El link lleva los productos, precios, pesos y links. No lleva nombres de personas, notas ni ventas.</p>
   <div id="imBox" hidden style="margin-top:14px"><img id="imPv" alt="Imagen del pedido para compartir" style="width:min(100%,260px);border-radius:16px;display:block"><div class="row" style="margin-top:10px"><button class="main" id="imSh">Compartir</button><a class="go" id="imDl" download="mi-pedido.png">Descargar</a><button id="imX">Cerrar</button></div></div></div>
+  <div id="insBox" hidden><h2>Tenela en el celu</h2><p id="insTxt" style="margin-bottom:12px">Se instala en segundos, no ocupa casi nada y abre aunque no tengas internet.</p><button class="main" id="insBt">Instalar la app</button></div>
+  <div id="ayuda"><h2>Tu primera compra, paso a paso</h2><ol class="pasos"><li><b>Registrate en CSSBuy</b><p>Es un agente: compra por vos en Weidian, 1688 y Taobao. <a href="https://cssb.uy/2Ot4" target="_blank" rel="noopener noreferrer sponsored">Registrarme</a></p></li><li><b>Pegá el link del producto y pagalo</b><p>Elegís talle y color, y pagás el producto y el envío dentro de China.</p></li><li><b>Mirá las fotos del depósito</b><p>CSSBuy recibe tu compra y le saca fotos. Si algo está mal, reclamá ahí: después de despachar es mucho más difícil.</p></li><li><b>Juntá todo y elegí el envío</b><p>Guarda tus cosas gratis 90 días. Cuando tenés todo, pagás un solo envío a tu nombre, con tu CUIL y tu dirección bien escritos.</p></li><li><b>Pagá los impuestos y recibilo</b><p>Correo Argentino te avisa cuando llega. Pagás en su página y te lo llevan a tu casa.</p></li></ol>
+  <h2 style="margin-top:28px">Preguntas frecuentes</h2><div class="faq"><details><summary>¿Cuánto tarda en llegar?</summary><p>Primero el vendedor manda todo al depósito de CSSBuy, que suele llevar unos días. Desde que sale de China, CSSBuy estima de 20 a 60 días por China Post SAL, de 12 a 30 por EMS y de 10 a 30 por E-EMS.</p></details><details><summary>¿Cuánto se paga de aduana?</summary><p>Si es para uso personal, los primeros US$ 400 de cada envío no pagan derechos de importación ni tasa de estadística, hasta 5 envíos por año y por persona. El IVA se paga igual. Si te pasás de US$ 400, pagás esos impuestos solo por lo que sobra. El tope es US$ 3.000 por envío y hasta 3 unidades iguales.</p><p>Además, el Correo cobra siempre una tasa de servicio y almacenaje. La página de ARCA no dice cuánto es, así que <b>no está sumada en el total</b>: si la sabés, cargala en Impuestos. <a href="https://www.arca.gob.ar/envios-internacionales/ingreso-envios-postales/monto-a-abonar.asp" target="_blank" rel="noopener noreferrer">Ver en ARCA</a></p></details><details><summary>¿Qué hago cuando llega a la Argentina?</summary><p>Correo Argentino te avisa. Con el número de seguimiento entrás a <a href="https://epago.correoargentino.com.ar/" target="_blank" rel="noopener noreferrer">epago.correoargentino.com.ar</a>, revisás los datos y pagás la tasa y los impuestos. No pagues desde links que te lleguen por mensaje: entrá vos a la página.</p></details><details><summary>¿Me lo pueden parar en la aduana?</summary><p>Sí, y podés perder la plata. El riesgo es mayor con copias de marcas: en Argentina están prohibidas y las pueden retener aunque sea una sola. También frenan lo que parece para vender.</p></details><details><summary>¿Conviene el seguro?</summary><p>CSSBuy ofrece uno opcional que cuesta el 3% de lo que asegurás y se compra antes de despachar. Cubre pérdida, roturas y algunas retenciones. No cubre productos prohibidos ni datos mal declarados. Para reclamar te piden un video entero, sin cortes, de cuando abrís el paquete. <a href="https://www.cssbuy.com/shop/helpCenter?id=118" target="_blank" rel="noopener noreferrer">Ver condiciones</a></p></details><details><summary>¿Qué talle pido?</summary><p>Los talles chinos suelen ser más chicos y cambian según el vendedor. Medí una prenda tuya que te quede bien y comparala con la tabla en centímetros de la publicación. No te guíes solo por la letra.</p></details><details><summary>¿Puedo traer para vender?</summary><p>Con este régimen no: es solo para uso personal. Para vender hay que importar por el régimen general, con un despachante de aduana.</p></details><details><summary>¿Esta es la página de CSSBuy?</summary><p>No. Es una calculadora independiente y los totales son estimados. Antes de pagar, confirmá los precios en CSSBuy.</p></details></div><p class="note" style="margin-top:10px">Datos de aduana y de CSSBuy revisados el 25/12/2026. Pueden cambiar.</p></div>
   <details class="solo-c"><summary>Más opciones</summary><label class="row" style="display:flex;flex-wrap:nowrap;color:var(--ink);font-size:16px;margin-top:12px"><input type="checkbox" id="vende" style="width:22px;min-height:22px;height:22px;flex:none">Mostrar herramientas para vender (Ventas y reventa)</label></details>
   <div class="solo-c"><h2>Copia de seguridad</h2><p id="bkInfo" style="margin-bottom:10px;font-weight:500"></p>
     <div class="row"><button class="main" id="bkCopy">Copiar todos mis datos</button><button id="bkLoad">Restaurar</button></div>
@@ -310,7 +326,7 @@ const AC={sal:{no:['reloj'],marca:1},ems:{no:['zapas','bolso','reloj'],marca:0},
 let acH;const cat=it=>/perfume|colonia/i.test(it.name)?'perfume':/bater[ií]a|\bpilas?\b|power ?bank|auricular|airpods|parlante/i.test(it.name)?'pila':typ(it);
 const noLleva=k=>AC[k]?[...new Set(st.items.filter(i=>n(i.qty)>0).map(cat))].filter(c=>c==='pila'||c==='perfume'||AC[k].no.includes(c)):[];
 const lista=a=>a.map(c=>ACN[c]).join(', ').replace(/, ([^,]*)$/,' ni $1');
-const TX=[['serv','Servicio de CSSBuy','% de los productos'],['percep','Recargo de tarjeta','% de lo que pagás'],['comis','Comisión de pago','% de lo que pagás'],['comisF','Comisión fija','US$ por pago'],['red','Cargos de Binance','US$ por pago'],['iva','IVA','% (aduana)'],['der','Derechos de importación','% (aduana)'],['te','Tasa de estadística','% (aduana)'],['gestion','Gastos de correo','US$ fijos']];
+const TX=[['serv','Servicio de CSSBuy','% de los productos'],['percep','Recargo de tarjeta','% de lo que pagás'],['comis','Comisión de pago','% de lo que pagás'],['comisF','Comisión fija','US$ por pago'],['red','Cargos de Binance','US$ por pago'],['iva','IVA','% (aduana)'],['der','Derechos de importación','% (aduana)'],['te','Tasa de estadística','% (aduana)'],['gestion','Tasa del Correo y gestión','US$ por envío']];
 const UN=[['pct','% de lo que pagás'],['prod','% de los productos'],['usd','US$ fijos'],['ars','$ fijos']];
 const KD={pay:['pago',['dolar','percep','comis','comisF','red','redP'],[['dolar','Dólar ($)'],['comis','Comisión (%)'],['comisF','Fijo por pago (US$)'],['red','Billetera o red (US$)'],['redP','Billetera o red (%)'],['percep','Recargo (%)']],'cripto'],lines:['linea',['firstKg','addKg','addUnit','firstW','vol'],[['firstKg','Primer tramo (US$)'],['firstW','Peso del primer tramo (kg)'],['addKg','Kg adicional (US$)'],['addUnit','Se cobra cada (kg)'],['vol','Divisor por tamaño']],'sal']};
 const ES=['Por comprar','Comprado','En depósito','Enviado','Llegó'];
@@ -655,6 +671,7 @@ function rapidoCuenta(){
   if(modo!=='rapido'||!st.items.length)return;const G=calc.grand||1,rec=calc.parts.filter(p=>['serv','percep','comis','comisF','red'].includes(p[3])||String(p[3]).startsWith('x')).reduce((a,p)=>a+p[1],0),P=[['Productos',calc.v,'#8fd3ff'],[`Envío (${kname('lines',st.s.linea)}${LLEGA[st.s.linea]?', '+LLEGA[st.s.linea]:''})`,calc.net,'#ffb27a'],['Impuestos de aduana',G-calc.v-calc.net-rec,'#b4e89c'],[`Comisiones y pago con ${kname('pay',st.s.pago)}`,rec,'#ffe27a']];
   $('rqBar').innerHTML=P.map(p=>`<i style="width:${Math.max(0,p[1]/G*100)}%;background:${p[2]}"></i>`).join('');
   $('rqPar').innerHTML=P.map(p=>`<div class="sale"><span><i style="display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:8px;background:${p[2]}"></i>${esc(p[0])}</span><b>${m(p[1])}</b></div>`).join('');
+  $('rqTasa').textContent=n(st.s.gestion)?'':'Falta sumarle la tasa que cobra Correo Argentino en cada envío. La página de ARCA no dice cuánto es, por eso no está en el total.';
   clearTimeout(rqT);rqT=setTimeout(consejos,180);
 }
 function consejos(){
@@ -689,6 +706,16 @@ $('askIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.prev
   r.onresult=e=>{ok=true;$('askIn').value=[...e.results].map(x=>x[0].transcript).join(' ')};r.onerror=e=>{if(e.error!=='aborted'&&e.error!=='no-speech')toast('No pude usar el micrófono. Fijate el permiso del navegador.')};
   r.onend=()=>{r=null;b.classList.remove('on');b.lastElementChild.textContent='Dictar';if(ok)$('ask').requestSubmit()};try{r.start()}catch(x){r.onend()}}}}
 {const E=['2 remeras a 60 yuanes y un jean de 90','zapatillas 150 yuanes, buzo 25 dólares','tengo 200 mil pesos','una mochila de 80 y dos gorras a 15','o pegá un link de Weidian o 1688'],a=$('askIn');let i=0,j=0;a.placeholder=E[0];if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(document.hidden||modo!=='rapido'||a.value||document.activeElement===a)return;j++;if(j>E[i].length+28){j=0;i=(i+1)%E.length}a.placeholder=E[i].slice(0,Math.max(1,j))},60)}
+// Contador de visitas (GoatCounter): poner acá el código de la cuenta para prenderlo. Vacío = no se cuenta nada.
+const CONTADOR='';
+const cuenta=p=>{try{window.goatcounter?.count?.({path:p,title:p,event:true})}catch(e){}};
+if(CONTADOR&&location.hostname==='calebsinho.github.io'){const e=document.createElement('script');e.async=true;e.src='https://gc.zgo.at/count.js';e.dataset.goatcounter=`https://${CONTADOR}.goatcounter.com/count`;document.head.append(e);
+  document.addEventListener('click',ev=>{const a=ev.target.closest('a[href]');if(!a)return;const h=a.href;{const q=(h.includes('t.me/Ofertasreps')?'toca-telegram':h.includes('cssb.uy')?'toca-registro-cssbuy':h.includes('tiktok.com')?'toca-tiktok':a.id==='cvGo'?'abre-producto-cssbuy':'');if(q)cuenta(q)}},true)}
+// Instalar como app
+{let ev=null;const B=$('insBox'),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!app)B.hidden=false});addEventListener('appinstalled',()=>{B.hidden=true;toast('Listo, ya la tenés instalada.')});
+  $('insBt').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;B.hidden=true};
+  if(ios&&!app&&location.hostname==='calebsinho.github.io'){B.hidden=false;$('insBt').hidden=true;$('insTxt').textContent='En iPhone: abrila en Safari, tocá el botón Compartir y elegí «Agregar a inicio».'}}
 const SITIO='https://calebsinho.github.io/calculadora-cssbuy/', VK='cssbuy-calc-vende';
 const vende=()=>!!read(VK);
 $('vende').onchange=e=>{write(VK,e.target.checked?1:0);render()};
@@ -817,6 +844,7 @@ document.addEventListener('click',e=>{
   else if(d.b){st.ui.band=+d.b;save();render()}
   else if(d.t){if(modo!=='completo'){modo='completo';write(MK,modo);if(d.t!=='rapido')toast('Pasaste al modo Completo. Arriba podés volver al Rápido.')}st.ui.tab=d.t;save();render();const t=$('tab-'+d.t),p=t.parentNode;p.scrollLeft=t.offsetLeft-p.offsetLeft-60}
   else if(d.h){hi=hi===d.h?null:d.h;compute()}
+  else if(d.ay!=null)$('ayuda').scrollIntoView({behavior:'smooth',block:'start'});
   else if(d.mo)ponModo(d.mo);
   else if(d.ej){$('askIn').value='';preguntar(d.ej)}
   else if(d.sh)compartir(d.sh);
