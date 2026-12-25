@@ -276,7 +276,7 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
   <h3 style="margin-top:18px">Compartir este pedido</h3><div class="row"><button data-sh="wa">WhatsApp</button><button data-sh="tg">Telegram</button><button data-sh="cp">Copiar link</button><button data-sh="im">Imagen para historias</button></div>
   <p class="note" style="margin-top:8px">El link lleva los productos, precios, pesos y links. No lleva nombres de personas, notas ni ventas.</p>
   <div id="imBox" hidden style="margin-top:14px"><img id="imPv" alt="Imagen del pedido para compartir" style="width:min(100%,260px);border-radius:16px;display:block"><div class="row" style="margin-top:10px"><button class="main" id="imSh">Compartir</button><a class="go" id="imDl" download="mi-pedido.png">Descargar</a><button id="imX">Cerrar</button></div></div></div>
-  <label class="row solo-c" style="display:flex;flex-wrap:nowrap;color:var(--ink);font-size:16px"><input type="checkbox" id="vende" style="width:22px;min-height:22px;height:22px;flex:none">Mostrar herramientas para vender (Ventas y reventa)</label>
+  <details class="solo-c"><summary>Más opciones</summary><label class="row" style="display:flex;flex-wrap:nowrap;color:var(--ink);font-size:16px;margin-top:12px"><input type="checkbox" id="vende" style="width:22px;min-height:22px;height:22px;flex:none">Mostrar herramientas para vender (Ventas y reventa)</label></details>
   <div class="solo-c"><h2>Copia de seguridad</h2><p id="bkInfo" style="margin-bottom:10px;font-weight:500"></p>
     <div class="row"><button class="main" id="bkCopy">Copiar todos mis datos</button><button id="bkLoad">Restaurar</button></div>
     <label style="margin-top:12px">Código de la copia<textarea id="bkTxt" rows="4" spellcheck="false" autocomplete="off" placeholder="Para restaurar, pegá acá el texto de tu copia" style="font:14px/1.4 monospace;width:100%;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px"></textarea></label>
@@ -690,7 +690,7 @@ $('askIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.prev
   r.onend=()=>{r=null;b.classList.remove('on');b.lastElementChild.textContent='Dictar';if(ok)$('ask').requestSubmit()};try{r.start()}catch(x){r.onend()}}}}
 {const E=['2 remeras a 60 yuanes y un jean de 90','zapatillas 150 yuanes, buzo 25 dólares','tengo 200 mil pesos','una mochila de 80 y dos gorras a 15','o pegá un link de Weidian o 1688'],a=$('askIn');let i=0,j=0;a.placeholder=E[0];if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(document.hidden||modo!=='rapido'||a.value||document.activeElement===a)return;j++;if(j>E[i].length+28){j=0;i=(i+1)%E.length}a.placeholder=E[i].slice(0,Math.max(1,j))},60)}
 const SITIO='https://calebsinho.github.io/calculadora-cssbuy/', VK='cssbuy-calc-vende';
-const vende=()=>{const v=read(VK);return v==null?st.ventas.length>0:!!v};
+const vende=()=>!!read(VK);
 $('vende').onchange=e=>{write(VK,e.target.checked?1:0);render()};
 // Depósito de CSSBuy: 90 días gratis
 const pasa=(it,e)=>{it.estado=e;if(e===2&&!it.dep)it.dep=today()};
