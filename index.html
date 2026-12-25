@@ -54,10 +54,16 @@ header button{background:#ffffffb0;color:#111}header :focus-visible{outline-colo
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--soft)}
 nav .in{display:flex;gap:6px;padding-block:8px;overflow-x:auto}
 nav button{flex:1 0 auto;background:none}nav button[aria-selected=true]{background:var(--band);color:#111;font-weight:700}
+header{display:flow-root}.tg{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;padding:14px 18px;min-height:76px;border-radius:18px;background:#0a62ad;color:#fff;text-decoration:none;line-height:1.2;animation:late 2.4s ease-in-out infinite}
+.tg b{display:block;font-size:clamp(21px,5vw,30px);font-weight:800}.tg small{font-size:15px}.tg svg{width:44px;height:44px;flex:none;animation:vuela 2.4s ease-in-out infinite}
+.tg::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:translateX(-120%);animation:brillo 3.2s ease-in-out infinite}
+.tg:active{animation:none;transform:scale(.97)}
+@keyframes late{50%{transform:scale(1.018)}}@keyframes vuela{50%{transform:translate(5px,-5px) rotate(-8deg)}}@keyframes brillo{60%,100%{transform:translateX(400%)}}
 @media(max-width:560px){.hero{grid-template-columns:1fr;gap:0}.hero svg{max-height:210px}.money{padding-block:14px 0}nav .in{gap:2px;padding-inline:10px}nav button{padding-inline:6px;font-size:14px}}
 </style>
 <header>
   <div class="in">
+    <a class="tg" href="https://t.me/Ofertasreps" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 3 2 10.8l6 2.3L18.500 5.800 10.300 14.300 10 20.500l3.200-3.700 4.900 3.700z"/></svg><span><b>Sumate a Reps Finds</b><small>Ofertas y finds todos los días en Telegram</small></span></a>
     <div class="top"><h1>Calculadora de pedidos CSSBuy</h1><div class="row" id="swatches" role="group" aria-label="Color de la calculadora"></div></div>
     <div class="hero">
       <div class="money">
